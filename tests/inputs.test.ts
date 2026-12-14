@@ -19,7 +19,7 @@
     limitations under the License.
 */
 import { describe, expect, it } from "vitest";
-import { MAX_MAGNITUDE, evaluate, readField, readInputs } from "../src/core/inputs";
+import { MAX_MAGNITUDE, evaluate, readField, readInputs, withinBounds } from "../src/core/inputs";
 import type { Calculator, FieldSpec } from "../src/core/types";
 
 const money: FieldSpec = { id: "amount", kind: "currency", min: 0, example: 1 };
@@ -133,6 +133,14 @@ describe("readInputs", () => {
         const reading = readInputs(calculator, { amount: "x" }, ".");
         expect(reading.values).toBeNull();
         expect(reading.errors).toEqual({ amount: { code: "NOT_A_NUMBER" }, rate: { code: "REQUIRED" } });
+    });
+});
+
+describe("withinBounds", () => {
+    it("rejects values that are not finite", () => {
+        expect(withinBounds(free, Number.NaN)).toBe(false);
+        expect(withinBounds(free, Infinity)).toBe(false);
+        expect(withinBounds(free, -Infinity)).toBe(false);
     });
 });
 
