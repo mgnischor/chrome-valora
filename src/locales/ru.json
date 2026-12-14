@@ -1,557 +1,1766 @@
 {
-    "extName": { "message": "Valora – бизнес-калькулятор" },
-    "extShortName": { "message": "Valora" },
+    "extName": {
+        "message": "Valora – бизнес-калькулятор"
+    },
+    "extShortName": {
+        "message": "Valora"
+    },
     "extDescription": {
         "message": "Бизнес-калькуляторы: ROI, ликвидность, точка безубыточности, NPV, IRR и другие. Все расчёты — на вашем устройстве."
     },
-    "actionTitle": { "message": "Valora – бизнес-калькуляторы" },
-    "commandOpen": { "message": "Открыть Valora" },
-    "tagline": { "message": "Бизнес-калькуляторы" },
-    "calculatorLabel": { "message": "Калькулятор" },
-    "inputsLabel": { "message": "Исходные данные" },
-    "resultsLabel": { "message": "Результаты" },
-    "exampleButton": { "message": "Пример" },
-    "exampleButtonTitle": { "message": "Заполнить примерами значений" },
-    "resetButton": { "message": "Очистить" },
-    "resetButtonTitle": { "message": "Очистить все поля" },
-    "settingsButtonTitle": { "message": "Настройки" },
-    "resultsEmpty": { "message": "Заполните поля, чтобы увидеть результаты." },
-    "resultUndefined": { "message": "Не определено" },
+    "actionTitle": {
+        "message": "Valora – бизнес-калькуляторы"
+    },
+    "commandOpen": {
+        "message": "Открыть Valora"
+    },
+    "tagline": {
+        "message": "Бизнес-калькуляторы"
+    },
+    "calculatorLabel": {
+        "message": "Калькулятор"
+    },
+    "inputsLabel": {
+        "message": "Исходные данные"
+    },
+    "resultsLabel": {
+        "message": "Результаты"
+    },
+    "exampleButton": {
+        "message": "Пример"
+    },
+    "exampleButtonTitle": {
+        "message": "Заполнить примерами значений"
+    },
+    "resetButton": {
+        "message": "Очистить"
+    },
+    "resetButtonTitle": {
+        "message": "Очистить все поля"
+    },
+    "settingsButtonTitle": {
+        "message": "Настройки"
+    },
+    "resultsEmpty": {
+        "message": "Заполните поля, чтобы увидеть результаты."
+    },
+    "resultUndefined": {
+        "message": "Не определено"
+    },
     "resultUndefinedHint": {
         "message": "Для этих значений результат не определён, например из-за деления на ноль или потому, что решения не существует."
     },
-    "formulaLabel": { "message": "Формула" },
-    "copyResults": { "message": "Копировать результаты" },
-    "statusCopied": { "message": "Результаты скопированы." },
-    "statusCopyFailed": { "message": "Не удалось скопировать в буфер обмена." },
-    "statusSaveFailed": { "message": "Не удалось сохранить настройки." },
+    "formulaLabel": {
+        "message": "Формула"
+    },
+    "copyResults": {
+        "message": "Копировать результаты"
+    },
+    "statusCopied": {
+        "message": "Результаты скопированы."
+    },
+    "statusCopyFailed": {
+        "message": "Не удалось скопировать в буфер обмена."
+    },
+    "statusSaveFailed": {
+        "message": "Не удалось сохранить настройки."
+    },
     "footer": {
         "message": "Расчёты на вашем устройстве; введённые данные не отправляются. Оценки, а не финансовая консультация."
     },
     "seriesHint": {
         "message": "Одно значение в строке (или через точку с запятой). Для выплат используйте знак минус."
     },
-    "languageLabel": { "message": "Язык" },
-    "languageAuto": { "message": "Автоматически (язык браузера)" },
-    "settingsHeading": { "message": "Настройки" },
-    "settingsBack": { "message": "Назад" },
-    "currencyLabel": { "message": "Валюта" },
-    "currencyNone": { "message": "Без символа" },
-    "decimalsLabel": { "message": "Знаков после запятой для процентов и коэффициентов" },
-    "rememberInputsLabel": { "message": "Запоминать введённое, пока браузер открыт" },
+    "languageLabel": {
+        "message": "Язык"
+    },
+    "languageAuto": {
+        "message": "Автоматически (язык браузера)"
+    },
+    "settingsHeading": {
+        "message": "Настройки"
+    },
+    "settingsBack": {
+        "message": "Назад"
+    },
+    "currencyLabel": {
+        "message": "Валюта"
+    },
+    "currencyNone": {
+        "message": "Без символа"
+    },
+    "decimalsLabel": {
+        "message": "Знаков после запятой для процентов и коэффициентов"
+    },
+    "rememberInputsLabel": {
+        "message": "Запоминать введённое, пока браузер открыт"
+    },
     "rememberInputsHint": {
         "message": "Хранится только в памяти браузера и удаляется при закрытии Chrome. Если отключить, данные удаляются сразу."
     },
-    "errorNotNumber": { "message": "Введите корректное число." },
-    "errorNotInteger": { "message": "Введите целое число." },
-    "errorMin": { "message": "Должно быть не меньше $VALUE$.", "placeholders": { "value": { "content": "$1" } } },
-    "errorMinExclusive": { "message": "Должно быть больше $VALUE$.", "placeholders": { "value": { "content": "$1" } } },
-    "errorMax": { "message": "Должно быть не больше $VALUE$.", "placeholders": { "value": { "content": "$1" } } },
-    "errorNotAllowed": { "message": "Выберите значение из списка." },
+    "errorNotNumber": {
+        "message": "Введите корректное число."
+    },
+    "errorNotInteger": {
+        "message": "Введите целое число."
+    },
+    "errorMin": {
+        "message": "Должно быть не меньше $VALUE$.",
+        "placeholders": {
+            "value": {
+                "content": "$1"
+            }
+        }
+    },
+    "errorMinExclusive": {
+        "message": "Должно быть больше $VALUE$.",
+        "placeholders": {
+            "value": {
+                "content": "$1"
+            }
+        }
+    },
+    "errorMax": {
+        "message": "Должно быть не больше $VALUE$.",
+        "placeholders": {
+            "value": {
+                "content": "$1"
+            }
+        }
+    },
+    "errorNotAllowed": {
+        "message": "Выберите значение из списка."
+    },
     "errorTooFewEntries": {
         "message": "Введите не менее $COUNT$ знач.",
-        "placeholders": { "count": { "content": "$1" } }
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     },
     "errorTooManyEntries": {
         "message": "Введите не более $COUNT$ значений.",
-        "placeholders": { "count": { "content": "$1" } }
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     },
     "errorInvalidEntry": {
         "message": "Элемент $POSITION$ не является корректным числом.",
-        "placeholders": { "position": { "content": "$1" } }
+        "placeholders": {
+            "position": {
+                "content": "$1"
+            }
+        }
     },
-    "group_returns": { "message": "Доходность" },
-    "group_profitability": { "message": "Рентабельность и цены" },
-    "group_liquidity": { "message": "Ликвидность и платёжеспособность" },
-    "group_investment": { "message": "Инвестиции и финансирование" },
-    "calc_roi_name": { "message": "Рентабельность инвестиций (ROI)" },
-    "calc_roi_desc": { "message": "Сколько инвестиция принесла или потеряла по сравнению с вложенной суммой." },
-    "calc_roi_formula": { "message": "ROI = (Возвращено − Вложено) ÷ Вложено" },
-    "field_roi_invested": { "message": "Вложенная сумма" },
-    "field_roi_returned": { "message": "Возвращённая сумма" },
-    "out_roi_roi": { "message": "ROI" },
-    "out_roi_netProfit": { "message": "Чистая прибыль" },
-    "out_roi_multiple": { "message": "Кратность возврата" },
-    "calc_cagr_name": { "message": "Среднегодовой темп роста (CAGR)" },
+    "group_returns": {
+        "message": "Доходность"
+    },
+    "group_profitability": {
+        "message": "Рентабельность и цены"
+    },
+    "group_liquidity": {
+        "message": "Ликвидность и платёжеспособность"
+    },
+    "group_investment": {
+        "message": "Инвестиции и финансирование"
+    },
+    "calc_roi_name": {
+        "message": "Рентабельность инвестиций (ROI)"
+    },
+    "calc_roi_desc": {
+        "message": "Сколько инвестиция принесла или потеряла по сравнению с вложенной суммой."
+    },
+    "calc_roi_formula": {
+        "message": "ROI = (Возвращено − Вложено) ÷ Вложено"
+    },
+    "field_roi_invested": {
+        "message": "Вложенная сумма"
+    },
+    "field_roi_returned": {
+        "message": "Возвращённая сумма"
+    },
+    "out_roi_roi": {
+        "message": "ROI"
+    },
+    "out_roi_netProfit": {
+        "message": "Чистая прибыль"
+    },
+    "out_roi_multiple": {
+        "message": "Кратность возврата"
+    },
+    "calc_cagr_name": {
+        "message": "Среднегодовой темп роста (CAGR)"
+    },
     "calc_cagr_desc": {
         "message": "Постоянный годовой темп роста, который переводит значение из начального в конечное."
     },
-    "calc_cagr_formula": { "message": "CAGR = (Конец ÷ Начало)^(1 ÷ Лет) − 1" },
-    "field_cagr_startValue": { "message": "Начальное значение" },
-    "field_cagr_endValue": { "message": "Конечное значение" },
-    "field_cagr_years": { "message": "Лет" },
-    "out_cagr_cagr": { "message": "CAGR" },
-    "out_cagr_totalGrowth": { "message": "Общий рост" },
-    "calc_roe_name": { "message": "Рентабельность капитала и активов (ROE, ROA)" },
-    "calc_roe_desc": { "message": "Сколько прибыли компания получает на собственный капитал и на свои активы." },
-    "calc_roe_formula": { "message": "ROE = Чистая прибыль ÷ Капитал · ROA = Чистая прибыль ÷ Активы" },
-    "field_roe_netIncome": { "message": "Чистая прибыль" },
-    "field_roe_equity": { "message": "Собственный капитал" },
-    "field_roe_assets": { "message": "Всего активов" },
-    "out_roe_roe": { "message": "Рентабельность капитала (ROE)" },
-    "out_roe_roa": { "message": "Рентабельность активов (ROA)" },
-    "out_roe_equityMultiplier": { "message": "Мультипликатор капитала" },
-    "calc_margin_name": { "message": "Маржа и наценка" },
-    "calc_margin_desc": { "message": "Прибыль как доля цены продажи (маржа) и себестоимости (наценка)." },
+    "calc_cagr_formula": {
+        "message": "CAGR = (Конец ÷ Начало)^(1 ÷ Лет) − 1"
+    },
+    "field_cagr_startValue": {
+        "message": "Начальное значение"
+    },
+    "field_cagr_endValue": {
+        "message": "Конечное значение"
+    },
+    "field_cagr_years": {
+        "message": "Лет"
+    },
+    "out_cagr_cagr": {
+        "message": "CAGR"
+    },
+    "out_cagr_totalGrowth": {
+        "message": "Общий рост"
+    },
+    "calc_roe_name": {
+        "message": "Рентабельность капитала и активов (ROE, ROA)"
+    },
+    "calc_roe_desc": {
+        "message": "Сколько прибыли компания получает на собственный капитал и на свои активы."
+    },
+    "calc_roe_formula": {
+        "message": "ROE = Чистая прибыль ÷ Капитал · ROA = Чистая прибыль ÷ Активы"
+    },
+    "field_roe_netIncome": {
+        "message": "Чистая прибыль"
+    },
+    "field_roe_equity": {
+        "message": "Собственный капитал"
+    },
+    "field_roe_assets": {
+        "message": "Всего активов"
+    },
+    "out_roe_roe": {
+        "message": "Рентабельность капитала (ROE)"
+    },
+    "out_roe_roa": {
+        "message": "Рентабельность активов (ROA)"
+    },
+    "out_roe_equityMultiplier": {
+        "message": "Мультипликатор капитала"
+    },
+    "calc_margin_name": {
+        "message": "Маржа и наценка"
+    },
+    "calc_margin_desc": {
+        "message": "Прибыль как доля цены продажи (маржа) и себестоимости (наценка)."
+    },
     "calc_margin_formula": {
         "message": "Маржа = (Цена − Себестоимость) ÷ Цена · Наценка = (Цена − Себестоимость) ÷ Себестоимость"
     },
-    "field_margin_cost": { "message": "Себестоимость единицы" },
-    "field_margin_price": { "message": "Цена продажи" },
-    "out_margin_margin": { "message": "Маржа" },
-    "out_margin_markup": { "message": "Наценка" },
-    "out_margin_profit": { "message": "Прибыль на единицу" },
-    "calc_pricing_name": { "message": "Цена для целевой маржи" },
-    "calc_pricing_desc": { "message": "Цена продажи, дающая нужную маржу, и необходимая для этого наценка." },
-    "calc_pricing_formula": { "message": "Цена = Себестоимость ÷ (1 − Маржа) · Наценка = Маржа ÷ (1 − Маржа)" },
-    "field_pricing_cost": { "message": "Себестоимость единицы" },
-    "field_pricing_targetMargin": { "message": "Целевая маржа" },
-    "out_pricing_price": { "message": "Цена продажи" },
-    "out_pricing_markup": { "message": "Необходимая наценка" },
-    "out_pricing_profit": { "message": "Прибыль на единицу" },
-    "calc_breakeven_name": { "message": "Точка безубыточности" },
+    "field_margin_cost": {
+        "message": "Себестоимость единицы"
+    },
+    "field_margin_price": {
+        "message": "Цена продажи"
+    },
+    "out_margin_margin": {
+        "message": "Маржа"
+    },
+    "out_margin_markup": {
+        "message": "Наценка"
+    },
+    "out_margin_profit": {
+        "message": "Прибыль на единицу"
+    },
+    "calc_pricing_name": {
+        "message": "Цена для целевой маржи"
+    },
+    "calc_pricing_desc": {
+        "message": "Цена продажи, дающая нужную маржу, и необходимая для этого наценка."
+    },
+    "calc_pricing_formula": {
+        "message": "Цена = Себестоимость ÷ (1 − Маржа) · Наценка = Маржа ÷ (1 − Маржа)"
+    },
+    "field_pricing_cost": {
+        "message": "Себестоимость единицы"
+    },
+    "field_pricing_targetMargin": {
+        "message": "Целевая маржа"
+    },
+    "out_pricing_price": {
+        "message": "Цена продажи"
+    },
+    "out_pricing_markup": {
+        "message": "Необходимая наценка"
+    },
+    "out_pricing_profit": {
+        "message": "Прибыль на единицу"
+    },
+    "calc_breakeven_name": {
+        "message": "Точка безубыточности"
+    },
     "calc_breakeven_desc": {
         "message": "Сколько единиц нужно продать, чтобы покрыть постоянные затраты и, при желании, достичь целевой прибыли."
     },
     "calc_breakeven_formula": {
         "message": "Единиц = (Постоянные затраты + Целевая прибыль) ÷ (Цена − Переменные затраты)"
     },
-    "field_breakeven_fixedCosts": { "message": "Постоянные затраты" },
-    "field_breakeven_price": { "message": "Цена за единицу" },
-    "field_breakeven_variableCost": { "message": "Переменные затраты на единицу" },
-    "field_breakeven_targetProfit": { "message": "Целевая прибыль" },
-    "out_breakeven_units": { "message": "Единиц к продаже" },
-    "out_breakeven_revenue": { "message": "Необходимая выручка" },
-    "out_breakeven_contributionMargin": { "message": "Маржинальный доход на единицу" },
-    "out_breakeven_contributionMarginRatio": { "message": "Коэфф. маржинального дохода" },
-    "calc_liquidity_name": { "message": "Коэффициенты ликвидности" },
+    "field_breakeven_fixedCosts": {
+        "message": "Постоянные затраты"
+    },
+    "field_breakeven_price": {
+        "message": "Цена за единицу"
+    },
+    "field_breakeven_variableCost": {
+        "message": "Переменные затраты на единицу"
+    },
+    "field_breakeven_targetProfit": {
+        "message": "Целевая прибыль"
+    },
+    "out_breakeven_units": {
+        "message": "Единиц к продаже"
+    },
+    "out_breakeven_revenue": {
+        "message": "Необходимая выручка"
+    },
+    "out_breakeven_contributionMargin": {
+        "message": "Маржинальный доход на единицу"
+    },
+    "out_breakeven_contributionMarginRatio": {
+        "message": "Коэфф. маржинального дохода"
+    },
+    "calc_liquidity_name": {
+        "message": "Коэффициенты ликвидности"
+    },
     "calc_liquidity_desc": {
         "message": "Способна ли компания погасить краткосрочные обязательства краткосрочными активами."
     },
     "calc_liquidity_formula": {
         "message": "Текущая = Оборотные активы ÷ Кр. обязательства · Быстрая = (Деньги + Дебиторка) ÷ Кр. обязательства · Абсолютная = Деньги ÷ Кр. обязательства"
     },
-    "field_liquidity_cash": { "message": "Денежные средства и эквиваленты" },
-    "field_liquidity_receivables": { "message": "Дебиторская задолженность" },
-    "field_liquidity_inventory": { "message": "Запасы" },
-    "field_liquidity_otherCurrentAssets": { "message": "Прочие оборотные активы" },
-    "field_liquidity_currentLiabilities": { "message": "Краткосрочные обязательства" },
-    "out_liquidity_currentRatio": { "message": "Коэффициент текущей ликвидности" },
-    "out_liquidity_quickRatio": { "message": "Коэффициент быстрой ликвидности" },
-    "out_liquidity_cashRatio": { "message": "Коэффициент абсолютной ликвидности" },
-    "out_liquidity_workingCapital": { "message": "Оборотный капитал" },
-    "calc_cashCycle_name": { "message": "Цикл конверсии денежных средств" },
+    "field_liquidity_cash": {
+        "message": "Денежные средства и эквиваленты"
+    },
+    "field_liquidity_receivables": {
+        "message": "Дебиторская задолженность"
+    },
+    "field_liquidity_inventory": {
+        "message": "Запасы"
+    },
+    "field_liquidity_otherCurrentAssets": {
+        "message": "Прочие оборотные активы"
+    },
+    "field_liquidity_currentLiabilities": {
+        "message": "Краткосрочные обязательства"
+    },
+    "out_liquidity_currentRatio": {
+        "message": "Коэффициент текущей ликвидности"
+    },
+    "out_liquidity_quickRatio": {
+        "message": "Коэффициент быстрой ликвидности"
+    },
+    "out_liquidity_cashRatio": {
+        "message": "Коэффициент абсолютной ликвидности"
+    },
+    "out_liquidity_workingCapital": {
+        "message": "Оборотный капитал"
+    },
+    "calc_cashCycle_name": {
+        "message": "Цикл конверсии денежных средств"
+    },
     "calc_cashCycle_desc": {
         "message": "Сколько дней деньги остаются замороженными между оплатой поставщикам и получением денег от клиентов."
     },
-    "calc_cashCycle_formula": { "message": "ЦКД = Дни запасов + Дни дебиторки − Дни кредиторки" },
-    "field_cashCycle_revenue": { "message": "Выручка за период" },
-    "field_cashCycle_cogs": { "message": "Себестоимость продаж" },
-    "field_cashCycle_inventory": { "message": "Средние запасы" },
-    "field_cashCycle_receivables": { "message": "Ср. дебиторка" },
-    "field_cashCycle_payables": { "message": "Ср. кредиторка" },
-    "field_cashCycle_periodDays": { "message": "Дней в периоде" },
-    "out_cashCycle_cashConversionCycle": { "message": "Цикл конверсии денежных средств" },
-    "out_cashCycle_daysInventory": { "message": "Дни запасов" },
-    "out_cashCycle_daysReceivables": { "message": "Дни дебиторской задолженности" },
-    "out_cashCycle_daysPayables": { "message": "Дни кредиторской задолженности" },
-    "out_cashCycle_inventoryTurnover": { "message": "Оборачиваемость запасов" },
-    "choice_cashCycle_periodDays_365": { "message": "365 дней (год)" },
-    "choice_cashCycle_periodDays_360": { "message": "360 дней (коммерческий год)" },
-    "choice_cashCycle_periodDays_90": { "message": "90 дней (квартал)" },
-    "choice_cashCycle_periodDays_30": { "message": "30 дней (месяц)" },
-    "calc_leverage_name": { "message": "Долговая нагрузка и покрытие процентов" },
+    "calc_cashCycle_formula": {
+        "message": "ЦКД = Дни запасов + Дни дебиторки − Дни кредиторки"
+    },
+    "field_cashCycle_revenue": {
+        "message": "Выручка за период"
+    },
+    "field_cashCycle_cogs": {
+        "message": "Себестоимость продаж"
+    },
+    "field_cashCycle_inventory": {
+        "message": "Средние запасы"
+    },
+    "field_cashCycle_receivables": {
+        "message": "Ср. дебиторка"
+    },
+    "field_cashCycle_payables": {
+        "message": "Ср. кредиторка"
+    },
+    "field_cashCycle_periodDays": {
+        "message": "Дней в периоде"
+    },
+    "out_cashCycle_cashConversionCycle": {
+        "message": "Цикл конверсии денежных средств"
+    },
+    "out_cashCycle_daysInventory": {
+        "message": "Дни запасов"
+    },
+    "out_cashCycle_daysReceivables": {
+        "message": "Дни дебиторской задолженности"
+    },
+    "out_cashCycle_daysPayables": {
+        "message": "Дни кредиторской задолженности"
+    },
+    "out_cashCycle_inventoryTurnover": {
+        "message": "Оборачиваемость запасов"
+    },
+    "choice_cashCycle_periodDays_365": {
+        "message": "365 дней (год)"
+    },
+    "choice_cashCycle_periodDays_360": {
+        "message": "360 дней (коммерческий год)"
+    },
+    "choice_cashCycle_periodDays_90": {
+        "message": "90 дней (квартал)"
+    },
+    "choice_cashCycle_periodDays_30": {
+        "message": "30 дней (месяц)"
+    },
+    "calc_leverage_name": {
+        "message": "Долговая нагрузка и покрытие процентов"
+    },
     "calc_leverage_desc": {
         "message": "Насколько компания зависит от долга и с каким запасом прибыль покрывает проценты."
     },
     "calc_leverage_formula": {
         "message": "Долг/Капитал = Долг ÷ Капитал · Долг/Всего = Долг ÷ (Долг + Капитал) · Покрытие = EBIT ÷ Проценты"
     },
-    "field_leverage_totalDebt": { "message": "Общий долг" },
-    "field_leverage_equity": { "message": "Собственный капитал" },
-    "field_leverage_ebit": { "message": "EBIT (операционная прибыль)" },
-    "field_leverage_interestExpense": { "message": "Расходы на проценты" },
-    "out_leverage_debtToEquity": { "message": "Долг к капиталу" },
-    "out_leverage_debtToCapital": { "message": "Долг к общему капиталу" },
-    "out_leverage_interestCoverage": { "message": "Покрытие процентов" },
-    "calc_investment_name": { "message": "Анализ инвестиций (NPV, IRR, срок окупаемости)" },
+    "field_leverage_totalDebt": {
+        "message": "Общий долг"
+    },
+    "field_leverage_equity": {
+        "message": "Собственный капитал"
+    },
+    "field_leverage_ebit": {
+        "message": "EBIT (операционная прибыль)"
+    },
+    "field_leverage_interestExpense": {
+        "message": "Расходы на проценты"
+    },
+    "out_leverage_debtToEquity": {
+        "message": "Долг к капиталу"
+    },
+    "out_leverage_debtToCapital": {
+        "message": "Долг к общему капиталу"
+    },
+    "out_leverage_interestCoverage": {
+        "message": "Покрытие процентов"
+    },
+    "calc_investment_name": {
+        "message": "Анализ инвестиций (NPV, IRR, срок окупаемости)"
+    },
     "calc_investment_desc": {
         "message": "Стоит ли проект вложений? Дисконтирует будущие денежные потоки и показывает, когда он окупится."
     },
-    "calc_investment_formula": { "message": "NPV = Σ ДПₜ ÷ (1 + r)ᵗ − Инвестиции · IRR: ставка, при которой NPV = 0" },
-    "field_investment_rate": { "message": "Ставка дисконтирования (за период)" },
-    "field_investment_initialInvestment": { "message": "Начальные инвестиции" },
-    "field_investment_cashFlows": { "message": "Денежные потоки (период 1, 2, 3…)" },
-    "out_investment_npv": { "message": "Чистая приведённая стоимость (NPV)" },
-    "out_investment_irr": { "message": "Внутренняя норма доходности (IRR)" },
-    "out_investment_profitabilityIndex": { "message": "Индекс рентабельности" },
-    "out_investment_payback": { "message": "Срок окупаемости (периодов)" },
-    "out_investment_discountedPayback": { "message": "Дисконт. срок окупаемости (периодов)" },
-    "calc_futureValue_name": { "message": "Будущая стоимость (сложный процент)" },
-    "calc_futureValue_desc": { "message": "Во сколько вырастет сумма с регулярными взносами при сложном проценте." },
+    "calc_investment_formula": {
+        "message": "NPV = Σ ДПₜ ÷ (1 + r)ᵗ − Инвестиции · IRR: ставка, при которой NPV = 0"
+    },
+    "field_investment_rate": {
+        "message": "Ставка дисконтирования (за период)"
+    },
+    "field_investment_initialInvestment": {
+        "message": "Начальные инвестиции"
+    },
+    "field_investment_cashFlows": {
+        "message": "Денежные потоки (период 1, 2, 3…)"
+    },
+    "out_investment_npv": {
+        "message": "Чистая приведённая стоимость (NPV)"
+    },
+    "out_investment_irr": {
+        "message": "Внутренняя норма доходности (IRR)"
+    },
+    "out_investment_profitabilityIndex": {
+        "message": "Индекс рентабельности"
+    },
+    "out_investment_payback": {
+        "message": "Срок окупаемости (периодов)"
+    },
+    "out_investment_discountedPayback": {
+        "message": "Дисконт. срок окупаемости (периодов)"
+    },
+    "calc_futureValue_name": {
+        "message": "Будущая стоимость (сложный процент)"
+    },
+    "calc_futureValue_desc": {
+        "message": "Во сколько вырастет сумма с регулярными взносами при сложном проценте."
+    },
     "calc_futureValue_formula": {
         "message": "БС = ТС × (1 + i)ⁿ + Взнос × ((1 + i)ⁿ − 1) ÷ i, где i = годовая ставка ÷ периодов в году"
     },
-    "field_futureValue_presentValue": { "message": "Начальная сумма" },
-    "field_futureValue_contribution": { "message": "Взнос за каждый период" },
-    "field_futureValue_annualRate": { "message": "Годовая процентная ставка" },
-    "field_futureValue_years": { "message": "Лет" },
-    "field_futureValue_frequency": { "message": "Капитализация и взносы" },
-    "out_futureValue_futureValue": { "message": "Будущая стоимость" },
-    "out_futureValue_totalContributions": { "message": "Всего внесено" },
-    "out_futureValue_interestEarned": { "message": "Начисленные проценты" },
-    "choice_futureValue_frequency_12": { "message": "Ежемесячно" },
-    "choice_futureValue_frequency_1": { "message": "Ежегодно" },
-    "choice_futureValue_frequency_2": { "message": "Раз в полгода" },
-    "choice_futureValue_frequency_4": { "message": "Ежеквартально" },
-    "choice_futureValue_frequency_52": { "message": "Еженедельно" },
-    "choice_futureValue_frequency_365": { "message": "Ежедневно" },
-    "calc_loan_name": { "message": "Платёж по кредиту" },
-    "calc_loan_desc": { "message": "Фиксированный ежемесячный платёж по кредиту и общая сумма процентов." },
-    "calc_loan_formula": { "message": "Платёж = Сумма × i ÷ (1 − (1 + i)⁻ⁿ), где i = годовая ставка ÷ 12" },
-    "field_loan_principal": { "message": "Сумма кредита" },
-    "field_loan_annualRate": { "message": "Годовая процентная ставка" },
-    "field_loan_termMonths": { "message": "Срок (месяцев)" },
-    "out_loan_monthlyPayment": { "message": "Ежемесячный платёж" },
-    "out_loan_totalPaid": { "message": "Всего выплачено" },
-    "out_loan_totalInterest": { "message": "Всего процентов" },
+    "field_futureValue_presentValue": {
+        "message": "Начальная сумма"
+    },
+    "field_futureValue_contribution": {
+        "message": "Взнос за каждый период"
+    },
+    "field_futureValue_annualRate": {
+        "message": "Годовая процентная ставка"
+    },
+    "field_futureValue_years": {
+        "message": "Лет"
+    },
+    "field_futureValue_frequency": {
+        "message": "Капитализация и взносы"
+    },
+    "out_futureValue_futureValue": {
+        "message": "Будущая стоимость"
+    },
+    "out_futureValue_totalContributions": {
+        "message": "Всего внесено"
+    },
+    "out_futureValue_interestEarned": {
+        "message": "Начисленные проценты"
+    },
+    "choice_futureValue_frequency_12": {
+        "message": "Ежемесячно"
+    },
+    "choice_futureValue_frequency_1": {
+        "message": "Ежегодно"
+    },
+    "choice_futureValue_frequency_2": {
+        "message": "Раз в полгода"
+    },
+    "choice_futureValue_frequency_4": {
+        "message": "Ежеквартально"
+    },
+    "choice_futureValue_frequency_52": {
+        "message": "Еженедельно"
+    },
+    "choice_futureValue_frequency_365": {
+        "message": "Ежедневно"
+    },
+    "calc_loan_name": {
+        "message": "Платёж по кредиту"
+    },
+    "calc_loan_desc": {
+        "message": "Фиксированный ежемесячный платёж по кредиту и общая сумма процентов."
+    },
+    "calc_loan_formula": {
+        "message": "Платёж = Сумма × i ÷ (1 − (1 + i)⁻ⁿ), где i = годовая ставка ÷ 12"
+    },
+    "field_loan_principal": {
+        "message": "Сумма кредита"
+    },
+    "field_loan_annualRate": {
+        "message": "Годовая процентная ставка"
+    },
+    "field_loan_termMonths": {
+        "message": "Срок (месяцев)"
+    },
+    "out_loan_monthlyPayment": {
+        "message": "Ежемесячный платёж"
+    },
+    "out_loan_totalPaid": {
+        "message": "Всего выплачено"
+    },
+    "out_loan_totalInterest": {
+        "message": "Всего процентов"
+    },
     "marketOff": {
-        "message": "Ключевую ставку Бразилии (Selic) и курс доллара можно подставить из данных Центрального банка Бразилии."
+        "message": "Курсы онлайн отключены. Включите их, чтобы заполнить эти поля данными $BANKS$.",
+        "placeholders": {
+            "banks": {
+                "content": "$1"
+            }
+        }
     },
-    "marketEnable": { "message": "Получить ставки" },
-    "marketUse": { "message": "Использовать ставки" },
-    "marketRetry": { "message": "Повторить" },
-    "marketLoading": { "message": "Получение ставок…" },
-    "marketFailed": { "message": "Не удалось связаться с Центральным банком. Проверьте подключение." },
-    "marketRates": {
-        "message": "Selic $SELIC$ · Доллар $USD$ · $DATE$",
-        "placeholders": { "selic": { "content": "$1" }, "usd": { "content": "$2" }, "date": { "content": "$3" } }
+    "marketEnable": {
+        "message": "Получить ставки"
     },
-    "statusMarketPermissionDenied": { "message": "Разрешение не дано, поэтому ставки не получены." },
+    "marketUse": {
+        "message": "Использовать ставки"
+    },
+    "marketRetry": {
+        "message": "Повторить"
+    },
+    "marketLoading": {
+        "message": "Получение ставок…"
+    },
+    "marketFailed": {
+        "message": "Не удалось связаться с центральным банком. Проверьте подключение."
+    },
+    "statusMarketPermissionDenied": {
+        "message": "Разрешение не дано, поэтому ставки не получены."
+    },
     "liveRatesLabel": {
-        "message": "Получать ключевую ставку Бразилии (Selic) и курс доллара от Центрального банка Бразилии"
+        "message": "Получать ключевые ставки и курсы доллара от центральных банков"
     },
     "liveRatesHint": {
-        "message": "По умолчанию отключено. При включении Chrome запросит разрешение на доступ к api.bcb.gov.br, который не получает никаких сведений о вас. При отключении разрешение снимается."
+        "message": "По умолчанию выключено. После включения Chrome запросит разрешение на связь с центральным банком вашей валюты, который не получает никакой информации о вас. При выключении разрешения удаляются."
     },
-    "group_markets": { "message": "Ключевая ставка и доллар (Бразилия)" },
-    "calc_selicYield_name": { "message": "Фиксированный доход, привязанный к ключевой ставке (Selic, CDB)" },
+    "group_markets": {
+        "message": "Ключевая ставка и доллар (Бразилия)"
+    },
+    "calc_selicYield_name": {
+        "message": "Фиксированный доход, привязанный к ключевой ставке (Selic, CDB)"
+    },
     "calc_selicYield_desc": {
         "message": "Сколько приносит после подоходного налога вложение, выплачивающее долю ключевой ставки центрального банка (в Бразилии — Selic)."
     },
     "calc_selicYield_formula": {
         "message": "Чистая прибыль = Сумма × (рост − 1) × (1 − налог); рост начисляется ежедневно, 252 рабочих дня в году"
     },
-    "field_selicYield_amount": { "message": "Вложенная сумма" },
-    "field_selicYield_months": { "message": "Срок (месяцев)" },
-    "field_selicYield_selic": { "message": "Ключевая ставка (Selic, в год)" },
-    "field_selicYield_percentOfRate": { "message": "Доля ключевой ставки, которую платят" },
-    "field_selicYield_taxTreatment": { "message": "Подоходный налог" },
-    "out_selicYield_netFinal": { "message": "Чистая сумма в конце" },
-    "out_selicYield_netProfit": { "message": "Чистая прибыль" },
-    "out_selicYield_incomeTax": { "message": "Подоходный налог" },
-    "out_selicYield_taxRate": { "message": "Налоговая ставка" },
-    "out_selicYield_netAnnualRate": { "message": "Чистая ставка в год" },
-    "choice_selicYield_taxTreatment_1": { "message": "Регрессивная шкала (CDB, гособлигации)" },
-    "choice_selicYield_taxTreatment_0": { "message": "Освобождено от налога (LCI, LCA)" },
-    "calc_savings_name": { "message": "Сберегательный счёт (poupança) или вложение, привязанное к ключевой ставке" },
+    "field_selicYield_amount": {
+        "message": "Вложенная сумма"
+    },
+    "field_selicYield_months": {
+        "message": "Срок (месяцев)"
+    },
+    "field_selicYield_selic": {
+        "message": "Ключевая ставка (Selic, в год)"
+    },
+    "field_selicYield_percentOfRate": {
+        "message": "Доля ключевой ставки, которую платят"
+    },
+    "field_selicYield_taxTreatment": {
+        "message": "Подоходный налог"
+    },
+    "out_selicYield_netFinal": {
+        "message": "Чистая сумма в конце"
+    },
+    "out_selicYield_netProfit": {
+        "message": "Чистая прибыль"
+    },
+    "out_selicYield_incomeTax": {
+        "message": "Подоходный налог"
+    },
+    "out_selicYield_taxRate": {
+        "message": "Налоговая ставка"
+    },
+    "out_selicYield_netAnnualRate": {
+        "message": "Чистая ставка в год"
+    },
+    "choice_selicYield_taxTreatment_1": {
+        "message": "Регрессивная шкала (CDB, гособлигации)"
+    },
+    "choice_selicYield_taxTreatment_0": {
+        "message": "Освобождено от налога (LCI, LCA)"
+    },
+    "calc_savings_name": {
+        "message": "Сберегательный счёт (poupança) или вложение, привязанное к ключевой ставке"
+    },
     "calc_savings_desc": {
         "message": "Сравнивает сберегательный счёт (poupança) с облагаемым налогом продуктом с фиксированным доходом и находит долю ключевой ставки, при которой они равны."
     },
     "calc_savings_formula": {
         "message": "Счёт: 0,5% в месяц при Selic выше 8,5%, иначе 70% Selic. Фиксированный доход облагается регрессивным налогом"
     },
-    "field_savings_amount": { "message": "Вложенная сумма" },
-    "field_savings_months": { "message": "Срок (месяцев)" },
-    "field_savings_selic": { "message": "Ключевая ставка (Selic, в год)" },
-    "field_savings_percentOfRate": { "message": "Доля ключевой ставки (фикс. доход)" },
-    "out_savings_advantage": { "message": "Преимущество фикс. дохода" },
-    "out_savings_savingsFinal": { "message": "Сберегательный счёт в конце" },
-    "out_savings_fixedIncomeFinal": { "message": "Фикс. доход в конце (чистый)" },
-    "out_savings_breakEvenPercent": { "message": "Доля ставки для равенства" },
-    "calc_dollarConversion_name": { "message": "Покупка долларов (спред и IOF)" },
+    "field_savings_amount": {
+        "message": "Вложенная сумма"
+    },
+    "field_savings_months": {
+        "message": "Срок (месяцев)"
+    },
+    "field_savings_selic": {
+        "message": "Ключевая ставка (Selic, в год)"
+    },
+    "field_savings_percentOfRate": {
+        "message": "Доля ключевой ставки (фикс. доход)"
+    },
+    "out_savings_advantage": {
+        "message": "Преимущество фикс. дохода"
+    },
+    "out_savings_savingsFinal": {
+        "message": "Сберегательный счёт в конце"
+    },
+    "out_savings_fixedIncomeFinal": {
+        "message": "Фикс. доход в конце (чистый)"
+    },
+    "out_savings_breakEvenPercent": {
+        "message": "Доля ставки для равенства"
+    },
+    "calc_dollarConversion_name": {
+        "message": "Покупка долларов (спред и IOF)"
+    },
     "calc_dollarConversion_desc": {
         "message": "Сколько долларов можно купить на реалы с учётом спреда банка и налога IOF."
     },
-    "calc_dollarConversion_formula": { "message": "Доллары = Реалы ÷ (Курс × (1 + Спред) × (1 + IOF))" },
-    "field_dollarConversion_amount": { "message": "Сумма в реалах" },
-    "field_dollarConversion_rate": { "message": "Курс доллара (R$/US$)" },
-    "field_dollarConversion_spread": { "message": "Спред банка" },
-    "field_dollarConversion_iof": { "message": "IOF (бразильский налог на обмен валюты)" },
-    "out_dollarConversion_usdReceived": { "message": "Получено долларов" },
-    "out_dollarConversion_effectiveRate": { "message": "Фактически уплаченный курс" },
-    "out_dollarConversion_cost": { "message": "Стоимость спреда и IOF" },
-    "out_dollarConversion_costPercent": { "message": "Стоимость в доле от суммы" },
-    "calc_dollarVsSelic_name": { "message": "Доллар или ключевая ставка (Selic)" },
+    "calc_dollarConversion_formula": {
+        "message": "Доллары = Реалы ÷ (Курс × (1 + Спред) × (1 + IOF))"
+    },
+    "field_dollarConversion_amount": {
+        "message": "Сумма в реалах"
+    },
+    "field_dollarConversion_rate": {
+        "message": "Курс доллара (R$/US$)"
+    },
+    "field_dollarConversion_spread": {
+        "message": "Спред банка"
+    },
+    "field_dollarConversion_iof": {
+        "message": "IOF (бразильский налог на обмен валюты)"
+    },
+    "out_dollarConversion_usdReceived": {
+        "message": "Получено долларов"
+    },
+    "out_dollarConversion_effectiveRate": {
+        "message": "Фактически уплаченный курс"
+    },
+    "out_dollarConversion_cost": {
+        "message": "Стоимость спреда и IOF"
+    },
+    "out_dollarConversion_costPercent": {
+        "message": "Стоимость в доле от суммы"
+    },
+    "calc_dollarVsSelic_name": {
+        "message": "Доллар или ключевая ставка (Selic)"
+    },
     "calc_dollarVsSelic_desc": {
         "message": "Каким должен быть курс доллара в конце, чтобы хранение долларов обошло ключевую ставку (Selic)? Сравнение до подоходного налога."
     },
     "calc_dollarVsSelic_formula": {
         "message": "Безубыточный курс = результат ключевой ставки ÷ доллары в конце срока"
     },
-    "field_dollarVsSelic_amount": { "message": "Сумма в реалах" },
-    "field_dollarVsSelic_months": { "message": "Срок (месяцев)" },
-    "field_dollarVsSelic_spot": { "message": "Доллар сегодня (R$/US$)" },
-    "field_dollarVsSelic_expected": { "message": "Ожидаемый доллар в конце" },
-    "field_dollarVsSelic_selic": { "message": "Ключевая ставка (Selic, в год)" },
-    "field_dollarVsSelic_usdYield": { "message": "Доходность в USD (в год)" },
-    "out_dollarVsSelic_breakEvenRate": { "message": "Безубыточный курс доллара" },
-    "out_dollarVsSelic_requiredChange": { "message": "Необходимый рост доллара" },
-    "out_dollarVsSelic_selicFinal": { "message": "Ключевая ставка в конце (до налога)" },
-    "out_dollarVsSelic_dollarFinal": { "message": "Доллары в конце (до налога)" },
-    "out_dollarVsSelic_difference": { "message": "Доллар минус ключевая ставка" },
-    "ratingGood": { "message": "Хорошо" },
-    "ratingNeutral": { "message": "Нейтрально" },
-    "ratingBad": { "message": "Плохо" },
-    "ratingLegend": { "message": "Зелёный: хорошо · Обычный: нейтрально · Красный: плохо" },
+    "field_dollarVsSelic_amount": {
+        "message": "Сумма в реалах"
+    },
+    "field_dollarVsSelic_months": {
+        "message": "Срок (месяцев)"
+    },
+    "field_dollarVsSelic_spot": {
+        "message": "Доллар сегодня (R$/US$)"
+    },
+    "field_dollarVsSelic_expected": {
+        "message": "Ожидаемый доллар в конце"
+    },
+    "field_dollarVsSelic_selic": {
+        "message": "Ключевая ставка (Selic, в год)"
+    },
+    "field_dollarVsSelic_usdYield": {
+        "message": "Доходность в USD (в год)"
+    },
+    "out_dollarVsSelic_breakEvenRate": {
+        "message": "Безубыточный курс доллара"
+    },
+    "out_dollarVsSelic_requiredChange": {
+        "message": "Необходимый рост доллара"
+    },
+    "out_dollarVsSelic_selicFinal": {
+        "message": "Ключевая ставка в конце (до налога)"
+    },
+    "out_dollarVsSelic_dollarFinal": {
+        "message": "Доллары в конце (до налога)"
+    },
+    "out_dollarVsSelic_difference": {
+        "message": "Доллар минус ключевая ставка"
+    },
+    "ratingGood": {
+        "message": "Хорошо"
+    },
+    "ratingNeutral": {
+        "message": "Нейтрально"
+    },
+    "ratingBad": {
+        "message": "Плохо"
+    },
+    "ratingLegend": {
+        "message": "Зелёный: хорошо · Обычный: нейтрально · Красный: плохо"
+    },
     "ratingRuleHigher": {
         "message": "Ниже $BAD$: плохо · От $BAD$ до $GOOD$: нейтрально · Выше $GOOD$: хорошо",
-        "placeholders": { "bad": { "content": "$1" }, "good": { "content": "$2" } }
+        "placeholders": {
+            "bad": {
+                "content": "$1"
+            },
+            "good": {
+                "content": "$2"
+            }
+        }
     },
     "ratingRuleLower": {
         "message": "Выше $BAD$: плохо · От $GOOD$ до $BAD$: нейтрально · Ниже $GOOD$: хорошо",
-        "placeholders": { "bad": { "content": "$1" }, "good": { "content": "$2" } }
+        "placeholders": {
+            "bad": {
+                "content": "$1"
+            },
+            "good": {
+                "content": "$2"
+            }
+        }
     },
     "ratingRuleSplitHigher": {
         "message": "Ниже $VALUE$: плохо · При $VALUE$: нейтрально · Выше $VALUE$: хорошо",
-        "placeholders": { "value": { "content": "$1" } }
+        "placeholders": {
+            "value": {
+                "content": "$1"
+            }
+        }
     },
     "ratingRuleSplitLower": {
         "message": "Выше $VALUE$: плохо · При $VALUE$: нейтрально · Ниже $VALUE$: хорошо",
-        "placeholders": { "value": { "content": "$1" } }
+        "placeholders": {
+            "value": {
+                "content": "$1"
+            }
+        }
     },
-    "ratingDisclaimer": { "message": "Ориентир: что считается нормой, зависит от отрасли." },
-    "group_accounting": { "message": "Бухгалтерский анализ" },
-    "calc_incomeStatement_name": { "message": "Анализ отчёта о прибылях и убытках (маржи)" },
+    "ratingDisclaimer": {
+        "message": "Ориентир: что считается нормой, зависит от отрасли."
+    },
+    "group_accounting": {
+        "message": "Бухгалтерский анализ"
+    },
+    "calc_incomeStatement_name": {
+        "message": "Анализ отчёта о прибылях и убытках (маржи)"
+    },
     "calc_incomeStatement_desc": {
         "message": "Проводит от выручки к чистой прибыли и показывает маржу на каждом шаге."
     },
     "calc_incomeStatement_formula": {
         "message": "EBITDA = Выручка − Себестоимость − Операц. расходы · EBIT = EBITDA − Амортизация · Чистая = (EBIT − Проценты) × (1 − налог)"
     },
-    "field_incomeStatement_revenue": { "message": "Чистая выручка" },
-    "field_incomeStatement_cogs": { "message": "Себестоимость продаж" },
-    "field_incomeStatement_operatingExpenses": { "message": "Операционные расходы" },
-    "field_incomeStatement_depreciation": { "message": "Амортизация" },
-    "field_incomeStatement_interestExpense": { "message": "Процентные расходы" },
-    "field_incomeStatement_taxRate": { "message": "Ставка налога" },
-    "out_incomeStatement_netIncome": { "message": "Чистая прибыль" },
-    "out_incomeStatement_grossMargin": { "message": "Валовая маржа" },
-    "out_incomeStatement_ebitdaMargin": { "message": "Маржа EBITDA" },
-    "out_incomeStatement_operatingMargin": { "message": "Операционная маржа (EBIT)" },
-    "out_incomeStatement_netMargin": { "message": "Чистая маржа" },
-    "calc_dupont_name": { "message": "Анализ Дюпона (3 шага)" },
+    "field_incomeStatement_revenue": {
+        "message": "Чистая выручка"
+    },
+    "field_incomeStatement_cogs": {
+        "message": "Себестоимость продаж"
+    },
+    "field_incomeStatement_operatingExpenses": {
+        "message": "Операционные расходы"
+    },
+    "field_incomeStatement_depreciation": {
+        "message": "Амортизация"
+    },
+    "field_incomeStatement_interestExpense": {
+        "message": "Процентные расходы"
+    },
+    "field_incomeStatement_taxRate": {
+        "message": "Ставка налога"
+    },
+    "out_incomeStatement_netIncome": {
+        "message": "Чистая прибыль"
+    },
+    "out_incomeStatement_grossMargin": {
+        "message": "Валовая маржа"
+    },
+    "out_incomeStatement_ebitdaMargin": {
+        "message": "Маржа EBITDA"
+    },
+    "out_incomeStatement_operatingMargin": {
+        "message": "Операционная маржа (EBIT)"
+    },
+    "out_incomeStatement_netMargin": {
+        "message": "Чистая маржа"
+    },
+    "calc_dupont_name": {
+        "message": "Анализ Дюпона (3 шага)"
+    },
     "calc_dupont_desc": {
         "message": "Раскладывает рентабельность капитала на маржу, оборачиваемость активов и рычаг."
     },
-    "calc_dupont_formula": { "message": "ROE = Чистая маржа × Оборачиваемость активов × Мультипликатор капитала" },
-    "field_dupont_netIncome": { "message": "Чистая прибыль" },
-    "field_dupont_revenue": { "message": "Чистая выручка" },
-    "field_dupont_assets": { "message": "Всего активов" },
-    "field_dupont_equity": { "message": "Собственный капитал" },
-    "out_dupont_roe": { "message": "Рентабельность капитала (ROE)" },
-    "out_dupont_netMargin": { "message": "Чистая маржа" },
-    "out_dupont_assetTurnover": { "message": "Оборачиваемость активов" },
-    "out_dupont_equityMultiplier": { "message": "Мультипликатор капитала" },
-    "out_dupont_roa": { "message": "Рентабельность активов (ROA)" },
-    "calc_dupont5_name": { "message": "Анализ Дюпона (5 шагов)" },
+    "calc_dupont_formula": {
+        "message": "ROE = Чистая маржа × Оборачиваемость активов × Мультипликатор капитала"
+    },
+    "field_dupont_netIncome": {
+        "message": "Чистая прибыль"
+    },
+    "field_dupont_revenue": {
+        "message": "Чистая выручка"
+    },
+    "field_dupont_assets": {
+        "message": "Всего активов"
+    },
+    "field_dupont_equity": {
+        "message": "Собственный капитал"
+    },
+    "out_dupont_roe": {
+        "message": "Рентабельность капитала (ROE)"
+    },
+    "out_dupont_netMargin": {
+        "message": "Чистая маржа"
+    },
+    "out_dupont_assetTurnover": {
+        "message": "Оборачиваемость активов"
+    },
+    "out_dupont_equityMultiplier": {
+        "message": "Мультипликатор капитала"
+    },
+    "out_dupont_roa": {
+        "message": "Рентабельность активов (ROA)"
+    },
+    "calc_dupont5_name": {
+        "message": "Анализ Дюпона (5 шагов)"
+    },
     "calc_dupont5_desc": {
         "message": "Раскладывает ROE на налоговую и процентную нагрузку, операционную маржу, оборачиваемость и рычаг."
     },
     "calc_dupont5_formula": {
         "message": "ROE = (ЧП ÷ EBT) × (EBT ÷ EBIT) × (EBIT ÷ Выручка) × (Выручка ÷ Активы) × (Активы ÷ Капитал)"
     },
-    "field_dupont5_netIncome": { "message": "Чистая прибыль (ЧП)" },
-    "field_dupont5_pretaxIncome": { "message": "Прибыль до налога (EBT)" },
-    "field_dupont5_ebit": { "message": "EBIT (операционная прибыль)" },
-    "field_dupont5_revenue": { "message": "Чистая выручка" },
-    "field_dupont5_assets": { "message": "Всего активов" },
-    "field_dupont5_equity": { "message": "Собственный капитал" },
-    "out_dupont5_roe": { "message": "Рентабельность капитала (ROE)" },
-    "out_dupont5_taxBurden": { "message": "Налоговая нагрузка (ЧП ÷ EBT)" },
-    "out_dupont5_interestBurden": { "message": "Процентная нагрузка (EBT ÷ EBIT)" },
-    "out_dupont5_operatingMargin": { "message": "Операционная маржа (EBIT)" },
-    "out_dupont5_assetTurnover": { "message": "Оборачиваемость активов" },
-    "out_dupont5_equityMultiplier": { "message": "Мультипликатор капитала" },
-    "calc_fleuriet_name": { "message": "Модель Флёрие (динамический оборотный капитал)" },
+    "field_dupont5_netIncome": {
+        "message": "Чистая прибыль (ЧП)"
+    },
+    "field_dupont5_pretaxIncome": {
+        "message": "Прибыль до налога (EBT)"
+    },
+    "field_dupont5_ebit": {
+        "message": "EBIT (операционная прибыль)"
+    },
+    "field_dupont5_revenue": {
+        "message": "Чистая выручка"
+    },
+    "field_dupont5_assets": {
+        "message": "Всего активов"
+    },
+    "field_dupont5_equity": {
+        "message": "Собственный капитал"
+    },
+    "out_dupont5_roe": {
+        "message": "Рентабельность капитала (ROE)"
+    },
+    "out_dupont5_taxBurden": {
+        "message": "Налоговая нагрузка (ЧП ÷ EBT)"
+    },
+    "out_dupont5_interestBurden": {
+        "message": "Процентная нагрузка (EBT ÷ EBIT)"
+    },
+    "out_dupont5_operatingMargin": {
+        "message": "Операционная маржа (EBIT)"
+    },
+    "out_dupont5_assetTurnover": {
+        "message": "Оборачиваемость активов"
+    },
+    "out_dupont5_equityMultiplier": {
+        "message": "Мультипликатор капитала"
+    },
+    "calc_fleuriet_name": {
+        "message": "Модель Флёрие (динамический оборотный капитал)"
+    },
     "calc_fleuriet_desc": {
         "message": "Классифицирует финансовую структуру по оборотному капиталу (CDG), потребности в нём (NCG) и сальдо казначейства (T)."
     },
     "calc_fleuriet_formula": {
         "message": "CDG = Постоянные источники − Внеоборотные активы · NCG = ОАО − КОО · T = CDG − NCG"
     },
-    "field_fleuriet_operatingCurrentAssets": { "message": "Операционные оборотные активы" },
-    "field_fleuriet_operatingCurrentLiabilities": { "message": "Операционные краткосроч. обязательства" },
-    "field_fleuriet_nonCurrentAssets": { "message": "Внеоборотные активы" },
-    "field_fleuriet_permanentFunds": { "message": "Постоянные источники" },
-    "out_fleuriet_structureType": { "message": "Финансовая структура" },
-    "out_fleuriet_workingCapital": { "message": "Оборотный капитал (CDG)" },
-    "out_fleuriet_workingCapitalNeed": { "message": "Потребность в оборотном капитале (NCG)" },
-    "out_fleuriet_treasury": { "message": "Сальдо казначейства (T)" },
-    "cat_fleuriet_structureType_1": { "message": "Тип I – Отличная" },
-    "cat_fleuriet_structureType_2": { "message": "Тип II – Надёжная" },
-    "cat_fleuriet_structureType_3": { "message": "Тип III – Неудовлетворительная" },
-    "cat_fleuriet_structureType_4": { "message": "Тип IV – Плохая" },
-    "cat_fleuriet_structureType_5": { "message": "Тип V – Очень плохая" },
-    "cat_fleuriet_structureType_6": { "message": "Тип VI – Высокий риск" },
-    "calc_altman_name": { "message": "Z-счёт Альтмана (риск банкротства)" },
+    "field_fleuriet_operatingCurrentAssets": {
+        "message": "Операционные оборотные активы"
+    },
+    "field_fleuriet_operatingCurrentLiabilities": {
+        "message": "Операционные краткосроч. обязательства"
+    },
+    "field_fleuriet_nonCurrentAssets": {
+        "message": "Внеоборотные активы"
+    },
+    "field_fleuriet_permanentFunds": {
+        "message": "Постоянные источники"
+    },
+    "out_fleuriet_structureType": {
+        "message": "Финансовая структура"
+    },
+    "out_fleuriet_workingCapital": {
+        "message": "Оборотный капитал (CDG)"
+    },
+    "out_fleuriet_workingCapitalNeed": {
+        "message": "Потребность в оборотном капитале (NCG)"
+    },
+    "out_fleuriet_treasury": {
+        "message": "Сальдо казначейства (T)"
+    },
+    "cat_fleuriet_structureType_1": {
+        "message": "Тип I – Отличная"
+    },
+    "cat_fleuriet_structureType_2": {
+        "message": "Тип II – Надёжная"
+    },
+    "cat_fleuriet_structureType_3": {
+        "message": "Тип III – Неудовлетворительная"
+    },
+    "cat_fleuriet_structureType_4": {
+        "message": "Тип IV – Плохая"
+    },
+    "cat_fleuriet_structureType_5": {
+        "message": "Тип V – Очень плохая"
+    },
+    "cat_fleuriet_structureType_6": {
+        "message": "Тип VI – Высокий риск"
+    },
+    "calc_altman_name": {
+        "message": "Z-счёт Альтмана (риск банкротства)"
+    },
     "calc_altman_desc": {
         "message": "Оценивает риск финансовых трудностей по пяти коэффициентам баланса и отчёта о прибылях, в двух версиях."
     },
     "calc_altman_formula": {
         "message": "Z = 1,2·X1 + 1,4·X2 + 3,3·X3 + 0,6·X4 + 1,0·X5 · Z″ = 3,25 + 6,56·X1 + 3,26·X2 + 6,72·X3 + 1,05·X4"
     },
-    "field_altman_workingCapital": { "message": "Оборотный капитал" },
-    "field_altman_retainedEarnings": { "message": "Нераспределённая прибыль" },
-    "field_altman_ebit": { "message": "EBIT" },
-    "field_altman_equityValue": { "message": "Стоимость собственного капитала" },
-    "field_altman_sales": { "message": "Продажи" },
-    "field_altman_totalAssets": { "message": "Всего активов" },
-    "field_altman_totalLiabilities": { "message": "Всего обязательств" },
-    "out_altman_zScore": { "message": "Z-счёт (оригинальный)" },
-    "out_altman_zZone": { "message": "Зона (оригинальный)" },
-    "out_altman_emergingScore": { "message": "Z″-счёт (развивающиеся рынки)" },
-    "out_altman_emergingZone": { "message": "Зона (развивающиеся рынки)" },
-    "cat_altman_zZone_0": { "message": "Зона риска" },
-    "cat_altman_zZone_1": { "message": "Серая зона" },
-    "cat_altman_zZone_2": { "message": "Безопасная зона" },
-    "cat_altman_emergingZone_0": { "message": "Зона риска" },
-    "cat_altman_emergingZone_1": { "message": "Серая зона" },
-    "cat_altman_emergingZone_2": { "message": "Безопасная зона" },
-    "calc_leverageDegrees_name": { "message": "Степени операционного и финансового рычага" },
+    "field_altman_workingCapital": {
+        "message": "Оборотный капитал"
+    },
+    "field_altman_retainedEarnings": {
+        "message": "Нераспределённая прибыль"
+    },
+    "field_altman_ebit": {
+        "message": "EBIT"
+    },
+    "field_altman_equityValue": {
+        "message": "Стоимость собственного капитала"
+    },
+    "field_altman_sales": {
+        "message": "Продажи"
+    },
+    "field_altman_totalAssets": {
+        "message": "Всего активов"
+    },
+    "field_altman_totalLiabilities": {
+        "message": "Всего обязательств"
+    },
+    "out_altman_zScore": {
+        "message": "Z-счёт (оригинальный)"
+    },
+    "out_altman_zZone": {
+        "message": "Зона (оригинальный)"
+    },
+    "out_altman_emergingScore": {
+        "message": "Z″-счёт (развивающиеся рынки)"
+    },
+    "out_altman_emergingZone": {
+        "message": "Зона (развивающиеся рынки)"
+    },
+    "cat_altman_zZone_0": {
+        "message": "Зона риска"
+    },
+    "cat_altman_zZone_1": {
+        "message": "Серая зона"
+    },
+    "cat_altman_zZone_2": {
+        "message": "Безопасная зона"
+    },
+    "cat_altman_emergingZone_0": {
+        "message": "Зона риска"
+    },
+    "cat_altman_emergingZone_1": {
+        "message": "Серая зона"
+    },
+    "cat_altman_emergingZone_2": {
+        "message": "Безопасная зона"
+    },
+    "calc_leverageDegrees_name": {
+        "message": "Степени операционного и финансового рычага"
+    },
     "calc_leverageDegrees_desc": {
         "message": "Насколько изменение продаж меняет операционную прибыль и прибыль после процентов."
     },
     "calc_leverageDegrees_formula": {
         "message": "DOL = Маржинальный доход ÷ EBIT · DFL = EBIT ÷ (EBIT − Проценты) · DTL = DOL × DFL"
     },
-    "field_leverageDegrees_revenue": { "message": "Чистая выручка" },
-    "field_leverageDegrees_variableCosts": { "message": "Переменные затраты" },
-    "field_leverageDegrees_fixedCosts": { "message": "Постоянные затраты" },
-    "field_leverageDegrees_interestExpense": { "message": "Процентные расходы" },
-    "out_leverageDegrees_operatingLeverage": { "message": "Операционный рычаг (DOL)" },
-    "out_leverageDegrees_financialLeverage": { "message": "Финансовый рычаг (DFL)" },
-    "out_leverageDegrees_combinedLeverage": { "message": "Совокупный рычаг (DTL)" },
-    "out_leverageDegrees_ebit": { "message": "EBIT (операционная прибыль)" },
-    "calc_depreciation_name": { "message": "График амортизации" },
+    "field_leverageDegrees_revenue": {
+        "message": "Чистая выручка"
+    },
+    "field_leverageDegrees_variableCosts": {
+        "message": "Переменные затраты"
+    },
+    "field_leverageDegrees_fixedCosts": {
+        "message": "Постоянные затраты"
+    },
+    "field_leverageDegrees_interestExpense": {
+        "message": "Процентные расходы"
+    },
+    "out_leverageDegrees_operatingLeverage": {
+        "message": "Операционный рычаг (DOL)"
+    },
+    "out_leverageDegrees_financialLeverage": {
+        "message": "Финансовый рычаг (DFL)"
+    },
+    "out_leverageDegrees_combinedLeverage": {
+        "message": "Совокупный рычаг (DTL)"
+    },
+    "out_leverageDegrees_ebit": {
+        "message": "EBIT (операционная прибыль)"
+    },
+    "calc_depreciation_name": {
+        "message": "График амортизации"
+    },
     "calc_depreciation_desc": {
         "message": "Амортизация, накопленная амортизация и балансовая стоимость актива за год, тремя методами."
     },
     "calc_depreciation_formula": {
         "message": "Линейный = (Стоимость − Ликвид.) ÷ Срок · Уменьш. остаток = Балансовая × 2 ÷ Срок · По сумме чисел лет = (Стоимость − Ликвид.) × Остаток срока ÷ Σ лет"
     },
-    "field_depreciation_cost": { "message": "Стоимость актива" },
-    "field_depreciation_salvage": { "message": "Ликвидационная стоимость" },
-    "field_depreciation_lifeYears": { "message": "Срок службы (лет)" },
-    "field_depreciation_method": { "message": "Метод" },
-    "field_depreciation_year": { "message": "Год для показа" },
-    "out_depreciation_charge": { "message": "Амортизация за год" },
-    "out_depreciation_accumulated": { "message": "Накопленная амортизация" },
-    "out_depreciation_bookValue": { "message": "Балансовая стоимость" },
-    "choice_depreciation_method_1": { "message": "Линейный" },
-    "choice_depreciation_method_2": { "message": "Двойной уменьшаемый остаток" },
-    "choice_depreciation_method_3": { "message": "По сумме чисел лет" },
-    "calc_wacc_name": { "message": "WACC и стоимость капитала (CAPM)" },
+    "field_depreciation_cost": {
+        "message": "Стоимость актива"
+    },
+    "field_depreciation_salvage": {
+        "message": "Ликвидационная стоимость"
+    },
+    "field_depreciation_lifeYears": {
+        "message": "Срок службы (лет)"
+    },
+    "field_depreciation_method": {
+        "message": "Метод"
+    },
+    "field_depreciation_year": {
+        "message": "Год для показа"
+    },
+    "out_depreciation_charge": {
+        "message": "Амортизация за год"
+    },
+    "out_depreciation_accumulated": {
+        "message": "Накопленная амортизация"
+    },
+    "out_depreciation_bookValue": {
+        "message": "Балансовая стоимость"
+    },
+    "choice_depreciation_method_1": {
+        "message": "Линейный"
+    },
+    "choice_depreciation_method_2": {
+        "message": "Двойной уменьшаемый остаток"
+    },
+    "choice_depreciation_method_3": {
+        "message": "По сумме чисел лет"
+    },
+    "calc_wacc_name": {
+        "message": "WACC и стоимость капитала (CAPM)"
+    },
     "calc_wacc_desc": {
         "message": "Средняя стоимость финансирования компании: стоимость собственного капитала (CAPM) и долга после налога."
     },
     "calc_wacc_formula": {
         "message": "Ke = Rf + β × Премия · WACC = E ÷ (D + E) × Ke + D ÷ (D + E) × Kd × (1 − налог)"
     },
-    "field_wacc_equityValue": { "message": "Собств. капитал (стоимость)" },
-    "field_wacc_debtValue": { "message": "Стоимость долга" },
-    "field_wacc_riskFree": { "message": "Безрисковая ставка" },
-    "field_wacc_beta": { "message": "Бета" },
-    "field_wacc_marketPremium": { "message": "Рыночная премия" },
-    "field_wacc_costOfDebt": { "message": "Стоимость долга (до нал.)" },
-    "field_wacc_taxRate": { "message": "Ставка налога" },
-    "out_wacc_wacc": { "message": "WACC" },
-    "out_wacc_costOfEquity": { "message": "Стоимость собств. капитала (Ke)" },
-    "out_wacc_afterTaxCostOfDebt": { "message": "Стоимость долга после налога (Kd)" },
-    "out_wacc_equityWeight": { "message": "Доля собственного капитала" },
-    "out_wacc_debtWeight": { "message": "Доля долга" },
-    "calc_eva_name": { "message": "Экономическая добавленная стоимость (EVA)" },
-    "calc_eva_desc": { "message": "Зарабатывает ли бизнес больше, чем стоит вложенный в него капитал." },
+    "field_wacc_equityValue": {
+        "message": "Собств. капитал (стоимость)"
+    },
+    "field_wacc_debtValue": {
+        "message": "Стоимость долга"
+    },
+    "field_wacc_riskFree": {
+        "message": "Безрисковая ставка"
+    },
+    "field_wacc_beta": {
+        "message": "Бета"
+    },
+    "field_wacc_marketPremium": {
+        "message": "Рыночная премия"
+    },
+    "field_wacc_costOfDebt": {
+        "message": "Стоимость долга (до нал.)"
+    },
+    "field_wacc_taxRate": {
+        "message": "Ставка налога"
+    },
+    "out_wacc_wacc": {
+        "message": "WACC"
+    },
+    "out_wacc_costOfEquity": {
+        "message": "Стоимость собств. капитала (Ke)"
+    },
+    "out_wacc_afterTaxCostOfDebt": {
+        "message": "Стоимость долга после налога (Kd)"
+    },
+    "out_wacc_equityWeight": {
+        "message": "Доля собственного капитала"
+    },
+    "out_wacc_debtWeight": {
+        "message": "Доля долга"
+    },
+    "calc_eva_name": {
+        "message": "Экономическая добавленная стоимость (EVA)"
+    },
+    "calc_eva_desc": {
+        "message": "Зарабатывает ли бизнес больше, чем стоит вложенный в него капитал."
+    },
     "calc_eva_formula": {
         "message": "EVA = NOPAT − WACC × Инвест. капитал · NOPAT = EBIT × (1 − налог) · ROIC = NOPAT ÷ Инвест. капитал"
     },
-    "field_eva_ebit": { "message": "EBIT (операционная прибыль)" },
-    "field_eva_taxRate": { "message": "Ставка налога" },
-    "field_eva_investedCapital": { "message": "Инвестированный капитал" },
-    "field_eva_wacc": { "message": "Стоимость капитала (WACC)" },
-    "out_eva_eva": { "message": "Экономическая добавленная стоимость (EVA)" },
-    "out_eva_nopat": { "message": "NOPAT" },
-    "out_eva_roic": { "message": "Рентабельность инвест. капитала (ROIC)" },
-    "out_eva_spread": { "message": "Спред (ROIC − WACC)" },
-    "out_eva_capitalCharge": { "message": "Плата за капитал" },
-    "calc_freeCashFlow_name": { "message": "Свободный денежный поток (FCFF и FCFE)" },
+    "field_eva_ebit": {
+        "message": "EBIT (операционная прибыль)"
+    },
+    "field_eva_taxRate": {
+        "message": "Ставка налога"
+    },
+    "field_eva_investedCapital": {
+        "message": "Инвестированный капитал"
+    },
+    "field_eva_wacc": {
+        "message": "Стоимость капитала (WACC)"
+    },
+    "out_eva_eva": {
+        "message": "Экономическая добавленная стоимость (EVA)"
+    },
+    "out_eva_nopat": {
+        "message": "NOPAT"
+    },
+    "out_eva_roic": {
+        "message": "Рентабельность инвест. капитала (ROIC)"
+    },
+    "out_eva_spread": {
+        "message": "Спред (ROIC − WACC)"
+    },
+    "out_eva_capitalCharge": {
+        "message": "Плата за капитал"
+    },
+    "calc_freeCashFlow_name": {
+        "message": "Свободный денежный поток (FCFF и FCFE)"
+    },
     "calc_freeCashFlow_desc": {
         "message": "Денежные средства после операций и инвестиций: для всех поставщиков капитала (FCFF) и для акционеров (FCFE)."
     },
     "calc_freeCashFlow_formula": {
         "message": "FCFF = EBIT × (1 − налог) + Аморт. − CapEx − ΔОК · FCFE = FCFF − Проценты × (1 − налог) + Чистый долг"
     },
-    "field_freeCashFlow_ebit": { "message": "EBIT" },
-    "field_freeCashFlow_taxRate": { "message": "Ставка налога" },
-    "field_freeCashFlow_depreciation": { "message": "Амортизация" },
-    "field_freeCashFlow_capex": { "message": "CapEx (инвестиции)" },
-    "field_freeCashFlow_changeInWorkingCapital": { "message": "Прирост оборот. капитала" },
-    "field_freeCashFlow_interestExpense": { "message": "Процентные расходы" },
-    "field_freeCashFlow_netBorrowing": { "message": "Чистое заимствование" },
-    "out_freeCashFlow_fcff": { "message": "Свободный поток компании (FCFF)" },
-    "out_freeCashFlow_fcfe": { "message": "Свободный поток акционеров (FCFE)" },
-    "out_freeCashFlow_nopat": { "message": "NOPAT" },
-    "calc_bond_name": { "message": "Цена и дюрация облигации" },
-    "calc_bond_desc": { "message": "Цена купонной облигации, её премия или дисконт и чувствительность к доходности." },
+    "field_freeCashFlow_ebit": {
+        "message": "EBIT"
+    },
+    "field_freeCashFlow_taxRate": {
+        "message": "Ставка налога"
+    },
+    "field_freeCashFlow_depreciation": {
+        "message": "Амортизация"
+    },
+    "field_freeCashFlow_capex": {
+        "message": "CapEx (инвестиции)"
+    },
+    "field_freeCashFlow_changeInWorkingCapital": {
+        "message": "Прирост оборот. капитала"
+    },
+    "field_freeCashFlow_interestExpense": {
+        "message": "Процентные расходы"
+    },
+    "field_freeCashFlow_netBorrowing": {
+        "message": "Чистое заимствование"
+    },
+    "out_freeCashFlow_fcff": {
+        "message": "Свободный поток компании (FCFF)"
+    },
+    "out_freeCashFlow_fcfe": {
+        "message": "Свободный поток акционеров (FCFE)"
+    },
+    "out_freeCashFlow_nopat": {
+        "message": "NOPAT"
+    },
+    "calc_bond_name": {
+        "message": "Цена и дюрация облигации"
+    },
+    "calc_bond_desc": {
+        "message": "Цена купонной облигации, её премия или дисконт и чувствительность к доходности."
+    },
     "calc_bond_formula": {
         "message": "Цена = Σ Купон ÷ (1 + y)ᵗ + Номинал ÷ (1 + y)ⁿ · Модиф. дюрация = Маколея ÷ (1 + y)"
     },
-    "field_bond_faceValue": { "message": "Номинал" },
-    "field_bond_couponRate": { "message": "Ставка купона (в год)" },
-    "field_bond_yieldToMaturity": { "message": "Доходность к погашению (в год)" },
-    "field_bond_years": { "message": "Лет до погашения" },
-    "field_bond_frequency": { "message": "Купонов в год" },
-    "out_bond_price": { "message": "Цена облигации" },
-    "out_bond_premium": { "message": "Премия (+) или дисконт (−)" },
-    "out_bond_currentYield": { "message": "Текущая доходность" },
-    "out_bond_macaulayDuration": { "message": "Дюрация Маколея (лет)" },
-    "out_bond_modifiedDuration": { "message": "Модифицированная дюрация (лет)" },
-    "choice_bond_frequency_2": { "message": "Раз в полгода" },
-    "choice_bond_frequency_1": { "message": "Раз в год" },
-    "choice_bond_frequency_4": { "message": "Ежеквартально" },
-    "choice_bond_frequency_12": { "message": "Ежемесячно" },
-    "calc_rates_name": { "message": "Пересчёт ставок и реальная ставка" },
+    "field_bond_faceValue": {
+        "message": "Номинал"
+    },
+    "field_bond_couponRate": {
+        "message": "Ставка купона (в год)"
+    },
+    "field_bond_yieldToMaturity": {
+        "message": "Доходность к погашению (в год)"
+    },
+    "field_bond_years": {
+        "message": "Лет до погашения"
+    },
+    "field_bond_frequency": {
+        "message": "Купонов в год"
+    },
+    "out_bond_price": {
+        "message": "Цена облигации"
+    },
+    "out_bond_premium": {
+        "message": "Премия (+) или дисконт (−)"
+    },
+    "out_bond_currentYield": {
+        "message": "Текущая доходность"
+    },
+    "out_bond_macaulayDuration": {
+        "message": "Дюрация Маколея (лет)"
+    },
+    "out_bond_modifiedDuration": {
+        "message": "Модифицированная дюрация (лет)"
+    },
+    "choice_bond_frequency_2": {
+        "message": "Раз в полгода"
+    },
+    "choice_bond_frequency_1": {
+        "message": "Раз в год"
+    },
+    "choice_bond_frequency_4": {
+        "message": "Ежеквартально"
+    },
+    "choice_bond_frequency_12": {
+        "message": "Ежемесячно"
+    },
+    "calc_rates_name": {
+        "message": "Пересчёт ставок и реальная ставка"
+    },
     "calc_rates_desc": {
         "message": "Переводит номинальную ставку в эффективную, месячную и дневную и убирает инфляцию, чтобы найти реальную."
     },
     "calc_rates_formula": {
         "message": "Эффективная = (1 + номинальная ÷ m)ᵐ − 1 · Эквивалентная = (1 + эфф.)^(1 ÷ n) − 1 · Реальная = (1 + эфф.) ÷ (1 + инфляция) − 1"
     },
-    "field_rates_nominalRate": { "message": "Номинальная ставка (в год)" },
-    "field_rates_compounding": { "message": "Капитализация" },
-    "field_rates_inflation": { "message": "Инфляция (в год)" },
-    "out_rates_effectiveAnnual": { "message": "Эффективная годовая ставка" },
-    "out_rates_monthlyEquivalent": { "message": "Эквивалентная месячная ставка" },
-    "out_rates_dailyEquivalent": { "message": "Эквивалентная дневная ставка (252 дня)" },
-    "out_rates_realRate": { "message": "Реальная ставка (сверх инфляции)" },
-    "choice_rates_compounding_12": { "message": "Ежемесячно" },
-    "choice_rates_compounding_1": { "message": "Ежегодно" },
-    "choice_rates_compounding_2": { "message": "Раз в полгода" },
-    "choice_rates_compounding_4": { "message": "Ежеквартально" },
-    "choice_rates_compounding_365": { "message": "Ежедневно" },
-    "calc_amortization_name": { "message": "Дифференцированные и аннуитетные платежи (SAC и Price)" },
+    "field_rates_nominalRate": {
+        "message": "Номинальная ставка (в год)"
+    },
+    "field_rates_compounding": {
+        "message": "Капитализация"
+    },
+    "field_rates_inflation": {
+        "message": "Инфляция (в год)"
+    },
+    "out_rates_effectiveAnnual": {
+        "message": "Эффективная годовая ставка"
+    },
+    "out_rates_monthlyEquivalent": {
+        "message": "Эквивалентная месячная ставка"
+    },
+    "out_rates_dailyEquivalent": {
+        "message": "Эквивалентная дневная ставка (252 дня)"
+    },
+    "out_rates_realRate": {
+        "message": "Реальная ставка (сверх инфляции)"
+    },
+    "choice_rates_compounding_12": {
+        "message": "Ежемесячно"
+    },
+    "choice_rates_compounding_1": {
+        "message": "Ежегодно"
+    },
+    "choice_rates_compounding_2": {
+        "message": "Раз в полгода"
+    },
+    "choice_rates_compounding_4": {
+        "message": "Ежеквартально"
+    },
+    "choice_rates_compounding_365": {
+        "message": "Ежедневно"
+    },
+    "calc_amortization_name": {
+        "message": "Дифференцированные и аннуитетные платежи (SAC и Price)"
+    },
     "calc_amortization_desc": {
         "message": "Сравнивает две системы погашения: Price — равные платежи, SAC — одинаковая доля основного долга каждый месяц."
     },
     "calc_amortization_formula": {
         "message": "Price = P × i ÷ (1 − (1 + i)⁻ⁿ) · SAC = P ÷ n + остаток долга × i, где i = годовая ставка ÷ 12"
     },
-    "field_amortization_principal": { "message": "Сумма кредита" },
-    "field_amortization_annualRate": { "message": "Годовая процентная ставка" },
-    "field_amortization_termMonths": { "message": "Срок (месяцев)" },
-    "out_amortization_pricePayment": { "message": "Price: ежемесячный платёж" },
-    "out_amortization_priceTotalInterest": { "message": "Price: всего процентов" },
-    "out_amortization_sacFirstPayment": { "message": "SAC: первый платёж" },
-    "out_amortization_sacLastPayment": { "message": "SAC: последний платёж" },
-    "out_amortization_sacTotalInterest": { "message": "SAC: всего процентов" }
+    "field_amortization_principal": {
+        "message": "Сумма кредита"
+    },
+    "field_amortization_annualRate": {
+        "message": "Годовая процентная ставка"
+    },
+    "field_amortization_termMonths": {
+        "message": "Срок (месяцев)"
+    },
+    "out_amortization_pricePayment": {
+        "message": "Price: ежемесячный платёж"
+    },
+    "out_amortization_priceTotalInterest": {
+        "message": "Price: всего процентов"
+    },
+    "out_amortization_sacFirstPayment": {
+        "message": "SAC: первый платёж"
+    },
+    "out_amortization_sacLastPayment": {
+        "message": "SAC: последний платёж"
+    },
+    "out_amortization_sacTotalInterest": {
+        "message": "SAC: всего процентов"
+    },
+    "calc_policyYield_name": {
+        "message": "Вложение по ключевой ставке"
+    },
+    "calc_policyYield_desc": {
+        "message": "Сколько приносит после налога вложение, которое платит часть ключевой ставки центрального банка."
+    },
+    "calc_policyYield_formula": {
+        "message": "Чистая прибыль = сумма × ((1 + ставка × доля + спред)^годы − 1) × (1 − налог)"
+    },
+    "field_policyYield_amount": {
+        "message": "Вложенная сумма"
+    },
+    "field_policyYield_years": {
+        "message": "Срок (лет)"
+    },
+    "field_policyYield_policyRate": {
+        "message": "Ключевая ставка (в год)"
+    },
+    "field_policyYield_percentOfRate": {
+        "message": "Доля ключевой ставки, которую платят"
+    },
+    "field_policyYield_spread": {
+        "message": "Спред к ставке (в год)"
+    },
+    "field_policyYield_taxRate": {
+        "message": "Налоговая ставка"
+    },
+    "out_policyYield_netFinal": {
+        "message": "Чистая сумма в конце"
+    },
+    "out_policyYield_netProfit": {
+        "message": "Чистая прибыль"
+    },
+    "out_policyYield_tax": {
+        "message": "Подоходный налог"
+    },
+    "out_policyYield_netAnnualRate": {
+        "message": "Чистая ставка в год"
+    },
+    "calc_currencyVsPolicy_name": {
+        "message": "Доллар и ключевая ставка"
+    },
+    "calc_currencyVsPolicy_desc": {
+        "message": "Каким должен быть доллар в конце, чтобы хранение долларов обошло ключевую ставку вашей валюты? Сравнение в брутто, до подоходного налога."
+    },
+    "calc_currencyVsPolicy_formula": {
+        "message": "Безубыточный курс = результат ключевой ставки ÷ доллары в конце срока"
+    },
+    "field_currencyVsPolicy_amount": {
+        "message": "Вложенная сумма"
+    },
+    "field_currencyVsPolicy_months": {
+        "message": "Срок (месяцев)"
+    },
+    "field_currencyVsPolicy_spot": {
+        "message": "Доллар сегодня (местная валюта за US$)"
+    },
+    "field_currencyVsPolicy_expected": {
+        "message": "Ожидаемый доллар в конце"
+    },
+    "field_currencyVsPolicy_policyRate": {
+        "message": "Ключевая ставка (в год)"
+    },
+    "field_currencyVsPolicy_usdYield": {
+        "message": "Доходность доллара (в год, в US$)"
+    },
+    "out_currencyVsPolicy_breakEvenRate": {
+        "message": "Безубыточный курс доллара"
+    },
+    "out_currencyVsPolicy_requiredChange": {
+        "message": "Необходимое изменение доллара"
+    },
+    "out_currencyVsPolicy_localFinal": {
+        "message": "Вложение по ключевой ставке в конце"
+    },
+    "out_currencyVsPolicy_dollarFinal": {
+        "message": "Вложение в доллары в конце"
+    },
+    "out_currencyVsPolicy_difference": {
+        "message": "Доллар минус ключевая ставка"
+    },
+    "calc_realReturn_name": {
+        "message": "Реальная доходность (CDI и IPCA)"
+    },
+    "calc_realReturn_desc": {
+        "message": "Убирает инфляцию из доходности фиксированного дохода: сколько на самом деле приносит сверх IPCA вложение, платящее часть CDI."
+    },
+    "calc_realReturn_formula": {
+        "message": "Реальная ставка = (1 + чистая ставка) ÷ (1 + IPCA) − 1"
+    },
+    "field_realReturn_amount": {
+        "message": "Вложенная сумма"
+    },
+    "field_realReturn_months": {
+        "message": "Срок (месяцев)"
+    },
+    "field_realReturn_cdi": {
+        "message": "Ставка CDI (в год)"
+    },
+    "field_realReturn_percentOfRate": {
+        "message": "Выплачиваемая доля CDI"
+    },
+    "field_realReturn_ipca": {
+        "message": "Инфляция IPCA (за 12 месяцев)"
+    },
+    "field_realReturn_taxTreatment": {
+        "message": "Подоходный налог"
+    },
+    "out_realReturn_realAnnualRate": {
+        "message": "Реальная ставка в год (сверх инфляции)"
+    },
+    "out_realReturn_netFinal": {
+        "message": "Чистая сумма в конце"
+    },
+    "out_realReturn_realFinal": {
+        "message": "Чистая сумма в сегодняшних деньгах"
+    },
+    "out_realReturn_netAnnualRate": {
+        "message": "Чистая ставка в год"
+    },
+    "out_realReturn_taxRate": {
+        "message": "Налоговая ставка"
+    },
+    "choice_realReturn_taxTreatment_1": {
+        "message": "Регрессивная шкала (CDB, гособлигации)"
+    },
+    "choice_realReturn_taxTreatment_0": {
+        "message": "Освобождено от налога (LCI, LCA)"
+    },
+    "calc_priceFormation_name": {
+        "message": "Цена продажи с налогами и комиссией"
+    },
+    "calc_priceFormation_desc": {
+        "message": "Цена, которая покрывает себестоимость, налоги и комиссию с продажи, прочие расходы и желаемую маржу."
+    },
+    "calc_priceFormation_formula": {
+        "message": "Цена = себестоимость ÷ (1 − налоги − комиссия − расходы − маржа)"
+    },
+    "field_priceFormation_cost": {
+        "message": "Себестоимость единицы"
+    },
+    "field_priceFormation_salesTaxes": {
+        "message": "Налоги с цены продажи"
+    },
+    "field_priceFormation_commission": {
+        "message": "Комиссия с цены продажи"
+    },
+    "field_priceFormation_otherExpenses": {
+        "message": "Прочие расходы с цены продажи"
+    },
+    "field_priceFormation_margin": {
+        "message": "Желаемая маржа"
+    },
+    "out_priceFormation_price": {
+        "message": "Цена продажи"
+    },
+    "out_priceFormation_profit": {
+        "message": "Прибыль на единицу"
+    },
+    "out_priceFormation_markupMultiplier": {
+        "message": "Множитель наценки"
+    },
+    "out_priceFormation_deductions": {
+        "message": "Всего вычтено из цены"
+    },
+    "calc_employerCost_name": {
+        "message": "Стоимость сотрудника (CLT)"
+    },
+    "calc_employerCost_desc": {
+        "message": "Сколько на самом деле стоит компании в месяц сотрудник по бразильскому договору CLT: зарплата, 13-я зарплата, отпуск, соцвзносы и льготы."
+    },
+    "calc_employerCost_formula": {
+        "message": "Стоимость = зарплата × (1 + 13-я зарплата + отпуск) × (1 + взносы) + льготы"
+    },
+    "field_employerCost_salary": {
+        "message": "Валовая зарплата в месяц"
+    },
+    "field_employerCost_benefits": {
+        "message": "Льготы в месяц"
+    },
+    "field_employerCost_inss": {
+        "message": "INSS работодателя"
+    },
+    "field_employerCost_rat": {
+        "message": "RAT (страхование от несчастных случаев на работе)"
+    },
+    "field_employerCost_thirdParties": {
+        "message": "Взносы третьим лицам (Sistema S)"
+    },
+    "field_employerCost_fgts": {
+        "message": "FGTS"
+    },
+    "out_employerCost_monthlyCost": {
+        "message": "Ежемесячная стоимость для компании"
+    },
+    "out_employerCost_annualCost": {
+        "message": "Годовая стоимость"
+    },
+    "out_employerCost_costMultiplier": {
+        "message": "Стоимость в кратном отношении к зарплате"
+    },
+    "out_employerCost_chargesAndProvisions": {
+        "message": "Взносы и резервы в месяц"
+    },
+    "calc_simplesNacional_name": {
+        "message": "Налог Simples Nacional"
+    },
+    "calc_simplesNacional_desc": {
+        "message": "Налог малой бразильской компании по режиму Simples Nacional, по приложению и диапазону выручки. Использует таблицы Дополнительного закона 123/2006; проверьте действующую редакцию. При выручке свыше 3,6 млн R$ ICMS и ISS платятся отдельно."
+    },
+    "calc_simplesNacional_formula": {
+        "message": "Эффективная ставка = (RBT12 × номинальная ставка − вычет) ÷ RBT12"
+    },
+    "field_simplesNacional_revenue12Months": {
+        "message": "Выручка за последние 12 месяцев (RBT12)"
+    },
+    "field_simplesNacional_monthlyRevenue": {
+        "message": "Выручка за месяц"
+    },
+    "field_simplesNacional_annex": {
+        "message": "Приложение"
+    },
+    "out_simplesNacional_monthlyTax": {
+        "message": "Налог за месяц"
+    },
+    "out_simplesNacional_effectiveRate": {
+        "message": "Эффективная ставка"
+    },
+    "out_simplesNacional_nominalRate": {
+        "message": "Номинальная ставка диапазона"
+    },
+    "out_simplesNacional_band": {
+        "message": "Диапазон выручки"
+    },
+    "choice_simplesNacional_annex_1": {
+        "message": "Приложение I – Торговля"
+    },
+    "choice_simplesNacional_annex_2": {
+        "message": "Приложение II – Промышленность"
+    },
+    "choice_simplesNacional_annex_3": {
+        "message": "Приложение III – Услуги"
+    },
+    "choice_simplesNacional_annex_4": {
+        "message": "Приложение IV – Услуги (взносы на оплату труда отдельно)"
+    },
+    "choice_simplesNacional_annex_5": {
+        "message": "Приложение V – Услуги (интеллектуальные)"
+    },
+    "group_rates": {
+        "message": "Ключевая ставка и валютный курс"
+    },
+    "group_brazil": {
+        "message": "Бразилия: зарплата и налоги"
+    },
+    "col_period": {
+        "message": "Период"
+    },
+    "col_payment": {
+        "message": "Платёж"
+    },
+    "col_interest": {
+        "message": "Проценты"
+    },
+    "col_principal": {
+        "message": "Основной долг"
+    },
+    "col_balance": {
+        "message": "Остаток"
+    },
+    "col_pricePayment": {
+        "message": "Платёж Price"
+    },
+    "col_priceBalance": {
+        "message": "Остаток Price"
+    },
+    "col_sacPayment": {
+        "message": "Платёж SAC"
+    },
+    "col_sacBalance": {
+        "message": "Остаток SAC"
+    },
+    "col_year": {
+        "message": "Год"
+    },
+    "col_charge": {
+        "message": "Амортизация"
+    },
+    "col_accumulated": {
+        "message": "Накопленная"
+    },
+    "col_bookValue": {
+        "message": "Балансовая стоимость"
+    },
+    "col_cashFlow": {
+        "message": "Денежный поток"
+    },
+    "col_presentValue": {
+        "message": "Текущая стоимость"
+    },
+    "col_cumulative": {
+        "message": "Нарастающим итогом"
+    },
+    "col_cumulativePresent": {
+        "message": "Нарастающим итогом (дисконтированный)"
+    },
+    "col_deposited": {
+        "message": "Внесено"
+    },
+    "col_interestEarned": {
+        "message": "Начисленные проценты"
+    },
+    "detailsOpen": {
+        "message": "Ещё"
+    },
+    "detailsOpenTitle": {
+        "message": "График, анализ «что если» и сохранённые сценарии"
+    },
+    "tabSchedule": {
+        "message": "График"
+    },
+    "tabSensitivity": {
+        "message": "Что если"
+    },
+    "tabScenarios": {
+        "message": "Сценарии"
+    },
+    "exportCsv": {
+        "message": "Экспорт в CSV"
+    },
+    "statusCsvSaved": {
+        "message": "Файл CSV создан."
+    },
+    "sensitivityHint": {
+        "message": "Меняет одно значение на 10 % и 20 % вверх и вниз и показывает результат."
+    },
+    "sensVary": {
+        "message": "Значение для изменения"
+    },
+    "sensResult": {
+        "message": "Результат"
+    },
+    "sensChange": {
+        "message": "Изменение"
+    },
+    "sensInput": {
+        "message": "Значение"
+    },
+    "sensNone": {
+        "message": "Это значение равно нулю, поэтому его нельзя менять."
+    },
+    "scenarioName": {
+        "message": "Название сценария"
+    },
+    "scenarioSave": {
+        "message": "Сохранить текущие данные"
+    },
+    "scenarioEmpty": {
+        "message": "Для этого калькулятора пока нет сохранённых сценариев. Они хранятся на этом устройстве, пока вы их не удалите."
+    },
+    "scenarioLoad": {
+        "message": "Загрузить"
+    },
+    "scenarioDelete": {
+        "message": "Удалить"
+    },
+    "scenarioCurrent": {
+        "message": "Текущий"
+    },
+    "statusScenarioSaved": {
+        "message": "Сценарий сохранён."
+    },
+    "marketNone": {
+        "message": "Для этой валюты нет источника центрального банка. Введите значения."
+    },
+    "scenarioDefaultName": {
+        "message": "Сценарий $NUMBER$",
+        "placeholders": {
+            "number": {
+                "content": "$1"
+            }
+        }
+    },
+    "scenarioReplaced": {
+        "message": "Сохранено. Для каждого калькулятора хранится до $COUNT$ сценариев, поэтому самый старый заменён.",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "marketPolicy": {
+        "message": "Ключевая ставка $RATE$",
+        "placeholders": {
+            "rate": {
+                "content": "$1"
+            }
+        }
+    },
+    "marketDollar": {
+        "message": "Доллар $RATE$",
+        "placeholders": {
+            "rate": {
+                "content": "$1"
+            }
+        }
+    }
 }
