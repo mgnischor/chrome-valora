@@ -22,6 +22,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { SOURCE_ORIGINS } from "../src/shared/sources";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const manifest = JSON.parse(readFileSync(path.join(ROOT, "public", "manifest.json"), "utf8"));
@@ -39,7 +40,10 @@ describe("manifest permissions", () => {
     it("requests exactly the permissions that are justified in the store documentation", () => {
         expect([...manifest.permissions].sort()).toEqual(["storage"]);
         expect(manifest).not.toHaveProperty("optional_permissions");
-        expect(manifest.optional_host_permissions).toEqual(["https://api.bcb.gov.br/*"]);
+        expect(new Set(manifest.optional_host_permissions)).toEqual(
+            new Set(SOURCE_ORIGINS.map((origin) => `${origin}/*`))
+        );
+        expect(manifest.optional_host_permissions).toHaveLength(SOURCE_ORIGINS.length);
     });
 
     it("documents every permission in docs/chrome-web-store.md", () => {
@@ -47,9 +51,10 @@ describe("manifest permissions", () => {
         for (const permission of manifest.permissions) {
             expect(document, `no justification for ${permission}`).toContain(`### ${permission}`);
         }
+        expect(document).toContain("### Optional host permissions");
         for (const pattern of manifest.optional_host_permissions) {
             const host = new URL(pattern.replace("/*", "")).host;
-            expect(document, `no justification for ${host}`).toContain(`### ${host}`);
+            expect(document, `no justification for ${host}`).toContain(host);
         }
     });
 
@@ -96,12 +101,13 @@ describe("content security policy", () => {
         expect(directives.get("form-action")).toEqual(["'none'"]);
     });
 
-    it("allows network requests to the Central Bank API and nowhere else", () => {
-        expect(directives.get("connect-src")).toEqual(["https://api.bcb.gov.br"]);
+    it("allows network requests to the central bank feeds and nowhere else", () => {
+        expect(new Set(directives.get("connect-src"))).toEqual(new Set(SOURCE_ORIGINS));
+        for (const source of directives.get("connect-src")!) expect(source).toMatch(/^https:\/\/[a-z.-]+$/);
     });
 
-    it("grants the optional host permission only to the origin that the policy allows", () => {
-        const [origin] = directives.get("connect-src")!;
-        expect(manifest.optional_host_permissions).toEqual([`${origin}/*`]);
+    it("grants the optional host permissions only to the origins that the policy allows", () => {
+        const origins = directives.get("connect-src")!;
+        expect(manifest.optional_host_permissions).toEqual(origins.map((origin) => `${origin}/*`));
     });
 });
