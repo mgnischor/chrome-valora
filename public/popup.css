@@ -501,3 +501,157 @@ textarea {
     unicode-bidi: isolate;
     direction: ltr;
 }
+
+/* Details view: schedule, what-if analysis and saved scenarios. */
+.details {
+    flex: 1;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.details .settings-head h2 {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.details .settings-head .status {
+    flex: none;
+    max-width: 40%;
+}
+
+.tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+}
+
+.tabs button {
+    padding: 4px 10px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    color: var(--muted);
+}
+
+.tabs button[aria-selected="true"] {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+}
+
+.panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+}
+
+.table-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+table.data th,
+table.data td {
+    padding: 3px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: end;
+    white-space: nowrap;
+}
+
+table.data th[scope="row"] {
+    font-weight: 600;
+    text-align: start;
+}
+
+table.data thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--card);
+    vertical-align: bottom;
+}
+
+table.data thead th:first-child {
+    text-align: start;
+}
+
+table.data tr.base td,
+table.data tr.base th {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    font-weight: 700;
+}
+
+.panel-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chart {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    color: var(--accent);
+}
+
+.chart-line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+}
+
+.chart-area {
+    fill: currentColor;
+    opacity: 0.15;
+}
+
+.chart-zero {
+    stroke: var(--border);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.scenario-form {
+    display: flex;
+    gap: 6px;
+}
+
+.scenario-form input {
+    flex: 1;
+}
+
+.scenario-actions {
+    display: flex;
+    gap: 4px;
+    justify-content: flex-end;
+    margin-top: 2px;
+}
+
+.scenario-actions button {
+    padding: 1px 6px;
+    font-size: 11px;
+}
+
+table.data tr.result-row th {
+    color: var(--muted);
+}
+
+/* The first column of a schedule (the period or the year) reads like a row heading, so it lines up with its heading. */
+table.data td:first-child {
+    text-align: start;
+}
