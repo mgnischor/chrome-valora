@@ -19,7 +19,7 @@
     limitations under the License.
 */
 import type defaultMessages from "../locales/en_US.json";
-import { CATALOG, type MessageEntry } from "./catalog";
+import { DEFAULT_MESSAGES, LOADERS, type MessageEntry, type Messages } from "./catalog";
 import {
     AUTO_LANGUAGE,
     DEFAULT_LOCALE,
@@ -49,18 +49,51 @@ const ATTRIBUTE_BINDINGS = [
 /** The language the lookups below currently use. */
 let activeLocale: LocaleCode = DEFAULT_LOCALE;
 
+/** The languages loaded so far. English is always there, because it is the fallback of every other language. */
+const loaded = new Map<LocaleCode, Messages>([[DEFAULT_LOCALE, DEFAULT_MESSAGES]]);
+
 /**
- * Chooses the language used by {@link t} and friends.
+ * The language changes waiting to run. Changes are applied one at a time, in request order, so that a slow download
+ * cannot make an earlier choice win over a later one.
+ */
+let queue: Promise<unknown> = Promise.resolve();
+
+/**
+ * Chooses the language used by {@link t} and friends, loading its translations when they are not loaded yet.
  *
  * The extension can follow the browser or use a language of the user's choice. Chrome's own
- * `chrome.i18n` is not used for this, because it cannot be told to use another language.
+ * `chrome.i18n` is not used for this, because it cannot be told to use another language. Each language is a separate
+ * file that is read only when it is needed. If the file cannot be read, English is used instead.
  *
  * @param preference - `"auto"` to follow the browser, or the code of a supported language.
  * @param browserLanguage - The browser's UI language tag, used when `preference` is `"auto"`.
  * @returns The language that is now active.
  */
-export function setLanguage(preference: string, browserLanguage: string): LocaleCode {
-    activeLocale = preference !== AUTO_LANGUAGE && isLocaleCode(preference) ? preference : matchLocale(browserLanguage);
+export function setLanguage(preference: string, browserLanguage: string): Promise<LocaleCode> {
+    const run = queue.then(() => applyLanguage(preference, browserLanguage));
+    queue = run.catch(() => undefined);
+    return run;
+}
+
+/**
+ * Applies one language change. It runs inside the queue of {@link setLanguage}, so the active language always ends up
+ * as the last one requested.
+ *
+ * @param preference - `"auto"` to follow the browser, or the code of a supported language.
+ * @param browserLanguage - The browser's UI language tag, used when `preference` is `"auto"`.
+ * @returns The language that is now active.
+ */
+async function applyLanguage(preference: string, browserLanguage: string): Promise<LocaleCode> {
+    const code = preference !== AUTO_LANGUAGE && isLocaleCode(preference) ? preference : matchLocale(browserLanguage);
+    if (code !== "en_US" && !loaded.has(code)) {
+        try {
+            loaded.set(code, await LOADERS[code]());
+        } catch {
+            activeLocale = DEFAULT_LOCALE;
+            return activeLocale;
+        }
+    }
+    activeLocale = code;
     return activeLocale;
 }
 
@@ -133,7 +166,7 @@ export function formatMessage(entry: MessageEntry, substitutions?: Substitutions
  * @returns The localized text, or the key itself when the message is missing everywhere.
  */
 export function t(key: MessageKey, substitutions?: Substitutions): string {
-    const entry = CATALOG[activeLocale][key] ?? CATALOG[DEFAULT_LOCALE][key];
+    const entry = loaded.get(activeLocale)?.[key] ?? DEFAULT_MESSAGES[key];
     return entry ? formatMessage(entry, substitutions) : key;
 }
 
