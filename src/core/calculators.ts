@@ -46,9 +46,12 @@ import {
     BUSINESS_DAYS_PER_YEAR,
     accrualFactor,
     breakEvenPercentOfRate,
+    SIMPLES_REVENUE_LIMIT,
     calendarDays,
+    employerMonthlyCost,
     incomeTaxRate,
     savingsFactor,
+    simplesRate,
 } from "./brazil";
 import {
     ceilStable,
@@ -61,6 +64,13 @@ import {
     paybackPeriods,
     presentValue,
 } from "./finance";
+import {
+    amortizationSchedule,
+    depreciationRows,
+    futureValueSchedule,
+    investmentSchedule,
+    loanSchedule,
+} from "./schedules";
 import type { Calculator, CategoryRatings, FieldSpec, GroupId, RatingBands, Values } from "./types";
 
 /** Calculators are listed under these headings, in this order. */
@@ -70,7 +80,9 @@ export const GROUPS: readonly GroupId[] = [
     "liquidity",
     "accounting",
     "investment",
+    "rates",
     "markets",
+    "brazil",
 ];
 
 /** Largest number of cash flows accepted by the investment analysis. */
@@ -418,6 +430,9 @@ const investment = define({
             discountedPayback: paybackPeriods(initial, flows, rate),
         };
     },
+    schedule(values) {
+        return investmentSchedule(num(values, "rate"), num(values, "initialInvestment"), list(values, "cashFlows"));
+    },
 });
 
 const futureValueCalculator = define({
@@ -452,6 +467,15 @@ const futureValueCalculator = define({
             interestEarned: total === null ? null : total - deposits,
         };
     },
+    schedule(values) {
+        return futureValueSchedule(
+            num(values, "presentValue"),
+            num(values, "contribution"),
+            num(values, "annualRate"),
+            num(values, "years"),
+            num(values, "frequency")
+        );
+    },
 });
 
 const loan = define({
@@ -477,6 +501,9 @@ const loan = define({
             totalPaid,
             totalInterest: totalPaid === null ? null : totalPaid - principal,
         };
+    },
+    schedule(values) {
+        return loanSchedule(num(values, "principal"), num(values, "annualRate") / 12, num(values, "termMonths"));
     },
 });
 
@@ -611,6 +638,207 @@ const dollarVsSelic = define({
             selicFinal,
             dollarFinal: dollarsAtEnd * num(values, "expected"),
             difference: dollarsAtEnd * num(values, "expected") - selicFinal,
+        };
+    },
+});
+
+/** The policy rate of the central bank of the chosen currency, which can be filled in from its feed. */
+const policyRateField: FieldSpec = percent("policyRate", 0.05, { min: -0.05, max: 3, source: "policyRate" });
+
+const policyYield = define({
+    id: "policyYield",
+    group: "rates",
+    fields: [
+        positiveAmount("amount", 10_000),
+        { id: "years", kind: "number", min: 0, minExclusive: true, max: 100, example: 3 },
+        policyRateField,
+        percent("percentOfRate", 1, { min: 0, max: 10, default: 1 }),
+        percent("spread", 0.005, { min: -0.5, max: 1, default: 0 }),
+        percent("taxRate", 0.15, { min: 0, max: 1, default: 0 }),
+    ],
+    outputs: [
+        { id: "netFinal", kind: "currency" },
+        { id: "netProfit", kind: "currency", rating: SIGN },
+        { id: "tax", kind: "currency" },
+        { id: "netAnnualRate", kind: "percent" },
+    ],
+    calculate(values) {
+        const amount = num(values, "amount");
+        const years = num(values, "years");
+        const annual = num(values, "policyRate") * num(values, "percentOfRate") + num(values, "spread");
+        const growth = annual > -1 ? (1 + annual) ** years : null;
+        const grossProfit = growth === null ? null : amount * (growth - 1);
+        const tax = grossProfit === null ? null : Math.max(grossProfit, 0) * num(values, "taxRate");
+        const netProfit = grossProfit === null || tax === null ? null : grossProfit - tax;
+        return {
+            netFinal: netProfit === null ? null : amount + netProfit,
+            netProfit,
+            tax,
+            netAnnualRate: netProfit === null ? null : compoundGrowthRate(amount, amount + netProfit, years),
+        };
+    },
+});
+
+const currencyVsPolicy = define({
+    id: "currencyVsPolicy",
+    group: "rates",
+    fields: [
+        positiveAmount("amount", 10_000),
+        monthsField,
+        positiveAmount("spot", 5, { source: "usdRate" }),
+        positiveAmount("expected", 5.4),
+        policyRateField,
+        percent("usdYield", 0.045, { min: -0.5, max: 1 }),
+    ],
+    outputs: [
+        { id: "breakEvenRate", kind: "exchangeRate" },
+        { id: "requiredChange", kind: "percent" },
+        { id: "localFinal", kind: "currency" },
+        { id: "dollarFinal", kind: "currency" },
+        { id: "difference", kind: "currency", rating: SIGN },
+    ],
+    calculate(values) {
+        const amount = num(values, "amount");
+        const years = num(values, "months") / 12;
+        const spot = num(values, "spot");
+        const localFinal = amount * (1 + num(values, "policyRate")) ** years;
+        const dollarsAtEnd = (amount / spot) * (1 + num(values, "usdYield")) ** years;
+        const breakEvenRate = divide(localFinal, dollarsAtEnd);
+        return {
+            breakEvenRate,
+            requiredChange: breakEvenRate === null ? null : breakEvenRate / spot - 1,
+            localFinal,
+            dollarFinal: dollarsAtEnd * num(values, "expected"),
+            difference: dollarsAtEnd * num(values, "expected") - localFinal,
+        };
+    },
+});
+
+const realReturn = define({
+    id: "realReturn",
+    group: "markets",
+    fields: [
+        reais("amount", 10_000),
+        monthsField,
+        percent("cdi", 0.1365, { min: 0, max: 1, source: "cdi" }),
+        percent("percentOfRate", 1.05, { min: 0, max: 5, default: 1 }),
+        percent("ipca", 0.0463, { min: -0.5, max: 1, source: "ipca" }),
+        { id: "taxTreatment", kind: "choice", choices: [1, 0], example: 1 },
+    ],
+    outputs: [
+        { id: "realAnnualRate", kind: "percent", rating: SIGN },
+        { id: "netFinal", kind: "currency", currency: "BRL" },
+        { id: "realFinal", kind: "currency", currency: "BRL" },
+        { id: "netAnnualRate", kind: "percent" },
+        { id: "taxRate", kind: "percent" },
+    ],
+    calculate(values) {
+        const amount = num(values, "amount");
+        const months = num(values, "months");
+        const grossProfit = amount * (accrualFactor(num(values, "cdi"), num(values, "percentOfRate"), months) - 1);
+        const taxRate = num(values, "taxTreatment") === 1 ? incomeTaxRate(calendarDays(months)) : 0;
+        const netFinal = amount + grossProfit * (1 - taxRate);
+        const netAnnualRate = compoundGrowthRate(amount, netFinal, months / 12);
+        const inflation = num(values, "ipca");
+        return {
+            realAnnualRate: netAnnualRate === null ? null : (1 + netAnnualRate) / (1 + inflation) - 1,
+            netFinal,
+            realFinal: netFinal / (1 + inflation) ** (months / 12),
+            netAnnualRate,
+            taxRate,
+        };
+    },
+});
+
+const priceFormation = define({
+    id: "priceFormation",
+    group: "profitability",
+    fields: [
+        positiveAmount("cost", 60),
+        percent("salesTaxes", 0.18, { min: 0, max: 1, default: 0 }),
+        percent("commission", 0.05, { min: 0, max: 1, default: 0 }),
+        percent("otherExpenses", 0.07, { min: 0, max: 1, default: 0 }),
+        percent("margin", 0.2, { min: 0, max: 1 }),
+    ],
+    outputs: [
+        { id: "price", kind: "currency" },
+        { id: "profit", kind: "currency", rating: SIGN },
+        { id: "markupMultiplier", kind: "multiple" },
+        { id: "deductions", kind: "percent" },
+    ],
+    calculate(values) {
+        const cost = num(values, "cost");
+        const deductions =
+            num(values, "salesTaxes") +
+            num(values, "commission") +
+            num(values, "otherExpenses") +
+            num(values, "margin");
+        const price = deductions < 1 ? cost / (1 - deductions) : null;
+        return {
+            price,
+            profit: price === null ? null : price * num(values, "margin"),
+            markupMultiplier: price === null ? null : divide(price, cost),
+            deductions,
+        };
+    },
+});
+
+const employerCost = define({
+    id: "employerCost",
+    group: "brazil",
+    fields: [
+        reais("salary", 5_000),
+        amount("benefits", 800, { currency: "BRL", default: 0 }),
+        percent("inss", 0.2, { min: 0, max: 1, default: 0 }),
+        percent("rat", 0.02, { min: 0, max: 1, default: 0 }),
+        percent("thirdParties", 0.058, { min: 0, max: 1, default: 0 }),
+        percent("fgts", 0.08, { min: 0, max: 1, default: 0 }),
+    ],
+    outputs: [
+        { id: "monthlyCost", kind: "currency", currency: "BRL" },
+        { id: "annualCost", kind: "currency", currency: "BRL" },
+        { id: "costMultiplier", kind: "multiple" },
+        { id: "chargesAndProvisions", kind: "currency", currency: "BRL" },
+    ],
+    calculate(values) {
+        const salary = num(values, "salary");
+        const benefits = num(values, "benefits");
+        const monthlyCost = employerMonthlyCost(salary, benefits, [
+            num(values, "inss"),
+            num(values, "rat"),
+            num(values, "thirdParties"),
+            num(values, "fgts"),
+        ]);
+        return {
+            monthlyCost,
+            annualCost: monthlyCost * 12,
+            costMultiplier: divide(monthlyCost, salary),
+            chargesAndProvisions: monthlyCost - salary - benefits,
+        };
+    },
+});
+
+const simplesNacional = define({
+    id: "simplesNacional",
+    group: "brazil",
+    fields: [
+        positiveAmount("revenue12Months", 900_000, { currency: "BRL", max: SIMPLES_REVENUE_LIMIT }),
+        reais("monthlyRevenue", 80_000),
+        { id: "annex", kind: "choice", choices: [1, 2, 3, 4, 5], example: 1 },
+    ],
+    outputs: [
+        { id: "monthlyTax", kind: "currency", currency: "BRL" },
+        { id: "effectiveRate", kind: "percent" },
+        { id: "nominalRate", kind: "percent" },
+        { id: "band", kind: "number" },
+    ],
+    calculate(values) {
+        const rate = simplesRate(num(values, "annex"), num(values, "revenue12Months"));
+        return {
+            monthlyTax: rate === null ? null : num(values, "monthlyRevenue") * rate.effectiveRate,
+            effectiveRate: rate?.effectiveRate ?? null,
+            nominalRate: rate?.nominalRate ?? null,
+            band: rate?.band ?? null,
         };
     },
 });
@@ -855,6 +1083,14 @@ const depreciation = define({
         );
         return { ...schedule };
     },
+    schedule(values) {
+        return depreciationRows(
+            num(values, "method"),
+            num(values, "cost"),
+            num(values, "salvage"),
+            num(values, "lifeYears")
+        );
+    },
 });
 
 const wacc = define({
@@ -1043,6 +1279,13 @@ const amortization = define({
             sacTotalInterest: sac?.totalInterest ?? null,
         };
     },
+    schedule(values) {
+        return amortizationSchedule(
+            num(values, "principal"),
+            num(values, "annualRate") / 12,
+            num(values, "termMonths")
+        );
+    },
 });
 
 /** Every calculator, in the order they are listed in the popup. */
@@ -1076,6 +1319,12 @@ export const CALCULATORS = [
     savings,
     dollarConversion,
     dollarVsSelic,
+    realReturn,
+    policyYield,
+    currencyVsPolicy,
+    priceFormation,
+    employerCost,
+    simplesNacional,
 ] as const;
 
 /** The id of a calculator. */
