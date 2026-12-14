@@ -109,6 +109,15 @@
                             <button id="copy" type="button" class="primary" data-i18n="copyResults" disabled>
                                 Copy results
                             </button>
+                            <button
+                                id="details-open"
+                                type="button"
+                                title="Schedule, what-if analysis and saved scenarios"
+                                data-i18n="detailsOpen"
+                                data-i18n-title="detailsOpenTitle"
+                            >
+                                More
+                            </button>
                             <p id="status" class="status" role="status" aria-live="polite"></p>
                         </div>
                     </section>
@@ -118,6 +127,103 @@
                     Computed on your device; nothing you type is sent anywhere. Estimates, not financial advice.
                 </footer>
             </div>
+
+            <section
+                id="details-view"
+                class="card details"
+                aria-label="Schedule, what-if analysis and saved scenarios"
+                data-i18n-aria-label="detailsOpenTitle"
+                hidden
+            >
+                <div class="settings-head">
+                    <button id="details-back" type="button" class="primary" data-i18n="settingsBack">Back</button>
+                    <h2 id="details-title"></h2>
+                    <p id="details-status" class="status" role="status" aria-live="polite"></p>
+                </div>
+                <div class="tabs" role="tablist">
+                    <button id="tab-schedule" type="button" role="tab" aria-selected="false" data-i18n="tabSchedule">
+                        Schedule
+                    </button>
+                    <button
+                        id="tab-sensitivity"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-i18n="tabSensitivity"
+                    >
+                        What-if
+                    </button>
+                    <button id="tab-scenarios" type="button" role="tab" aria-selected="false" data-i18n="tabScenarios">
+                        Scenarios
+                    </button>
+                </div>
+                <p id="details-empty" class="muted" data-i18n="resultsEmpty" hidden>
+                    Fill in the fields to see the results.
+                </p>
+
+                <div id="panel-schedule" class="panel" role="tabpanel" aria-labelledby="tab-schedule" hidden>
+                    <div class="table-scroll">
+                        <table id="schedule-table" class="data"></table>
+                    </div>
+                    <div class="panel-foot">
+                        <svg
+                            id="schedule-chart"
+                            class="chart"
+                            viewBox="0 0 300 64"
+                            preserveAspectRatio="none"
+                            role="img"
+                        ></svg>
+                        <button id="schedule-csv" type="button" data-i18n="exportCsv">Export CSV</button>
+                    </div>
+                </div>
+
+                <div id="panel-sensitivity" class="panel" role="tabpanel" aria-labelledby="tab-sensitivity" hidden>
+                    <p class="hint" data-i18n="sensitivityHint">
+                        Changes one input by 10 % and 20 %, up and down, and shows the result.
+                    </p>
+                    <div class="field-pair">
+                        <div class="field">
+                            <label for="sens-field" data-i18n="sensVary">Input to vary</label>
+                            <select id="sens-field"></select>
+                        </div>
+                        <div class="field">
+                            <label for="sens-output" data-i18n="sensResult">Result</label>
+                            <select id="sens-output"></select>
+                        </div>
+                    </div>
+                    <p id="sens-note" class="hint" data-i18n="sensNone" hidden>
+                        This input is zero, so it cannot be varied.
+                    </p>
+                    <div class="table-scroll">
+                        <table id="sens-table" class="data"></table>
+                    </div>
+                </div>
+
+                <div id="panel-scenarios" class="panel" role="tabpanel" aria-labelledby="tab-scenarios" hidden>
+                    <div class="scenario-form">
+                        <label class="visually-hidden" for="scenario-name" data-i18n="scenarioName">
+                            Scenario name
+                        </label>
+                        <input
+                            id="scenario-name"
+                            type="text"
+                            autocomplete="off"
+                            placeholder="Scenario name"
+                            data-i18n-placeholder="scenarioName"
+                        />
+                        <button id="scenario-save" type="button" class="primary" data-i18n="scenarioSave">
+                            Save current inputs
+                        </button>
+                        <button id="scenario-csv" type="button" data-i18n="exportCsv">Export CSV</button>
+                    </div>
+                    <p id="scenario-empty" class="hint" data-i18n="scenarioEmpty">
+                        No saved scenarios for this calculator yet. They stay on this device until you delete them.
+                    </p>
+                    <div class="table-scroll">
+                        <table id="scenario-table" class="data"></table>
+                    </div>
+                </div>
+            </section>
 
             <section
                 id="settings-view"
@@ -160,18 +266,16 @@
                 <div class="field">
                     <label class="check">
                         <input id="live-rates" type="checkbox" />
-                        <span data-i18n="liveRatesLabel"
-                            >Fetch the Selic rate and the dollar quote from the Central Bank of Brazil</span
-                        >
+                        <span data-i18n="liveRatesLabel">Fetch policy rates and dollar quotes from central banks</span>
                     </label>
                     <p class="hint" data-i18n="liveRatesHint">
-                        Off by default. When on, Chrome asks permission to contact api.bcb.gov.br, which receives no
-                        information about you. Turning this off removes the permission.
+                        Off by default. When on, Chrome asks permission to contact the central bank of your currency,
+                        which receives no information about you. Turning this off removes the permissions.
                     </p>
                 </div>
                 <p id="settings-status" class="status" role="status" aria-live="polite"></p>
             </section>
         </main>
-        <script src="popup.js"></script>
+        <script type="module" src="popup.js"></script>
     </body>
 </html>
