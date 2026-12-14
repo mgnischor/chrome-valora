@@ -84,3 +84,9 @@ export const categoryKey = (calculator: string, output: string, value: number): 
  */
 export const choiceKey = (calculator: string, field: string, value: number): MessageKey =>
     `choice_${calculator}_${field}_${value}` as MessageKey;
+
+/**
+ * @param column - Column id of a schedule.
+ * @returns Key of the column heading, which every calculator's table shares.
+ */
+export const scheduleColumnKey = (column: string): MessageKey => `col_${column}` as MessageKey;
