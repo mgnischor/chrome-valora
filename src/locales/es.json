@@ -1,551 +1,1766 @@
 {
-    "extName": { "message": "Valora – Calculadora Empresarial" },
-    "extShortName": { "message": "Valora" },
+    "extName": {
+        "message": "Valora – Calculadora Empresarial"
+    },
+    "extShortName": {
+        "message": "Valora"
+    },
     "extDescription": {
         "message": "Calculadoras de negocios: ROI, liquidez, punto de equilibrio, VAN, TIR y más. Todo se calcula en tu dispositivo."
     },
-    "actionTitle": { "message": "Valora – calculadoras de negocios" },
-    "commandOpen": { "message": "Abrir Valora" },
-    "tagline": { "message": "Calculadoras de negocios" },
-    "calculatorLabel": { "message": "Calculadora" },
-    "inputsLabel": { "message": "Datos de entrada" },
-    "resultsLabel": { "message": "Resultados" },
-    "exampleButton": { "message": "Ejemplo" },
-    "exampleButtonTitle": { "message": "Rellenar con valores de ejemplo" },
-    "resetButton": { "message": "Borrar" },
-    "resetButtonTitle": { "message": "Borrar todos los campos" },
-    "settingsButtonTitle": { "message": "Ajustes" },
-    "resultsEmpty": { "message": "Completa los campos para ver los resultados." },
-    "resultUndefined": { "message": "Indefinido" },
+    "actionTitle": {
+        "message": "Valora – calculadoras de negocios"
+    },
+    "commandOpen": {
+        "message": "Abrir Valora"
+    },
+    "tagline": {
+        "message": "Calculadoras de negocios"
+    },
+    "calculatorLabel": {
+        "message": "Calculadora"
+    },
+    "inputsLabel": {
+        "message": "Datos de entrada"
+    },
+    "resultsLabel": {
+        "message": "Resultados"
+    },
+    "exampleButton": {
+        "message": "Ejemplo"
+    },
+    "exampleButtonTitle": {
+        "message": "Rellenar con valores de ejemplo"
+    },
+    "resetButton": {
+        "message": "Borrar"
+    },
+    "resetButtonTitle": {
+        "message": "Borrar todos los campos"
+    },
+    "settingsButtonTitle": {
+        "message": "Ajustes"
+    },
+    "resultsEmpty": {
+        "message": "Completa los campos para ver los resultados."
+    },
+    "resultUndefined": {
+        "message": "Indefinido"
+    },
     "resultUndefinedHint": {
         "message": "Este resultado no está definido para estos valores, por ejemplo por una división entre cero o porque no existe solución."
     },
-    "formulaLabel": { "message": "Fórmula" },
-    "copyResults": { "message": "Copiar resultados" },
-    "statusCopied": { "message": "Resultados copiados." },
-    "statusCopyFailed": { "message": "No se pudo copiar al portapapeles." },
-    "statusSaveFailed": { "message": "No se pudieron guardar tus ajustes." },
+    "formulaLabel": {
+        "message": "Fórmula"
+    },
+    "copyResults": {
+        "message": "Copiar resultados"
+    },
+    "statusCopied": {
+        "message": "Resultados copiados."
+    },
+    "statusCopyFailed": {
+        "message": "No se pudo copiar al portapapeles."
+    },
+    "statusSaveFailed": {
+        "message": "No se pudieron guardar tus ajustes."
+    },
     "footer": {
         "message": "Calculado en tu dispositivo; nada de lo que escribes se envía. Estimaciones, no asesoramiento financiero."
     },
-    "seriesHint": { "message": "Un valor por línea (o separados por punto y coma). Usa el signo menos para salidas." },
-    "languageLabel": { "message": "Idioma" },
-    "languageAuto": { "message": "Automático (idioma del navegador)" },
-    "settingsHeading": { "message": "Ajustes" },
-    "settingsBack": { "message": "Volver" },
-    "currencyLabel": { "message": "Moneda" },
-    "currencyNone": { "message": "Sin símbolo" },
-    "decimalsLabel": { "message": "Decimales de porcentajes e índices" },
-    "rememberInputsLabel": { "message": "Recordar lo que escribí mientras el navegador esté abierto" },
+    "seriesHint": {
+        "message": "Un valor por línea (o separados por punto y coma). Usa el signo menos para salidas."
+    },
+    "languageLabel": {
+        "message": "Idioma"
+    },
+    "languageAuto": {
+        "message": "Automático (idioma del navegador)"
+    },
+    "settingsHeading": {
+        "message": "Ajustes"
+    },
+    "settingsBack": {
+        "message": "Volver"
+    },
+    "currencyLabel": {
+        "message": "Moneda"
+    },
+    "currencyNone": {
+        "message": "Sin símbolo"
+    },
+    "decimalsLabel": {
+        "message": "Decimales de porcentajes e índices"
+    },
+    "rememberInputsLabel": {
+        "message": "Recordar lo que escribí mientras el navegador esté abierto"
+    },
     "rememberInputsHint": {
         "message": "Se guarda solo en la memoria del navegador y se borra al cerrar Chrome. Desactivarlo lo borra ahora."
     },
-    "errorNotNumber": { "message": "Introduce un número válido." },
-    "errorNotInteger": { "message": "Introduce un número entero." },
-    "errorMin": { "message": "Debe ser como mínimo $VALUE$.", "placeholders": { "value": { "content": "$1" } } },
-    "errorMinExclusive": { "message": "Debe ser mayor que $VALUE$.", "placeholders": { "value": { "content": "$1" } } },
-    "errorMax": { "message": "Debe ser como máximo $VALUE$.", "placeholders": { "value": { "content": "$1" } } },
-    "errorNotAllowed": { "message": "Elige un valor de la lista." },
+    "errorNotNumber": {
+        "message": "Introduce un número válido."
+    },
+    "errorNotInteger": {
+        "message": "Introduce un número entero."
+    },
+    "errorMin": {
+        "message": "Debe ser como mínimo $VALUE$.",
+        "placeholders": {
+            "value": {
+                "content": "$1"
+            }
+        }
+    },
+    "errorMinExclusive": {
+        "message": "Debe ser mayor que $VALUE$.",
+        "placeholders": {
+            "value": {
+                "content": "$1"
+            }
+        }
+    },
+    "errorMax": {
+        "message": "Debe ser como máximo $VALUE$.",
+        "placeholders": {
+            "value": {
+                "content": "$1"
+            }
+        }
+    },
+    "errorNotAllowed": {
+        "message": "Elige un valor de la lista."
+    },
     "errorTooFewEntries": {
         "message": "Introduce al menos $COUNT$ valor(es).",
-        "placeholders": { "count": { "content": "$1" } }
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     },
     "errorTooManyEntries": {
         "message": "Introduce como máximo $COUNT$ valores.",
-        "placeholders": { "count": { "content": "$1" } }
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     },
     "errorInvalidEntry": {
         "message": "El elemento $POSITION$ no es un número válido.",
-        "placeholders": { "position": { "content": "$1" } }
+        "placeholders": {
+            "position": {
+                "content": "$1"
+            }
+        }
     },
-    "group_returns": { "message": "Rendimientos" },
-    "group_profitability": { "message": "Rentabilidad y precios" },
-    "group_liquidity": { "message": "Liquidez y solvencia" },
-    "group_investment": { "message": "Inversión y financiación" },
-    "calc_roi_name": { "message": "Retorno de la inversión (ROI)" },
-    "calc_roi_desc": { "message": "Cuánto ganó o perdió una inversión respecto de lo que se puso." },
-    "calc_roi_formula": { "message": "ROI = (Retorno − Invertido) ÷ Invertido" },
-    "field_roi_invested": { "message": "Monto invertido" },
-    "field_roi_returned": { "message": "Monto recuperado" },
-    "out_roi_roi": { "message": "ROI" },
-    "out_roi_netProfit": { "message": "Beneficio neto" },
-    "out_roi_multiple": { "message": "Múltiplo del retorno" },
-    "calc_cagr_name": { "message": "Tasa de crecimiento anual compuesta (TCAC)" },
-    "calc_cagr_desc": { "message": "La tasa de crecimiento anual constante que lleva un valor del inicio al final." },
-    "calc_cagr_formula": { "message": "TCAC = (Final ÷ Inicial)^(1 ÷ Años) − 1" },
-    "field_cagr_startValue": { "message": "Valor inicial" },
-    "field_cagr_endValue": { "message": "Valor final" },
-    "field_cagr_years": { "message": "Años" },
-    "out_cagr_cagr": { "message": "TCAC" },
-    "out_cagr_totalGrowth": { "message": "Crecimiento total" },
-    "calc_roe_name": { "message": "Retorno sobre patrimonio y activos (ROE, ROA)" },
-    "calc_roe_desc": { "message": "Cuánto beneficio genera la empresa a partir del patrimonio neto y de los activos." },
-    "calc_roe_formula": { "message": "ROE = Beneficio neto ÷ Patrimonio neto · ROA = Beneficio neto ÷ Activos" },
-    "field_roe_netIncome": { "message": "Beneficio neto" },
-    "field_roe_equity": { "message": "Patrimonio neto" },
-    "field_roe_assets": { "message": "Activos totales" },
-    "out_roe_roe": { "message": "Retorno sobre patrimonio (ROE)" },
-    "out_roe_roa": { "message": "Retorno sobre activos (ROA)" },
-    "out_roe_equityMultiplier": { "message": "Multiplicador de capital" },
-    "calc_margin_name": { "message": "Margen y markup" },
-    "calc_margin_desc": { "message": "El beneficio como parte del precio de venta (margen) y del coste (markup)." },
-    "calc_margin_formula": { "message": "Margen = (Precio − Coste) ÷ Precio · Markup = (Precio − Coste) ÷ Coste" },
-    "field_margin_cost": { "message": "Coste unitario" },
-    "field_margin_price": { "message": "Precio de venta" },
-    "out_margin_margin": { "message": "Margen" },
-    "out_margin_markup": { "message": "Markup" },
-    "out_margin_profit": { "message": "Beneficio por unidad" },
-    "calc_pricing_name": { "message": "Precio para un margen objetivo" },
-    "calc_pricing_desc": { "message": "El precio de venta que da el margen deseado y el markup necesario." },
-    "calc_pricing_formula": { "message": "Precio = Coste ÷ (1 − Margen) · Markup = Margen ÷ (1 − Margen)" },
-    "field_pricing_cost": { "message": "Coste unitario" },
-    "field_pricing_targetMargin": { "message": "Margen objetivo" },
-    "out_pricing_price": { "message": "Precio de venta" },
-    "out_pricing_markup": { "message": "Markup necesario" },
-    "out_pricing_profit": { "message": "Beneficio por unidad" },
-    "calc_breakeven_name": { "message": "Punto de equilibrio" },
+    "group_returns": {
+        "message": "Rendimientos"
+    },
+    "group_profitability": {
+        "message": "Rentabilidad y precios"
+    },
+    "group_liquidity": {
+        "message": "Liquidez y solvencia"
+    },
+    "group_investment": {
+        "message": "Inversión y financiación"
+    },
+    "calc_roi_name": {
+        "message": "Retorno de la inversión (ROI)"
+    },
+    "calc_roi_desc": {
+        "message": "Cuánto ganó o perdió una inversión respecto de lo que se puso."
+    },
+    "calc_roi_formula": {
+        "message": "ROI = (Retorno − Invertido) ÷ Invertido"
+    },
+    "field_roi_invested": {
+        "message": "Monto invertido"
+    },
+    "field_roi_returned": {
+        "message": "Monto recuperado"
+    },
+    "out_roi_roi": {
+        "message": "ROI"
+    },
+    "out_roi_netProfit": {
+        "message": "Beneficio neto"
+    },
+    "out_roi_multiple": {
+        "message": "Múltiplo del retorno"
+    },
+    "calc_cagr_name": {
+        "message": "Tasa de crecimiento anual compuesta (TCAC)"
+    },
+    "calc_cagr_desc": {
+        "message": "La tasa de crecimiento anual constante que lleva un valor del inicio al final."
+    },
+    "calc_cagr_formula": {
+        "message": "TCAC = (Final ÷ Inicial)^(1 ÷ Años) − 1"
+    },
+    "field_cagr_startValue": {
+        "message": "Valor inicial"
+    },
+    "field_cagr_endValue": {
+        "message": "Valor final"
+    },
+    "field_cagr_years": {
+        "message": "Años"
+    },
+    "out_cagr_cagr": {
+        "message": "TCAC"
+    },
+    "out_cagr_totalGrowth": {
+        "message": "Crecimiento total"
+    },
+    "calc_roe_name": {
+        "message": "Retorno sobre patrimonio y activos (ROE, ROA)"
+    },
+    "calc_roe_desc": {
+        "message": "Cuánto beneficio genera la empresa a partir del patrimonio neto y de los activos."
+    },
+    "calc_roe_formula": {
+        "message": "ROE = Beneficio neto ÷ Patrimonio neto · ROA = Beneficio neto ÷ Activos"
+    },
+    "field_roe_netIncome": {
+        "message": "Beneficio neto"
+    },
+    "field_roe_equity": {
+        "message": "Patrimonio neto"
+    },
+    "field_roe_assets": {
+        "message": "Activos totales"
+    },
+    "out_roe_roe": {
+        "message": "Retorno sobre patrimonio (ROE)"
+    },
+    "out_roe_roa": {
+        "message": "Retorno sobre activos (ROA)"
+    },
+    "out_roe_equityMultiplier": {
+        "message": "Multiplicador de capital"
+    },
+    "calc_margin_name": {
+        "message": "Margen y markup"
+    },
+    "calc_margin_desc": {
+        "message": "El beneficio como parte del precio de venta (margen) y del coste (markup)."
+    },
+    "calc_margin_formula": {
+        "message": "Margen = (Precio − Coste) ÷ Precio · Markup = (Precio − Coste) ÷ Coste"
+    },
+    "field_margin_cost": {
+        "message": "Coste unitario"
+    },
+    "field_margin_price": {
+        "message": "Precio de venta"
+    },
+    "out_margin_margin": {
+        "message": "Margen"
+    },
+    "out_margin_markup": {
+        "message": "Markup"
+    },
+    "out_margin_profit": {
+        "message": "Beneficio por unidad"
+    },
+    "calc_pricing_name": {
+        "message": "Precio para un margen objetivo"
+    },
+    "calc_pricing_desc": {
+        "message": "El precio de venta que da el margen deseado y el markup necesario."
+    },
+    "calc_pricing_formula": {
+        "message": "Precio = Coste ÷ (1 − Margen) · Markup = Margen ÷ (1 − Margen)"
+    },
+    "field_pricing_cost": {
+        "message": "Coste unitario"
+    },
+    "field_pricing_targetMargin": {
+        "message": "Margen objetivo"
+    },
+    "out_pricing_price": {
+        "message": "Precio de venta"
+    },
+    "out_pricing_markup": {
+        "message": "Markup necesario"
+    },
+    "out_pricing_profit": {
+        "message": "Beneficio por unidad"
+    },
+    "calc_breakeven_name": {
+        "message": "Punto de equilibrio"
+    },
     "calc_breakeven_desc": {
         "message": "Cuántas unidades hay que vender para cubrir los costes fijos y, si quieres, alcanzar un objetivo de beneficio."
     },
     "calc_breakeven_formula": {
         "message": "Unidades = (Costes fijos + Beneficio objetivo) ÷ (Precio − Coste variable)"
     },
-    "field_breakeven_fixedCosts": { "message": "Costes fijos" },
-    "field_breakeven_price": { "message": "Precio por unidad" },
-    "field_breakeven_variableCost": { "message": "Coste variable por unidad" },
-    "field_breakeven_targetProfit": { "message": "Beneficio objetivo" },
-    "out_breakeven_units": { "message": "Unidades a vender" },
-    "out_breakeven_revenue": { "message": "Ingresos necesarios" },
-    "out_breakeven_contributionMargin": { "message": "Margen de contribución por unidad" },
-    "out_breakeven_contributionMarginRatio": { "message": "Ratio de margen de contribución" },
-    "calc_liquidity_name": { "message": "Ratios de liquidez" },
+    "field_breakeven_fixedCosts": {
+        "message": "Costes fijos"
+    },
+    "field_breakeven_price": {
+        "message": "Precio por unidad"
+    },
+    "field_breakeven_variableCost": {
+        "message": "Coste variable por unidad"
+    },
+    "field_breakeven_targetProfit": {
+        "message": "Beneficio objetivo"
+    },
+    "out_breakeven_units": {
+        "message": "Unidades a vender"
+    },
+    "out_breakeven_revenue": {
+        "message": "Ingresos necesarios"
+    },
+    "out_breakeven_contributionMargin": {
+        "message": "Margen de contribución por unidad"
+    },
+    "out_breakeven_contributionMarginRatio": {
+        "message": "Ratio de margen de contribución"
+    },
+    "calc_liquidity_name": {
+        "message": "Ratios de liquidez"
+    },
     "calc_liquidity_desc": {
         "message": "Si la empresa puede pagar sus obligaciones a corto plazo con sus activos a corto plazo."
     },
     "calc_liquidity_formula": {
         "message": "Corriente = Activo corriente ÷ Pasivo corriente · Ácida = (Efectivo + Cuentas por cobrar) ÷ Pasivo corriente · Efectivo = Efectivo ÷ Pasivo corriente"
     },
-    "field_liquidity_cash": { "message": "Efectivo y equivalentes" },
-    "field_liquidity_receivables": { "message": "Cuentas por cobrar" },
-    "field_liquidity_inventory": { "message": "Inventario" },
-    "field_liquidity_otherCurrentAssets": { "message": "Otros activos corrientes" },
-    "field_liquidity_currentLiabilities": { "message": "Pasivo corriente" },
-    "out_liquidity_currentRatio": { "message": "Ratio corriente" },
-    "out_liquidity_quickRatio": { "message": "Prueba ácida" },
-    "out_liquidity_cashRatio": { "message": "Ratio de efectivo" },
-    "out_liquidity_workingCapital": { "message": "Capital de trabajo" },
-    "calc_cashCycle_name": { "message": "Ciclo de conversión de efectivo" },
+    "field_liquidity_cash": {
+        "message": "Efectivo y equivalentes"
+    },
+    "field_liquidity_receivables": {
+        "message": "Cuentas por cobrar"
+    },
+    "field_liquidity_inventory": {
+        "message": "Inventario"
+    },
+    "field_liquidity_otherCurrentAssets": {
+        "message": "Otros activos corrientes"
+    },
+    "field_liquidity_currentLiabilities": {
+        "message": "Pasivo corriente"
+    },
+    "out_liquidity_currentRatio": {
+        "message": "Ratio corriente"
+    },
+    "out_liquidity_quickRatio": {
+        "message": "Prueba ácida"
+    },
+    "out_liquidity_cashRatio": {
+        "message": "Ratio de efectivo"
+    },
+    "out_liquidity_workingCapital": {
+        "message": "Capital de trabajo"
+    },
+    "calc_cashCycle_name": {
+        "message": "Ciclo de conversión de efectivo"
+    },
     "calc_cashCycle_desc": {
         "message": "Cuántos días queda inmovilizado el efectivo entre el pago a proveedores y el cobro a clientes."
     },
-    "calc_cashCycle_formula": { "message": "CCE = Días de inventario + Días de cobro − Días de pago" },
-    "field_cashCycle_revenue": { "message": "Ingresos del período" },
-    "field_cashCycle_cogs": { "message": "Coste de ventas" },
-    "field_cashCycle_inventory": { "message": "Inventario medio" },
-    "field_cashCycle_receivables": { "message": "Cuentas por cobrar medias" },
-    "field_cashCycle_payables": { "message": "Cuentas por pagar medias" },
-    "field_cashCycle_periodDays": { "message": "Días del período" },
-    "out_cashCycle_cashConversionCycle": { "message": "Ciclo de conversión de efectivo" },
-    "out_cashCycle_daysInventory": { "message": "Días de inventario" },
-    "out_cashCycle_daysReceivables": { "message": "Días de cobro" },
-    "out_cashCycle_daysPayables": { "message": "Días de pago" },
-    "out_cashCycle_inventoryTurnover": { "message": "Rotación de inventario" },
-    "choice_cashCycle_periodDays_365": { "message": "365 días (año)" },
-    "choice_cashCycle_periodDays_360": { "message": "360 días (año comercial)" },
-    "choice_cashCycle_periodDays_90": { "message": "90 días (trimestre)" },
-    "choice_cashCycle_periodDays_30": { "message": "30 días (mes)" },
-    "calc_leverage_name": { "message": "Apalancamiento y cobertura de intereses" },
+    "calc_cashCycle_formula": {
+        "message": "CCE = Días de inventario + Días de cobro − Días de pago"
+    },
+    "field_cashCycle_revenue": {
+        "message": "Ingresos del período"
+    },
+    "field_cashCycle_cogs": {
+        "message": "Coste de ventas"
+    },
+    "field_cashCycle_inventory": {
+        "message": "Inventario medio"
+    },
+    "field_cashCycle_receivables": {
+        "message": "Cuentas por cobrar medias"
+    },
+    "field_cashCycle_payables": {
+        "message": "Cuentas por pagar medias"
+    },
+    "field_cashCycle_periodDays": {
+        "message": "Días del período"
+    },
+    "out_cashCycle_cashConversionCycle": {
+        "message": "Ciclo de conversión de efectivo"
+    },
+    "out_cashCycle_daysInventory": {
+        "message": "Días de inventario"
+    },
+    "out_cashCycle_daysReceivables": {
+        "message": "Días de cobro"
+    },
+    "out_cashCycle_daysPayables": {
+        "message": "Días de pago"
+    },
+    "out_cashCycle_inventoryTurnover": {
+        "message": "Rotación de inventario"
+    },
+    "choice_cashCycle_periodDays_365": {
+        "message": "365 días (año)"
+    },
+    "choice_cashCycle_periodDays_360": {
+        "message": "360 días (año comercial)"
+    },
+    "choice_cashCycle_periodDays_90": {
+        "message": "90 días (trimestre)"
+    },
+    "choice_cashCycle_periodDays_30": {
+        "message": "30 días (mes)"
+    },
+    "calc_leverage_name": {
+        "message": "Apalancamiento y cobertura de intereses"
+    },
     "calc_leverage_desc": {
         "message": "Cuánto depende la empresa de la deuda y con qué holgura sus resultados cubren los intereses."
     },
     "calc_leverage_formula": {
         "message": "Deuda/Patrimonio = Deuda ÷ Patrimonio · Deuda/Capital = Deuda ÷ (Deuda + Patrimonio) · Cobertura = EBIT ÷ Intereses"
     },
-    "field_leverage_totalDebt": { "message": "Deuda total" },
-    "field_leverage_equity": { "message": "Patrimonio neto" },
-    "field_leverage_ebit": { "message": "EBIT (beneficio operativo)" },
-    "field_leverage_interestExpense": { "message": "Gasto por intereses" },
-    "out_leverage_debtToEquity": { "message": "Deuda sobre patrimonio" },
-    "out_leverage_debtToCapital": { "message": "Deuda sobre capital total" },
-    "out_leverage_interestCoverage": { "message": "Cobertura de intereses" },
-    "calc_investment_name": { "message": "Análisis de inversión (VAN, TIR, recuperación)" },
+    "field_leverage_totalDebt": {
+        "message": "Deuda total"
+    },
+    "field_leverage_equity": {
+        "message": "Patrimonio neto"
+    },
+    "field_leverage_ebit": {
+        "message": "EBIT (beneficio operativo)"
+    },
+    "field_leverage_interestExpense": {
+        "message": "Gasto por intereses"
+    },
+    "out_leverage_debtToEquity": {
+        "message": "Deuda sobre patrimonio"
+    },
+    "out_leverage_debtToCapital": {
+        "message": "Deuda sobre capital total"
+    },
+    "out_leverage_interestCoverage": {
+        "message": "Cobertura de intereses"
+    },
+    "calc_investment_name": {
+        "message": "Análisis de inversión (VAN, TIR, recuperación)"
+    },
     "calc_investment_desc": {
         "message": "¿Vale la pena el proyecto? Descuenta los flujos de caja futuros y muestra cuándo se recupera."
     },
-    "calc_investment_formula": { "message": "VAN = Σ FCₜ ÷ (1 + r)ᵗ − Inversión · TIR: la tasa en la que VAN = 0" },
-    "field_investment_rate": { "message": "Tasa de descuento (por período)" },
-    "field_investment_initialInvestment": { "message": "Inversión inicial" },
-    "field_investment_cashFlows": { "message": "Flujos de caja (período 1, 2, 3…)" },
-    "out_investment_npv": { "message": "Valor actual neto (VAN)" },
-    "out_investment_irr": { "message": "Tasa interna de retorno (TIR)" },
-    "out_investment_profitabilityIndex": { "message": "Índice de rentabilidad" },
-    "out_investment_payback": { "message": "Recuperación (períodos)" },
-    "out_investment_discountedPayback": { "message": "Recuperación descontada (períodos)" },
-    "calc_futureValue_name": { "message": "Valor futuro (interés compuesto)" },
-    "calc_futureValue_desc": { "message": "Cuánto crece una suma, más depósitos regulares, con interés compuesto." },
+    "calc_investment_formula": {
+        "message": "VAN = Σ FCₜ ÷ (1 + r)ᵗ − Inversión · TIR: la tasa en la que VAN = 0"
+    },
+    "field_investment_rate": {
+        "message": "Tasa de descuento (por período)"
+    },
+    "field_investment_initialInvestment": {
+        "message": "Inversión inicial"
+    },
+    "field_investment_cashFlows": {
+        "message": "Flujos de caja (período 1, 2, 3…)"
+    },
+    "out_investment_npv": {
+        "message": "Valor actual neto (VAN)"
+    },
+    "out_investment_irr": {
+        "message": "Tasa interna de retorno (TIR)"
+    },
+    "out_investment_profitabilityIndex": {
+        "message": "Índice de rentabilidad"
+    },
+    "out_investment_payback": {
+        "message": "Recuperación (períodos)"
+    },
+    "out_investment_discountedPayback": {
+        "message": "Recuperación descontada (períodos)"
+    },
+    "calc_futureValue_name": {
+        "message": "Valor futuro (interés compuesto)"
+    },
+    "calc_futureValue_desc": {
+        "message": "Cuánto crece una suma, más depósitos regulares, con interés compuesto."
+    },
     "calc_futureValue_formula": {
         "message": "VF = VA × (1 + i)ⁿ + Depósito × ((1 + i)ⁿ − 1) ÷ i, con i = tasa anual ÷ períodos por año"
     },
-    "field_futureValue_presentValue": { "message": "Monto inicial" },
-    "field_futureValue_contribution": { "message": "Depósito en cada período" },
-    "field_futureValue_annualRate": { "message": "Tasa de interés anual" },
-    "field_futureValue_years": { "message": "Años" },
-    "field_futureValue_frequency": { "message": "Capitalización y depósitos" },
-    "out_futureValue_futureValue": { "message": "Valor futuro" },
-    "out_futureValue_totalContributions": { "message": "Total depositado" },
-    "out_futureValue_interestEarned": { "message": "Intereses ganados" },
-    "choice_futureValue_frequency_12": { "message": "Mensual" },
-    "choice_futureValue_frequency_1": { "message": "Anual" },
-    "choice_futureValue_frequency_2": { "message": "Semestral" },
-    "choice_futureValue_frequency_4": { "message": "Trimestral" },
-    "choice_futureValue_frequency_52": { "message": "Semanal" },
-    "choice_futureValue_frequency_365": { "message": "Diaria" },
-    "calc_loan_name": { "message": "Cuota de préstamo" },
-    "calc_loan_desc": { "message": "La cuota mensual fija de un préstamo y cuánto cuesta en intereses en total." },
-    "calc_loan_formula": { "message": "Cuota = Principal × i ÷ (1 − (1 + i)⁻ⁿ), con i = tasa anual ÷ 12" },
-    "field_loan_principal": { "message": "Importe del préstamo" },
-    "field_loan_annualRate": { "message": "Tasa de interés anual" },
-    "field_loan_termMonths": { "message": "Plazo (meses)" },
-    "out_loan_monthlyPayment": { "message": "Cuota mensual" },
-    "out_loan_totalPaid": { "message": "Total pagado" },
-    "out_loan_totalInterest": { "message": "Total de intereses" },
+    "field_futureValue_presentValue": {
+        "message": "Monto inicial"
+    },
+    "field_futureValue_contribution": {
+        "message": "Depósito en cada período"
+    },
+    "field_futureValue_annualRate": {
+        "message": "Tasa de interés anual"
+    },
+    "field_futureValue_years": {
+        "message": "Años"
+    },
+    "field_futureValue_frequency": {
+        "message": "Capitalización y depósitos"
+    },
+    "out_futureValue_futureValue": {
+        "message": "Valor futuro"
+    },
+    "out_futureValue_totalContributions": {
+        "message": "Total depositado"
+    },
+    "out_futureValue_interestEarned": {
+        "message": "Intereses ganados"
+    },
+    "choice_futureValue_frequency_12": {
+        "message": "Mensual"
+    },
+    "choice_futureValue_frequency_1": {
+        "message": "Anual"
+    },
+    "choice_futureValue_frequency_2": {
+        "message": "Semestral"
+    },
+    "choice_futureValue_frequency_4": {
+        "message": "Trimestral"
+    },
+    "choice_futureValue_frequency_52": {
+        "message": "Semanal"
+    },
+    "choice_futureValue_frequency_365": {
+        "message": "Diaria"
+    },
+    "calc_loan_name": {
+        "message": "Cuota de préstamo"
+    },
+    "calc_loan_desc": {
+        "message": "La cuota mensual fija de un préstamo y cuánto cuesta en intereses en total."
+    },
+    "calc_loan_formula": {
+        "message": "Cuota = Principal × i ÷ (1 − (1 + i)⁻ⁿ), con i = tasa anual ÷ 12"
+    },
+    "field_loan_principal": {
+        "message": "Importe del préstamo"
+    },
+    "field_loan_annualRate": {
+        "message": "Tasa de interés anual"
+    },
+    "field_loan_termMonths": {
+        "message": "Plazo (meses)"
+    },
+    "out_loan_monthlyPayment": {
+        "message": "Cuota mensual"
+    },
+    "out_loan_totalPaid": {
+        "message": "Total pagado"
+    },
+    "out_loan_totalInterest": {
+        "message": "Total de intereses"
+    },
     "marketOff": {
-        "message": "La tasa de política monetaria de Brasil (Selic) y el dólar se pueden completar con datos del Banco Central de Brasil."
+        "message": "Las tasas en vivo están desactivadas. Actívalas para rellenar estos campos con datos de $BANKS$.",
+        "placeholders": {
+            "banks": {
+                "content": "$1"
+            }
+        }
     },
-    "marketEnable": { "message": "Obtener tasas" },
-    "marketUse": { "message": "Usar tasas" },
-    "marketRetry": { "message": "Reintentar" },
-    "marketLoading": { "message": "Obteniendo tasas…" },
-    "marketFailed": { "message": "No se pudo acceder al Banco Central. Revisa tu conexión." },
-    "marketRates": {
-        "message": "Selic $SELIC$ · Dólar $USD$ · $DATE$",
-        "placeholders": { "selic": { "content": "$1" }, "usd": { "content": "$2" }, "date": { "content": "$3" } }
+    "marketEnable": {
+        "message": "Obtener tasas"
     },
-    "statusMarketPermissionDenied": { "message": "Permiso denegado, por lo que no se obtuvieron tasas." },
+    "marketUse": {
+        "message": "Usar tasas"
+    },
+    "marketRetry": {
+        "message": "Reintentar"
+    },
+    "marketLoading": {
+        "message": "Obteniendo tasas…"
+    },
+    "marketFailed": {
+        "message": "No se pudo acceder al banco central. Comprueba tu conexión."
+    },
+    "statusMarketPermissionDenied": {
+        "message": "Permiso denegado, por lo que no se obtuvieron tasas."
+    },
     "liveRatesLabel": {
-        "message": "Obtener la tasa de política monetaria de Brasil (Selic) y la cotización del dólar del Banco Central de Brasil"
+        "message": "Obtener tasas de política monetaria y cotizaciones del dólar de los bancos centrales"
     },
     "liveRatesHint": {
-        "message": "Desactivado por defecto. Al activarlo, Chrome pide permiso para acceder a api.bcb.gov.br, que no recibe ninguna información sobre ti. Desactivarlo elimina el permiso."
+        "message": "Desactivado por defecto. Al activarlo, Chrome pide permiso para contactar con el banco central de tu moneda, que no recibe ninguna información sobre ti. Al desactivarlo se retiran los permisos."
     },
-    "group_markets": { "message": "Tasa de política y dólar (Brasil)" },
-    "calc_selicYield_name": { "message": "Renta fija ligada a la tasa de política monetaria (Selic, CDB)" },
+    "group_markets": {
+        "message": "Tasa de política y dólar (Brasil)"
+    },
+    "calc_selicYield_name": {
+        "message": "Renta fija ligada a la tasa de política monetaria (Selic, CDB)"
+    },
     "calc_selicYield_desc": {
         "message": "Cuánto rinde, después del impuesto a la renta, una inversión que paga una parte de la tasa de política monetaria (la Selic en Brasil)."
     },
     "calc_selicYield_formula": {
         "message": "Beneficio neto = Monto × (crecimiento − 1) × (1 − impuesto); el crecimiento es diario, base de 252 días hábiles al año"
     },
-    "field_selicYield_amount": { "message": "Monto invertido" },
-    "field_selicYield_months": { "message": "Plazo (meses)" },
-    "field_selicYield_selic": { "message": "Tasa de política (Selic, anual)" },
-    "field_selicYield_percentOfRate": { "message": "Porcentaje de la tasa pagado" },
-    "field_selicYield_taxTreatment": { "message": "Impuesto a la renta" },
-    "out_selicYield_netFinal": { "message": "Monto neto al final" },
-    "out_selicYield_netProfit": { "message": "Beneficio neto" },
-    "out_selicYield_incomeTax": { "message": "Impuesto a la renta" },
-    "out_selicYield_taxRate": { "message": "Tasa del impuesto" },
-    "out_selicYield_netAnnualRate": { "message": "Tasa neta anual" },
-    "choice_selicYield_taxTreatment_1": { "message": "Tabla regresiva (CDB, Tesouro)" },
-    "choice_selicYield_taxTreatment_0": { "message": "Exento (LCI, LCA)" },
-    "calc_savings_name": { "message": "Cuenta de ahorro (poupança) vs inversión ligada a la tasa de política" },
+    "field_selicYield_amount": {
+        "message": "Monto invertido"
+    },
+    "field_selicYield_months": {
+        "message": "Plazo (meses)"
+    },
+    "field_selicYield_selic": {
+        "message": "Tasa de política (Selic, anual)"
+    },
+    "field_selicYield_percentOfRate": {
+        "message": "Porcentaje de la tasa pagado"
+    },
+    "field_selicYield_taxTreatment": {
+        "message": "Impuesto a la renta"
+    },
+    "out_selicYield_netFinal": {
+        "message": "Monto neto al final"
+    },
+    "out_selicYield_netProfit": {
+        "message": "Beneficio neto"
+    },
+    "out_selicYield_incomeTax": {
+        "message": "Impuesto a la renta"
+    },
+    "out_selicYield_taxRate": {
+        "message": "Tasa del impuesto"
+    },
+    "out_selicYield_netAnnualRate": {
+        "message": "Tasa neta anual"
+    },
+    "choice_selicYield_taxTreatment_1": {
+        "message": "Tabla regresiva (CDB, Tesouro)"
+    },
+    "choice_selicYield_taxTreatment_0": {
+        "message": "Exento (LCI, LCA)"
+    },
+    "calc_savings_name": {
+        "message": "Cuenta de ahorro (poupança) vs inversión ligada a la tasa de política"
+    },
     "calc_savings_desc": {
         "message": "Compara la cuenta de ahorro (poupança) con un producto de renta fija con impuesto y halla el porcentaje de la tasa en que empatan."
     },
     "calc_savings_formula": {
         "message": "Ahorro: 0,5% al mes si la Selic supera 8,5%, si no 70% de la Selic. La renta fija paga impuesto regresivo"
     },
-    "field_savings_amount": { "message": "Monto invertido" },
-    "field_savings_months": { "message": "Plazo (meses)" },
-    "field_savings_selic": { "message": "Tasa de política (Selic, anual)" },
-    "field_savings_percentOfRate": { "message": "Porcentaje de la tasa pagado (renta fija)" },
-    "out_savings_advantage": { "message": "Ventaja de la renta fija" },
-    "out_savings_savingsFinal": { "message": "Ahorro al final" },
-    "out_savings_fixedIncomeFinal": { "message": "Renta fija al final (neta)" },
-    "out_savings_breakEvenPercent": { "message": "% de la tasa para empatar" },
-    "calc_dollarConversion_name": { "message": "Compra de dólares (spread e IOF)" },
+    "field_savings_amount": {
+        "message": "Monto invertido"
+    },
+    "field_savings_months": {
+        "message": "Plazo (meses)"
+    },
+    "field_savings_selic": {
+        "message": "Tasa de política (Selic, anual)"
+    },
+    "field_savings_percentOfRate": {
+        "message": "Porcentaje de la tasa pagado (renta fija)"
+    },
+    "out_savings_advantage": {
+        "message": "Ventaja de la renta fija"
+    },
+    "out_savings_savingsFinal": {
+        "message": "Ahorro al final"
+    },
+    "out_savings_fixedIncomeFinal": {
+        "message": "Renta fija al final (neta)"
+    },
+    "out_savings_breakEvenPercent": {
+        "message": "% de la tasa para empatar"
+    },
+    "calc_dollarConversion_name": {
+        "message": "Compra de dólares (spread e IOF)"
+    },
     "calc_dollarConversion_desc": {
         "message": "Cuántos dólares compran tus reales una vez contados el spread del banco y el IOF."
     },
-    "calc_dollarConversion_formula": { "message": "Dólares = Reales ÷ (Cotización × (1 + Spread) × (1 + IOF))" },
-    "field_dollarConversion_amount": { "message": "Monto en reales" },
-    "field_dollarConversion_rate": { "message": "Cotización del dólar (R$ por US$)" },
-    "field_dollarConversion_spread": { "message": "Spread del banco" },
-    "field_dollarConversion_iof": { "message": "IOF (impuesto brasileño sobre cambio)" },
-    "out_dollarConversion_usdReceived": { "message": "Dólares recibidos" },
-    "out_dollarConversion_effectiveRate": { "message": "Cotización efectiva pagada" },
-    "out_dollarConversion_cost": { "message": "Costo del spread y del IOF" },
-    "out_dollarConversion_costPercent": { "message": "Costo como parte del monto" },
-    "calc_dollarVsSelic_name": { "message": "Dólar vs tasa de política (Selic)" },
+    "calc_dollarConversion_formula": {
+        "message": "Dólares = Reales ÷ (Cotización × (1 + Spread) × (1 + IOF))"
+    },
+    "field_dollarConversion_amount": {
+        "message": "Monto en reales"
+    },
+    "field_dollarConversion_rate": {
+        "message": "Cotización del dólar (R$ por US$)"
+    },
+    "field_dollarConversion_spread": {
+        "message": "Spread del banco"
+    },
+    "field_dollarConversion_iof": {
+        "message": "IOF (impuesto brasileño sobre cambio)"
+    },
+    "out_dollarConversion_usdReceived": {
+        "message": "Dólares recibidos"
+    },
+    "out_dollarConversion_effectiveRate": {
+        "message": "Cotización efectiva pagada"
+    },
+    "out_dollarConversion_cost": {
+        "message": "Costo del spread y del IOF"
+    },
+    "out_dollarConversion_costPercent": {
+        "message": "Costo como parte del monto"
+    },
+    "calc_dollarVsSelic_name": {
+        "message": "Dólar vs tasa de política (Selic)"
+    },
     "calc_dollarVsSelic_desc": {
         "message": "¿Dónde debe estar el dólar al final para que tener dólares supere a la tasa de política (Selic)? Comparación antes del impuesto a la renta."
     },
-    "calc_dollarVsSelic_formula": { "message": "Dólar de equilibrio = resultado de la tasa ÷ dólares al final" },
-    "field_dollarVsSelic_amount": { "message": "Monto en reales" },
-    "field_dollarVsSelic_months": { "message": "Plazo (meses)" },
-    "field_dollarVsSelic_spot": { "message": "Dólar hoy (R$ por US$)" },
-    "field_dollarVsSelic_expected": { "message": "Dólar esperado al final" },
-    "field_dollarVsSelic_selic": { "message": "Tasa de política (Selic, anual)" },
-    "field_dollarVsSelic_usdYield": { "message": "Rendimiento en dólares (anual, en US$)" },
-    "out_dollarVsSelic_breakEvenRate": { "message": "Dólar de equilibrio" },
-    "out_dollarVsSelic_requiredChange": { "message": "Alza del dólar necesaria" },
-    "out_dollarVsSelic_selicFinal": { "message": "Tasa de política al final (bruto)" },
-    "out_dollarVsSelic_dollarFinal": { "message": "Dólares al final (bruto)" },
-    "out_dollarVsSelic_difference": { "message": "Dólar menos tasa de política" },
-    "ratingGood": { "message": "Bueno" },
-    "ratingNeutral": { "message": "Neutro" },
-    "ratingBad": { "message": "Malo" },
-    "ratingLegend": { "message": "Verde: bueno · Normal: neutro · Rojo: malo" },
+    "calc_dollarVsSelic_formula": {
+        "message": "Dólar de equilibrio = resultado de la tasa ÷ dólares al final"
+    },
+    "field_dollarVsSelic_amount": {
+        "message": "Monto en reales"
+    },
+    "field_dollarVsSelic_months": {
+        "message": "Plazo (meses)"
+    },
+    "field_dollarVsSelic_spot": {
+        "message": "Dólar hoy (R$ por US$)"
+    },
+    "field_dollarVsSelic_expected": {
+        "message": "Dólar esperado al final"
+    },
+    "field_dollarVsSelic_selic": {
+        "message": "Tasa de política (Selic, anual)"
+    },
+    "field_dollarVsSelic_usdYield": {
+        "message": "Rendimiento en dólares (anual, en US$)"
+    },
+    "out_dollarVsSelic_breakEvenRate": {
+        "message": "Dólar de equilibrio"
+    },
+    "out_dollarVsSelic_requiredChange": {
+        "message": "Alza del dólar necesaria"
+    },
+    "out_dollarVsSelic_selicFinal": {
+        "message": "Tasa de política al final (bruto)"
+    },
+    "out_dollarVsSelic_dollarFinal": {
+        "message": "Dólares al final (bruto)"
+    },
+    "out_dollarVsSelic_difference": {
+        "message": "Dólar menos tasa de política"
+    },
+    "ratingGood": {
+        "message": "Bueno"
+    },
+    "ratingNeutral": {
+        "message": "Neutro"
+    },
+    "ratingBad": {
+        "message": "Malo"
+    },
+    "ratingLegend": {
+        "message": "Verde: bueno · Normal: neutro · Rojo: malo"
+    },
     "ratingRuleHigher": {
         "message": "Por debajo de $BAD$: malo · $BAD$ a $GOOD$: neutro · Por encima de $GOOD$: bueno",
-        "placeholders": { "bad": { "content": "$1" }, "good": { "content": "$2" } }
+        "placeholders": {
+            "bad": {
+                "content": "$1"
+            },
+            "good": {
+                "content": "$2"
+            }
+        }
     },
     "ratingRuleLower": {
         "message": "Por encima de $BAD$: malo · $GOOD$ a $BAD$: neutro · Por debajo de $GOOD$: bueno",
-        "placeholders": { "bad": { "content": "$1" }, "good": { "content": "$2" } }
+        "placeholders": {
+            "bad": {
+                "content": "$1"
+            },
+            "good": {
+                "content": "$2"
+            }
+        }
     },
     "ratingRuleSplitHigher": {
         "message": "Por debajo de $VALUE$: malo · En $VALUE$: neutro · Por encima de $VALUE$: bueno",
-        "placeholders": { "value": { "content": "$1" } }
+        "placeholders": {
+            "value": {
+                "content": "$1"
+            }
+        }
     },
     "ratingRuleSplitLower": {
         "message": "Por encima de $VALUE$: malo · En $VALUE$: neutro · Por debajo de $VALUE$: bueno",
-        "placeholders": { "value": { "content": "$1" } }
+        "placeholders": {
+            "value": {
+                "content": "$1"
+            }
+        }
     },
-    "ratingDisclaimer": { "message": "Regla práctica: lo saludable varía según el sector." },
-    "group_accounting": { "message": "Análisis contable" },
-    "calc_incomeStatement_name": { "message": "Análisis del estado de resultados (márgenes)" },
+    "ratingDisclaimer": {
+        "message": "Regla práctica: lo saludable varía según el sector."
+    },
+    "group_accounting": {
+        "message": "Análisis contable"
+    },
+    "calc_incomeStatement_name": {
+        "message": "Análisis del estado de resultados (márgenes)"
+    },
     "calc_incomeStatement_desc": {
         "message": "Va de los ingresos al beneficio neto y muestra el margen en cada etapa."
     },
     "calc_incomeStatement_formula": {
         "message": "EBITDA = Ingresos − Coste de ventas − Gastos operativos · EBIT = EBITDA − Depreciación · Neto = (EBIT − Intereses) × (1 − impuesto)"
     },
-    "field_incomeStatement_revenue": { "message": "Ingresos netos" },
-    "field_incomeStatement_cogs": { "message": "Coste de ventas" },
-    "field_incomeStatement_operatingExpenses": { "message": "Gastos operativos" },
-    "field_incomeStatement_depreciation": { "message": "Depreciación y amortización" },
-    "field_incomeStatement_interestExpense": { "message": "Gastos por intereses" },
-    "field_incomeStatement_taxRate": { "message": "Tasa de impuesto" },
-    "out_incomeStatement_netIncome": { "message": "Beneficio neto" },
-    "out_incomeStatement_grossMargin": { "message": "Margen bruto" },
-    "out_incomeStatement_ebitdaMargin": { "message": "Margen EBITDA" },
-    "out_incomeStatement_operatingMargin": { "message": "Margen operativo (EBIT)" },
-    "out_incomeStatement_netMargin": { "message": "Margen neto" },
-    "calc_dupont_name": { "message": "Análisis DuPont (3 pasos)" },
+    "field_incomeStatement_revenue": {
+        "message": "Ingresos netos"
+    },
+    "field_incomeStatement_cogs": {
+        "message": "Coste de ventas"
+    },
+    "field_incomeStatement_operatingExpenses": {
+        "message": "Gastos operativos"
+    },
+    "field_incomeStatement_depreciation": {
+        "message": "Depreciación y amortización"
+    },
+    "field_incomeStatement_interestExpense": {
+        "message": "Gastos por intereses"
+    },
+    "field_incomeStatement_taxRate": {
+        "message": "Tasa de impuesto"
+    },
+    "out_incomeStatement_netIncome": {
+        "message": "Beneficio neto"
+    },
+    "out_incomeStatement_grossMargin": {
+        "message": "Margen bruto"
+    },
+    "out_incomeStatement_ebitdaMargin": {
+        "message": "Margen EBITDA"
+    },
+    "out_incomeStatement_operatingMargin": {
+        "message": "Margen operativo (EBIT)"
+    },
+    "out_incomeStatement_netMargin": {
+        "message": "Margen neto"
+    },
+    "calc_dupont_name": {
+        "message": "Análisis DuPont (3 pasos)"
+    },
     "calc_dupont_desc": {
         "message": "Descompone el retorno sobre el patrimonio en margen, rotación de activos y apalancamiento."
     },
-    "calc_dupont_formula": { "message": "ROE = Margen neto × Rotación de activos × Multiplicador de capital" },
-    "field_dupont_netIncome": { "message": "Beneficio neto" },
-    "field_dupont_revenue": { "message": "Ingresos netos" },
-    "field_dupont_assets": { "message": "Activos totales" },
-    "field_dupont_equity": { "message": "Patrimonio neto" },
-    "out_dupont_roe": { "message": "Retorno sobre patrimonio (ROE)" },
-    "out_dupont_netMargin": { "message": "Margen neto" },
-    "out_dupont_assetTurnover": { "message": "Rotación de activos" },
-    "out_dupont_equityMultiplier": { "message": "Multiplicador de capital" },
-    "out_dupont_roa": { "message": "Retorno sobre activos (ROA)" },
-    "calc_dupont5_name": { "message": "Análisis DuPont (5 pasos)" },
+    "calc_dupont_formula": {
+        "message": "ROE = Margen neto × Rotación de activos × Multiplicador de capital"
+    },
+    "field_dupont_netIncome": {
+        "message": "Beneficio neto"
+    },
+    "field_dupont_revenue": {
+        "message": "Ingresos netos"
+    },
+    "field_dupont_assets": {
+        "message": "Activos totales"
+    },
+    "field_dupont_equity": {
+        "message": "Patrimonio neto"
+    },
+    "out_dupont_roe": {
+        "message": "Retorno sobre patrimonio (ROE)"
+    },
+    "out_dupont_netMargin": {
+        "message": "Margen neto"
+    },
+    "out_dupont_assetTurnover": {
+        "message": "Rotación de activos"
+    },
+    "out_dupont_equityMultiplier": {
+        "message": "Multiplicador de capital"
+    },
+    "out_dupont_roa": {
+        "message": "Retorno sobre activos (ROA)"
+    },
+    "calc_dupont5_name": {
+        "message": "Análisis DuPont (5 pasos)"
+    },
     "calc_dupont5_desc": {
         "message": "Divide el ROE en carga fiscal, carga de intereses, margen operativo, rotación de activos y apalancamiento."
     },
     "calc_dupont5_formula": {
         "message": "ROE = (BN ÷ BAI) × (BAI ÷ EBIT) × (EBIT ÷ Ingresos) × (Ingresos ÷ Activo) × (Activo ÷ PN)"
     },
-    "field_dupont5_netIncome": { "message": "Beneficio neto (BN)" },
-    "field_dupont5_pretaxIncome": { "message": "Beneficio antes de impuestos (BAI)" },
-    "field_dupont5_ebit": { "message": "EBIT (beneficio operativo)" },
-    "field_dupont5_revenue": { "message": "Ingresos netos" },
-    "field_dupont5_assets": { "message": "Activos totales" },
-    "field_dupont5_equity": { "message": "Patrimonio neto" },
-    "out_dupont5_roe": { "message": "Retorno sobre patrimonio (ROE)" },
-    "out_dupont5_taxBurden": { "message": "Carga fiscal (BN ÷ BAI)" },
-    "out_dupont5_interestBurden": { "message": "Carga de intereses (BAI ÷ EBIT)" },
-    "out_dupont5_operatingMargin": { "message": "Margen operativo (EBIT)" },
-    "out_dupont5_assetTurnover": { "message": "Rotación de activos" },
-    "out_dupont5_equityMultiplier": { "message": "Multiplicador de capital" },
-    "calc_fleuriet_name": { "message": "Modelo Fleuriet (capital de trabajo dinámico)" },
+    "field_dupont5_netIncome": {
+        "message": "Beneficio neto (BN)"
+    },
+    "field_dupont5_pretaxIncome": {
+        "message": "Beneficio antes de impuestos (BAI)"
+    },
+    "field_dupont5_ebit": {
+        "message": "EBIT (beneficio operativo)"
+    },
+    "field_dupont5_revenue": {
+        "message": "Ingresos netos"
+    },
+    "field_dupont5_assets": {
+        "message": "Activos totales"
+    },
+    "field_dupont5_equity": {
+        "message": "Patrimonio neto"
+    },
+    "out_dupont5_roe": {
+        "message": "Retorno sobre patrimonio (ROE)"
+    },
+    "out_dupont5_taxBurden": {
+        "message": "Carga fiscal (BN ÷ BAI)"
+    },
+    "out_dupont5_interestBurden": {
+        "message": "Carga de intereses (BAI ÷ EBIT)"
+    },
+    "out_dupont5_operatingMargin": {
+        "message": "Margen operativo (EBIT)"
+    },
+    "out_dupont5_assetTurnover": {
+        "message": "Rotación de activos"
+    },
+    "out_dupont5_equityMultiplier": {
+        "message": "Multiplicador de capital"
+    },
+    "calc_fleuriet_name": {
+        "message": "Modelo Fleuriet (capital de trabajo dinámico)"
+    },
     "calc_fleuriet_desc": {
         "message": "Clasifica la estructura financiera según el capital de trabajo (CDG), su necesidad (NCG) y el saldo de tesorería (T)."
     },
     "calc_fleuriet_formula": {
         "message": "CDG = Fondos permanentes − Activo no corriente · NCG = ACO − PCO · T = CDG − NCG"
     },
-    "field_fleuriet_operatingCurrentAssets": { "message": "Activo corriente operativo" },
-    "field_fleuriet_operatingCurrentLiabilities": { "message": "Pasivo corriente operativo" },
-    "field_fleuriet_nonCurrentAssets": { "message": "Activo no corriente" },
-    "field_fleuriet_permanentFunds": { "message": "Fondos permanentes" },
-    "out_fleuriet_structureType": { "message": "Estructura financiera" },
-    "out_fleuriet_workingCapital": { "message": "Capital de trabajo (CDG)" },
-    "out_fleuriet_workingCapitalNeed": { "message": "Necesidad de capital de trabajo (NCG)" },
-    "out_fleuriet_treasury": { "message": "Saldo de tesorería (T)" },
-    "cat_fleuriet_structureType_1": { "message": "Tipo I – Excelente" },
-    "cat_fleuriet_structureType_2": { "message": "Tipo II – Sólida" },
-    "cat_fleuriet_structureType_3": { "message": "Tipo III – Insatisfactoria" },
-    "cat_fleuriet_structureType_4": { "message": "Tipo IV – Mala" },
-    "cat_fleuriet_structureType_5": { "message": "Tipo V – Muy mala" },
-    "cat_fleuriet_structureType_6": { "message": "Tipo VI – Alto riesgo" },
-    "calc_altman_name": { "message": "Z-score de Altman (riesgo de insolvencia)" },
+    "field_fleuriet_operatingCurrentAssets": {
+        "message": "Activo corriente operativo"
+    },
+    "field_fleuriet_operatingCurrentLiabilities": {
+        "message": "Pasivo corriente operativo"
+    },
+    "field_fleuriet_nonCurrentAssets": {
+        "message": "Activo no corriente"
+    },
+    "field_fleuriet_permanentFunds": {
+        "message": "Fondos permanentes"
+    },
+    "out_fleuriet_structureType": {
+        "message": "Estructura financiera"
+    },
+    "out_fleuriet_workingCapital": {
+        "message": "Capital de trabajo (CDG)"
+    },
+    "out_fleuriet_workingCapitalNeed": {
+        "message": "Necesidad de capital de trabajo (NCG)"
+    },
+    "out_fleuriet_treasury": {
+        "message": "Saldo de tesorería (T)"
+    },
+    "cat_fleuriet_structureType_1": {
+        "message": "Tipo I – Excelente"
+    },
+    "cat_fleuriet_structureType_2": {
+        "message": "Tipo II – Sólida"
+    },
+    "cat_fleuriet_structureType_3": {
+        "message": "Tipo III – Insatisfactoria"
+    },
+    "cat_fleuriet_structureType_4": {
+        "message": "Tipo IV – Mala"
+    },
+    "cat_fleuriet_structureType_5": {
+        "message": "Tipo V – Muy mala"
+    },
+    "cat_fleuriet_structureType_6": {
+        "message": "Tipo VI – Alto riesgo"
+    },
+    "calc_altman_name": {
+        "message": "Z-score de Altman (riesgo de insolvencia)"
+    },
     "calc_altman_desc": {
         "message": "Puntúa el riesgo de dificultades financieras con cinco ratios del balance y de resultados, en dos versiones."
     },
     "calc_altman_formula": {
         "message": "Z = 1,2·X1 + 1,4·X2 + 3,3·X3 + 0,6·X4 + 1,0·X5 · Z″ = 3,25 + 6,56·X1 + 3,26·X2 + 6,72·X3 + 1,05·X4"
     },
-    "field_altman_workingCapital": { "message": "Capital de trabajo" },
-    "field_altman_retainedEarnings": { "message": "Beneficios retenidos" },
-    "field_altman_ebit": { "message": "EBIT" },
-    "field_altman_equityValue": { "message": "Valor del patrimonio" },
-    "field_altman_sales": { "message": "Ventas" },
-    "field_altman_totalAssets": { "message": "Activos totales" },
-    "field_altman_totalLiabilities": { "message": "Pasivo total" },
-    "out_altman_zScore": { "message": "Z-score (original)" },
-    "out_altman_zZone": { "message": "Zona (original)" },
-    "out_altman_emergingScore": { "message": "Z″-score (mercados emergentes)" },
-    "out_altman_emergingZone": { "message": "Zona (mercados emergentes)" },
-    "cat_altman_zZone_0": { "message": "Zona de riesgo" },
-    "cat_altman_zZone_1": { "message": "Zona gris" },
-    "cat_altman_zZone_2": { "message": "Zona segura" },
-    "cat_altman_emergingZone_0": { "message": "Zona de riesgo" },
-    "cat_altman_emergingZone_1": { "message": "Zona gris" },
-    "cat_altman_emergingZone_2": { "message": "Zona segura" },
-    "calc_leverageDegrees_name": { "message": "Grados de apalancamiento operativo y financiero" },
+    "field_altman_workingCapital": {
+        "message": "Capital de trabajo"
+    },
+    "field_altman_retainedEarnings": {
+        "message": "Beneficios retenidos"
+    },
+    "field_altman_ebit": {
+        "message": "EBIT"
+    },
+    "field_altman_equityValue": {
+        "message": "Valor del patrimonio"
+    },
+    "field_altman_sales": {
+        "message": "Ventas"
+    },
+    "field_altman_totalAssets": {
+        "message": "Activos totales"
+    },
+    "field_altman_totalLiabilities": {
+        "message": "Pasivo total"
+    },
+    "out_altman_zScore": {
+        "message": "Z-score (original)"
+    },
+    "out_altman_zZone": {
+        "message": "Zona (original)"
+    },
+    "out_altman_emergingScore": {
+        "message": "Z″-score (mercados emergentes)"
+    },
+    "out_altman_emergingZone": {
+        "message": "Zona (mercados emergentes)"
+    },
+    "cat_altman_zZone_0": {
+        "message": "Zona de riesgo"
+    },
+    "cat_altman_zZone_1": {
+        "message": "Zona gris"
+    },
+    "cat_altman_zZone_2": {
+        "message": "Zona segura"
+    },
+    "cat_altman_emergingZone_0": {
+        "message": "Zona de riesgo"
+    },
+    "cat_altman_emergingZone_1": {
+        "message": "Zona gris"
+    },
+    "cat_altman_emergingZone_2": {
+        "message": "Zona segura"
+    },
+    "calc_leverageDegrees_name": {
+        "message": "Grados de apalancamiento operativo y financiero"
+    },
     "calc_leverageDegrees_desc": {
         "message": "Cuánto mueve una variación de las ventas el beneficio operativo y el beneficio tras intereses."
     },
     "calc_leverageDegrees_formula": {
         "message": "GAO = Margen de contribución ÷ EBIT · GAF = EBIT ÷ (EBIT − Intereses) · GAT = GAO × GAF"
     },
-    "field_leverageDegrees_revenue": { "message": "Ingresos netos" },
-    "field_leverageDegrees_variableCosts": { "message": "Costes variables" },
-    "field_leverageDegrees_fixedCosts": { "message": "Costes fijos" },
-    "field_leverageDegrees_interestExpense": { "message": "Gastos por intereses" },
-    "out_leverageDegrees_operatingLeverage": { "message": "Apalancamiento operativo (GAO)" },
-    "out_leverageDegrees_financialLeverage": { "message": "Apalancamiento financiero (GAF)" },
-    "out_leverageDegrees_combinedLeverage": { "message": "Apalancamiento total (GAT)" },
-    "out_leverageDegrees_ebit": { "message": "EBIT (beneficio operativo)" },
-    "calc_depreciation_name": { "message": "Cálculo de depreciación" },
+    "field_leverageDegrees_revenue": {
+        "message": "Ingresos netos"
+    },
+    "field_leverageDegrees_variableCosts": {
+        "message": "Costes variables"
+    },
+    "field_leverageDegrees_fixedCosts": {
+        "message": "Costes fijos"
+    },
+    "field_leverageDegrees_interestExpense": {
+        "message": "Gastos por intereses"
+    },
+    "out_leverageDegrees_operatingLeverage": {
+        "message": "Apalancamiento operativo (GAO)"
+    },
+    "out_leverageDegrees_financialLeverage": {
+        "message": "Apalancamiento financiero (GAF)"
+    },
+    "out_leverageDegrees_combinedLeverage": {
+        "message": "Apalancamiento total (GAT)"
+    },
+    "out_leverageDegrees_ebit": {
+        "message": "EBIT (beneficio operativo)"
+    },
+    "calc_depreciation_name": {
+        "message": "Cálculo de depreciación"
+    },
     "calc_depreciation_desc": {
         "message": "Cargo, depreciación acumulada y valor contable de un activo en un año, con tres métodos."
     },
     "calc_depreciation_formula": {
         "message": "Lineal = (Coste − Residual) ÷ Vida · Saldo decreciente = Valor contable × 2 ÷ Vida · Suma de dígitos = (Coste − Residual) × Vida restante ÷ Σ años"
     },
-    "field_depreciation_cost": { "message": "Coste del activo" },
-    "field_depreciation_salvage": { "message": "Valor residual" },
-    "field_depreciation_lifeYears": { "message": "Vida útil (años)" },
-    "field_depreciation_method": { "message": "Método" },
-    "field_depreciation_year": { "message": "Año a mostrar" },
-    "out_depreciation_charge": { "message": "Depreciación del año" },
-    "out_depreciation_accumulated": { "message": "Depreciación acumulada" },
-    "out_depreciation_bookValue": { "message": "Valor contable" },
-    "choice_depreciation_method_1": { "message": "Lineal" },
-    "choice_depreciation_method_2": { "message": "Saldo decreciente doble" },
-    "choice_depreciation_method_3": { "message": "Suma de los dígitos de los años" },
-    "calc_wacc_name": { "message": "WACC y coste del capital propio (CAPM)" },
+    "field_depreciation_cost": {
+        "message": "Coste del activo"
+    },
+    "field_depreciation_salvage": {
+        "message": "Valor residual"
+    },
+    "field_depreciation_lifeYears": {
+        "message": "Vida útil (años)"
+    },
+    "field_depreciation_method": {
+        "message": "Método"
+    },
+    "field_depreciation_year": {
+        "message": "Año a mostrar"
+    },
+    "out_depreciation_charge": {
+        "message": "Depreciación del año"
+    },
+    "out_depreciation_accumulated": {
+        "message": "Depreciación acumulada"
+    },
+    "out_depreciation_bookValue": {
+        "message": "Valor contable"
+    },
+    "choice_depreciation_method_1": {
+        "message": "Lineal"
+    },
+    "choice_depreciation_method_2": {
+        "message": "Saldo decreciente doble"
+    },
+    "choice_depreciation_method_3": {
+        "message": "Suma de los dígitos de los años"
+    },
+    "calc_wacc_name": {
+        "message": "WACC y coste del capital propio (CAPM)"
+    },
     "calc_wacc_desc": {
         "message": "El coste medio de la financiación de la empresa, a partir del coste del capital propio (CAPM) y de la deuda tras impuestos."
     },
     "calc_wacc_formula": {
         "message": "Ke = Rf + β × Prima de riesgo · WACC = E ÷ (D + E) × Ke + D ÷ (D + E) × Kd × (1 − impuesto)"
     },
-    "field_wacc_equityValue": { "message": "Valor del capital propio" },
-    "field_wacc_debtValue": { "message": "Valor de la deuda" },
-    "field_wacc_riskFree": { "message": "Tasa libre de riesgo" },
-    "field_wacc_beta": { "message": "Beta" },
-    "field_wacc_marketPremium": { "message": "Prima de riesgo de mercado" },
-    "field_wacc_costOfDebt": { "message": "Coste de la deuda (antes de impuestos)" },
-    "field_wacc_taxRate": { "message": "Tasa de impuesto" },
-    "out_wacc_wacc": { "message": "WACC" },
-    "out_wacc_costOfEquity": { "message": "Coste del capital propio (Ke)" },
-    "out_wacc_afterTaxCostOfDebt": { "message": "Coste de la deuda tras impuestos (Kd)" },
-    "out_wacc_equityWeight": { "message": "Peso del capital propio" },
-    "out_wacc_debtWeight": { "message": "Peso de la deuda" },
-    "calc_eva_name": { "message": "Valor económico agregado (EVA)" },
-    "calc_eva_desc": { "message": "Si la operación gana más de lo que cuesta el capital invertido en ella." },
+    "field_wacc_equityValue": {
+        "message": "Valor del capital propio"
+    },
+    "field_wacc_debtValue": {
+        "message": "Valor de la deuda"
+    },
+    "field_wacc_riskFree": {
+        "message": "Tasa libre de riesgo"
+    },
+    "field_wacc_beta": {
+        "message": "Beta"
+    },
+    "field_wacc_marketPremium": {
+        "message": "Prima de riesgo de mercado"
+    },
+    "field_wacc_costOfDebt": {
+        "message": "Coste de la deuda (antes de impuestos)"
+    },
+    "field_wacc_taxRate": {
+        "message": "Tasa de impuesto"
+    },
+    "out_wacc_wacc": {
+        "message": "WACC"
+    },
+    "out_wacc_costOfEquity": {
+        "message": "Coste del capital propio (Ke)"
+    },
+    "out_wacc_afterTaxCostOfDebt": {
+        "message": "Coste de la deuda tras impuestos (Kd)"
+    },
+    "out_wacc_equityWeight": {
+        "message": "Peso del capital propio"
+    },
+    "out_wacc_debtWeight": {
+        "message": "Peso de la deuda"
+    },
+    "calc_eva_name": {
+        "message": "Valor económico agregado (EVA)"
+    },
+    "calc_eva_desc": {
+        "message": "Si la operación gana más de lo que cuesta el capital invertido en ella."
+    },
     "calc_eva_formula": {
         "message": "EVA = NOPAT − WACC × Capital invertido · NOPAT = EBIT × (1 − impuesto) · ROIC = NOPAT ÷ Capital invertido"
     },
-    "field_eva_ebit": { "message": "EBIT (beneficio operativo)" },
-    "field_eva_taxRate": { "message": "Tasa de impuesto" },
-    "field_eva_investedCapital": { "message": "Capital invertido" },
-    "field_eva_wacc": { "message": "Coste de capital (WACC)" },
-    "out_eva_eva": { "message": "Valor económico agregado (EVA)" },
-    "out_eva_nopat": { "message": "NOPAT" },
-    "out_eva_roic": { "message": "Retorno sobre el capital invertido (ROIC)" },
-    "out_eva_spread": { "message": "Spread (ROIC − WACC)" },
-    "out_eva_capitalCharge": { "message": "Coste del capital" },
-    "calc_freeCashFlow_name": { "message": "Flujo de caja libre (FCFF y FCFE)" },
+    "field_eva_ebit": {
+        "message": "EBIT (beneficio operativo)"
+    },
+    "field_eva_taxRate": {
+        "message": "Tasa de impuesto"
+    },
+    "field_eva_investedCapital": {
+        "message": "Capital invertido"
+    },
+    "field_eva_wacc": {
+        "message": "Coste de capital (WACC)"
+    },
+    "out_eva_eva": {
+        "message": "Valor económico agregado (EVA)"
+    },
+    "out_eva_nopat": {
+        "message": "NOPAT"
+    },
+    "out_eva_roic": {
+        "message": "Retorno sobre el capital invertido (ROIC)"
+    },
+    "out_eva_spread": {
+        "message": "Spread (ROIC − WACC)"
+    },
+    "out_eva_capitalCharge": {
+        "message": "Coste del capital"
+    },
+    "calc_freeCashFlow_name": {
+        "message": "Flujo de caja libre (FCFF y FCFE)"
+    },
     "calc_freeCashFlow_desc": {
         "message": "El efectivo que queda tras operaciones e inversiones, para todos los financiadores (FCFF) y para el accionista (FCFE)."
     },
     "calc_freeCashFlow_formula": {
         "message": "FCFF = EBIT × (1 − impuesto) + Deprec. − CapEx − ΔNCT · FCFE = FCFF − Intereses × (1 − impuesto) + Endeudamiento neto"
     },
-    "field_freeCashFlow_ebit": { "message": "EBIT (beneficio operativo)" },
-    "field_freeCashFlow_taxRate": { "message": "Tasa de impuesto" },
-    "field_freeCashFlow_depreciation": { "message": "Depreciación y amortización" },
-    "field_freeCashFlow_capex": { "message": "Inversión (CapEx)" },
-    "field_freeCashFlow_changeInWorkingCapital": { "message": "Δ Capital de trabajo" },
-    "field_freeCashFlow_interestExpense": { "message": "Gastos por intereses" },
-    "field_freeCashFlow_netBorrowing": { "message": "Endeudamiento neto" },
-    "out_freeCashFlow_fcff": { "message": "Flujo de caja libre de la empresa (FCFF)" },
-    "out_freeCashFlow_fcfe": { "message": "Flujo de caja libre del accionista (FCFE)" },
-    "out_freeCashFlow_nopat": { "message": "NOPAT" },
-    "calc_bond_name": { "message": "Precio y duración de un bono" },
+    "field_freeCashFlow_ebit": {
+        "message": "EBIT (beneficio operativo)"
+    },
+    "field_freeCashFlow_taxRate": {
+        "message": "Tasa de impuesto"
+    },
+    "field_freeCashFlow_depreciation": {
+        "message": "Depreciación y amortización"
+    },
+    "field_freeCashFlow_capex": {
+        "message": "Inversión (CapEx)"
+    },
+    "field_freeCashFlow_changeInWorkingCapital": {
+        "message": "Δ Capital de trabajo"
+    },
+    "field_freeCashFlow_interestExpense": {
+        "message": "Gastos por intereses"
+    },
+    "field_freeCashFlow_netBorrowing": {
+        "message": "Endeudamiento neto"
+    },
+    "out_freeCashFlow_fcff": {
+        "message": "Flujo de caja libre de la empresa (FCFF)"
+    },
+    "out_freeCashFlow_fcfe": {
+        "message": "Flujo de caja libre del accionista (FCFE)"
+    },
+    "out_freeCashFlow_nopat": {
+        "message": "NOPAT"
+    },
+    "calc_bond_name": {
+        "message": "Precio y duración de un bono"
+    },
     "calc_bond_desc": {
         "message": "Precio de un bono que paga cupones, su prima o descuento y su sensibilidad a la rentabilidad."
     },
     "calc_bond_formula": {
         "message": "Precio = Σ Cupón ÷ (1 + y)ᵗ + Nominal ÷ (1 + y)ⁿ · Duración modificada = Macaulay ÷ (1 + y)"
     },
-    "field_bond_faceValue": { "message": "Valor nominal" },
-    "field_bond_couponRate": { "message": "Tasa de cupón (anual)" },
-    "field_bond_yieldToMaturity": { "message": "Rentabilidad al vencimiento (anual)" },
-    "field_bond_years": { "message": "Años hasta el vencimiento" },
-    "field_bond_frequency": { "message": "Cupones por año" },
-    "out_bond_price": { "message": "Precio del bono" },
-    "out_bond_premium": { "message": "Prima (+) o descuento (−)" },
-    "out_bond_currentYield": { "message": "Rentabilidad corriente" },
-    "out_bond_macaulayDuration": { "message": "Duración de Macaulay (años)" },
-    "out_bond_modifiedDuration": { "message": "Duración modificada (años)" },
-    "choice_bond_frequency_2": { "message": "Semestral" },
-    "choice_bond_frequency_1": { "message": "Anual" },
-    "choice_bond_frequency_4": { "message": "Trimestral" },
-    "choice_bond_frequency_12": { "message": "Mensual" },
-    "calc_rates_name": { "message": "Conversión de tasas y tasa real" },
+    "field_bond_faceValue": {
+        "message": "Valor nominal"
+    },
+    "field_bond_couponRate": {
+        "message": "Tasa de cupón (anual)"
+    },
+    "field_bond_yieldToMaturity": {
+        "message": "Rentabilidad al vencimiento (anual)"
+    },
+    "field_bond_years": {
+        "message": "Años hasta el vencimiento"
+    },
+    "field_bond_frequency": {
+        "message": "Cupones por año"
+    },
+    "out_bond_price": {
+        "message": "Precio del bono"
+    },
+    "out_bond_premium": {
+        "message": "Prima (+) o descuento (−)"
+    },
+    "out_bond_currentYield": {
+        "message": "Rentabilidad corriente"
+    },
+    "out_bond_macaulayDuration": {
+        "message": "Duración de Macaulay (años)"
+    },
+    "out_bond_modifiedDuration": {
+        "message": "Duración modificada (años)"
+    },
+    "choice_bond_frequency_2": {
+        "message": "Semestral"
+    },
+    "choice_bond_frequency_1": {
+        "message": "Anual"
+    },
+    "choice_bond_frequency_4": {
+        "message": "Trimestral"
+    },
+    "choice_bond_frequency_12": {
+        "message": "Mensual"
+    },
+    "calc_rates_name": {
+        "message": "Conversión de tasas y tasa real"
+    },
     "calc_rates_desc": {
         "message": "Convierte una tasa nominal en tasas efectiva, mensual y diaria y descuenta la inflación para hallar la tasa real."
     },
     "calc_rates_formula": {
         "message": "Efectiva = (1 + nominal ÷ m)ᵐ − 1 · Equivalente = (1 + efectiva)^(1 ÷ n) − 1 · Real = (1 + efectiva) ÷ (1 + inflación) − 1"
     },
-    "field_rates_nominalRate": { "message": "Tasa nominal (anual)" },
-    "field_rates_compounding": { "message": "Capitalización" },
-    "field_rates_inflation": { "message": "Inflación (anual)" },
-    "out_rates_effectiveAnnual": { "message": "Tasa efectiva anual" },
-    "out_rates_monthlyEquivalent": { "message": "Tasa mensual equivalente" },
-    "out_rates_dailyEquivalent": { "message": "Tasa diaria equivalente (252 días)" },
-    "out_rates_realRate": { "message": "Tasa real (sobre la inflación)" },
-    "choice_rates_compounding_12": { "message": "Mensual" },
-    "choice_rates_compounding_1": { "message": "Anual" },
-    "choice_rates_compounding_2": { "message": "Semestral" },
-    "choice_rates_compounding_4": { "message": "Trimestral" },
-    "choice_rates_compounding_365": { "message": "Diaria" },
-    "calc_amortization_name": { "message": "SAC vs Price (amortización de préstamos)" },
+    "field_rates_nominalRate": {
+        "message": "Tasa nominal (anual)"
+    },
+    "field_rates_compounding": {
+        "message": "Capitalización"
+    },
+    "field_rates_inflation": {
+        "message": "Inflación (anual)"
+    },
+    "out_rates_effectiveAnnual": {
+        "message": "Tasa efectiva anual"
+    },
+    "out_rates_monthlyEquivalent": {
+        "message": "Tasa mensual equivalente"
+    },
+    "out_rates_dailyEquivalent": {
+        "message": "Tasa diaria equivalente (252 días)"
+    },
+    "out_rates_realRate": {
+        "message": "Tasa real (sobre la inflación)"
+    },
+    "choice_rates_compounding_12": {
+        "message": "Mensual"
+    },
+    "choice_rates_compounding_1": {
+        "message": "Anual"
+    },
+    "choice_rates_compounding_2": {
+        "message": "Semestral"
+    },
+    "choice_rates_compounding_4": {
+        "message": "Trimestral"
+    },
+    "choice_rates_compounding_365": {
+        "message": "Diaria"
+    },
+    "calc_amortization_name": {
+        "message": "SAC vs Price (amortización de préstamos)"
+    },
     "calc_amortization_desc": {
         "message": "Compara dos sistemas de amortización: Price paga cuotas iguales, SAC amortiza el mismo principal cada mes."
     },
     "calc_amortization_formula": {
         "message": "Price = P × i ÷ (1 − (1 + i)⁻ⁿ) · SAC = P ÷ n + saldo pendiente × i, con i = tasa anual ÷ 12"
     },
-    "field_amortization_principal": { "message": "Importe del préstamo" },
-    "field_amortization_annualRate": { "message": "Tasa de interés anual" },
-    "field_amortization_termMonths": { "message": "Plazo (meses)" },
-    "out_amortization_pricePayment": { "message": "Price: cuota mensual" },
-    "out_amortization_priceTotalInterest": { "message": "Price: total de intereses" },
-    "out_amortization_sacFirstPayment": { "message": "SAC: primera cuota" },
-    "out_amortization_sacLastPayment": { "message": "SAC: última cuota" },
-    "out_amortization_sacTotalInterest": { "message": "SAC: total de intereses" }
+    "field_amortization_principal": {
+        "message": "Importe del préstamo"
+    },
+    "field_amortization_annualRate": {
+        "message": "Tasa de interés anual"
+    },
+    "field_amortization_termMonths": {
+        "message": "Plazo (meses)"
+    },
+    "out_amortization_pricePayment": {
+        "message": "Price: cuota mensual"
+    },
+    "out_amortization_priceTotalInterest": {
+        "message": "Price: total de intereses"
+    },
+    "out_amortization_sacFirstPayment": {
+        "message": "SAC: primera cuota"
+    },
+    "out_amortization_sacLastPayment": {
+        "message": "SAC: última cuota"
+    },
+    "out_amortization_sacTotalInterest": {
+        "message": "SAC: total de intereses"
+    },
+    "calc_policyYield_name": {
+        "message": "Depósito a la tasa de política monetaria"
+    },
+    "calc_policyYield_desc": {
+        "message": "Cuánto rinde, después de impuestos, una inversión que paga una parte de la tasa de política monetaria del banco central."
+    },
+    "calc_policyYield_formula": {
+        "message": "Beneficio neto = importe × ((1 + tasa × parte + diferencial)^años − 1) × (1 − impuesto)"
+    },
+    "field_policyYield_amount": {
+        "message": "Monto invertido"
+    },
+    "field_policyYield_years": {
+        "message": "Plazo (años)"
+    },
+    "field_policyYield_policyRate": {
+        "message": "Tasa de política (anual)"
+    },
+    "field_policyYield_percentOfRate": {
+        "message": "Porcentaje de la tasa pagado"
+    },
+    "field_policyYield_spread": {
+        "message": "Diferencial sobre la tasa (anual)"
+    },
+    "field_policyYield_taxRate": {
+        "message": "Tasa del impuesto"
+    },
+    "out_policyYield_netFinal": {
+        "message": "Monto neto al final"
+    },
+    "out_policyYield_netProfit": {
+        "message": "Beneficio neto"
+    },
+    "out_policyYield_tax": {
+        "message": "Impuesto a la renta"
+    },
+    "out_policyYield_netAnnualRate": {
+        "message": "Tasa neta anual"
+    },
+    "calc_currencyVsPolicy_name": {
+        "message": "Dólar vs tasa de política"
+    },
+    "calc_currencyVsPolicy_desc": {
+        "message": "¿Dónde debe estar el dólar al final para que mantener dólares supere la tasa de política de tu moneda? Comparación bruta, antes del impuesto a la renta."
+    },
+    "calc_currencyVsPolicy_formula": {
+        "message": "Dólar de equilibrio = resultado de la tasa ÷ dólares al final"
+    },
+    "field_currencyVsPolicy_amount": {
+        "message": "Monto invertido"
+    },
+    "field_currencyVsPolicy_months": {
+        "message": "Plazo (meses)"
+    },
+    "field_currencyVsPolicy_spot": {
+        "message": "Dólar hoy (moneda local por US$)"
+    },
+    "field_currencyVsPolicy_expected": {
+        "message": "Dólar esperado al final"
+    },
+    "field_currencyVsPolicy_policyRate": {
+        "message": "Tasa de política (anual)"
+    },
+    "field_currencyVsPolicy_usdYield": {
+        "message": "Rendimiento del dólar (anual, en US$)"
+    },
+    "out_currencyVsPolicy_breakEvenRate": {
+        "message": "Dólar de equilibrio"
+    },
+    "out_currencyVsPolicy_requiredChange": {
+        "message": "Variación necesaria del dólar"
+    },
+    "out_currencyVsPolicy_localFinal": {
+        "message": "Inversión a la tasa de política al final"
+    },
+    "out_currencyVsPolicy_dollarFinal": {
+        "message": "Inversión en dólares al final"
+    },
+    "out_currencyVsPolicy_difference": {
+        "message": "Dólar menos tasa de política"
+    },
+    "calc_realReturn_name": {
+        "message": "Rentabilidad real (CDI e IPCA)"
+    },
+    "calc_realReturn_desc": {
+        "message": "Descuenta la inflación del rendimiento de la renta fija: cuánto rinde realmente, por encima del IPCA, una inversión que paga una parte del CDI."
+    },
+    "calc_realReturn_formula": {
+        "message": "Tasa real = (1 + tasa neta) ÷ (1 + IPCA) − 1"
+    },
+    "field_realReturn_amount": {
+        "message": "Monto invertido"
+    },
+    "field_realReturn_months": {
+        "message": "Plazo (meses)"
+    },
+    "field_realReturn_cdi": {
+        "message": "Tasa CDI (anual)"
+    },
+    "field_realReturn_percentOfRate": {
+        "message": "Porcentaje del CDI pagado"
+    },
+    "field_realReturn_ipca": {
+        "message": "Inflación IPCA (últimos 12 meses)"
+    },
+    "field_realReturn_taxTreatment": {
+        "message": "Impuesto a la renta"
+    },
+    "out_realReturn_realAnnualRate": {
+        "message": "Tasa real anual (por encima de la inflación)"
+    },
+    "out_realReturn_netFinal": {
+        "message": "Monto neto al final"
+    },
+    "out_realReturn_realFinal": {
+        "message": "Importe neto en dinero de hoy"
+    },
+    "out_realReturn_netAnnualRate": {
+        "message": "Tasa neta anual"
+    },
+    "out_realReturn_taxRate": {
+        "message": "Tasa del impuesto"
+    },
+    "choice_realReturn_taxTreatment_1": {
+        "message": "Tabla regresiva (CDB, Tesouro)"
+    },
+    "choice_realReturn_taxTreatment_0": {
+        "message": "Exento (LCI, LCA)"
+    },
+    "calc_priceFormation_name": {
+        "message": "Precio de venta con impuestos y comisión"
+    },
+    "calc_priceFormation_desc": {
+        "message": "El precio que cubre el coste, los impuestos y la comisión sobre la venta, otros gastos y el margen que quieres."
+    },
+    "calc_priceFormation_formula": {
+        "message": "Precio = coste ÷ (1 − impuestos − comisión − gastos − margen)"
+    },
+    "field_priceFormation_cost": {
+        "message": "Coste unitario"
+    },
+    "field_priceFormation_salesTaxes": {
+        "message": "Impuestos sobre el precio de venta"
+    },
+    "field_priceFormation_commission": {
+        "message": "Comisión sobre el precio de venta"
+    },
+    "field_priceFormation_otherExpenses": {
+        "message": "Otros gastos sobre el precio de venta"
+    },
+    "field_priceFormation_margin": {
+        "message": "Margen deseado"
+    },
+    "out_priceFormation_price": {
+        "message": "Precio de venta"
+    },
+    "out_priceFormation_profit": {
+        "message": "Beneficio por unidad"
+    },
+    "out_priceFormation_markupMultiplier": {
+        "message": "Multiplicador de recargo"
+    },
+    "out_priceFormation_deductions": {
+        "message": "Total que sale del precio"
+    },
+    "calc_employerCost_name": {
+        "message": "Coste de un empleado (CLT)"
+    },
+    "calc_employerCost_desc": {
+        "message": "Lo que cuesta realmente cada mes a la empresa un empleado con contrato CLT de Brasil: salario, paga extra, vacaciones, cargas sociales y beneficios."
+    },
+    "calc_employerCost_formula": {
+        "message": "Coste = salario × (1 + paga extra + vacaciones) × (1 + cargas) + beneficios"
+    },
+    "field_employerCost_salary": {
+        "message": "Salario bruto mensual"
+    },
+    "field_employerCost_benefits": {
+        "message": "Beneficios mensuales"
+    },
+    "field_employerCost_inss": {
+        "message": "INSS patronal"
+    },
+    "field_employerCost_rat": {
+        "message": "RAT (seguro de accidentes de trabajo)"
+    },
+    "field_employerCost_thirdParties": {
+        "message": "Aportes a terceros (Sistema S)"
+    },
+    "field_employerCost_fgts": {
+        "message": "FGTS"
+    },
+    "out_employerCost_monthlyCost": {
+        "message": "Coste mensual para la empresa"
+    },
+    "out_employerCost_annualCost": {
+        "message": "Coste anual"
+    },
+    "out_employerCost_costMultiplier": {
+        "message": "Coste como múltiplo del salario"
+    },
+    "out_employerCost_chargesAndProvisions": {
+        "message": "Cargas y provisiones al mes"
+    },
+    "calc_simplesNacional_name": {
+        "message": "Impuesto del Simples Nacional"
+    },
+    "calc_simplesNacional_desc": {
+        "message": "El impuesto de una pequeña empresa brasileña en el Simples Nacional, por anexo y tramo de ingresos. Usa las tablas de la Ley Complementaria 123/2006; consulta la ley vigente. Por encima de 3,6 millones de R$, el ICMS y el ISS se pagan aparte."
+    },
+    "calc_simplesNacional_formula": {
+        "message": "Tasa efectiva = (RBT12 × tasa nominal − deducción) ÷ RBT12"
+    },
+    "field_simplesNacional_revenue12Months": {
+        "message": "Ingresos de los últimos 12 meses (RBT12)"
+    },
+    "field_simplesNacional_monthlyRevenue": {
+        "message": "Ingresos del mes"
+    },
+    "field_simplesNacional_annex": {
+        "message": "Anexo"
+    },
+    "out_simplesNacional_monthlyTax": {
+        "message": "Impuesto del mes"
+    },
+    "out_simplesNacional_effectiveRate": {
+        "message": "Tasa efectiva"
+    },
+    "out_simplesNacional_nominalRate": {
+        "message": "Tasa nominal del tramo"
+    },
+    "out_simplesNacional_band": {
+        "message": "Tramo de ingresos"
+    },
+    "choice_simplesNacional_annex_1": {
+        "message": "Anexo I – Comercio"
+    },
+    "choice_simplesNacional_annex_2": {
+        "message": "Anexo II – Industria"
+    },
+    "choice_simplesNacional_annex_3": {
+        "message": "Anexo III – Servicios"
+    },
+    "choice_simplesNacional_annex_4": {
+        "message": "Anexo IV – Servicios (cargas de nómina aparte)"
+    },
+    "choice_simplesNacional_annex_5": {
+        "message": "Anexo V – Servicios (intelectuales)"
+    },
+    "group_rates": {
+        "message": "Tasa de política y tipo de cambio"
+    },
+    "group_brazil": {
+        "message": "Brasil: nóminas e impuestos"
+    },
+    "col_period": {
+        "message": "Periodo"
+    },
+    "col_payment": {
+        "message": "Cuota"
+    },
+    "col_interest": {
+        "message": "Intereses"
+    },
+    "col_principal": {
+        "message": "Capital amortizado"
+    },
+    "col_balance": {
+        "message": "Saldo"
+    },
+    "col_pricePayment": {
+        "message": "Cuota Price"
+    },
+    "col_priceBalance": {
+        "message": "Saldo Price"
+    },
+    "col_sacPayment": {
+        "message": "Cuota SAC"
+    },
+    "col_sacBalance": {
+        "message": "Saldo SAC"
+    },
+    "col_year": {
+        "message": "Año"
+    },
+    "col_charge": {
+        "message": "Depreciación"
+    },
+    "col_accumulated": {
+        "message": "Acumulada"
+    },
+    "col_bookValue": {
+        "message": "Valor contable"
+    },
+    "col_cashFlow": {
+        "message": "Flujo de caja"
+    },
+    "col_presentValue": {
+        "message": "Valor actual"
+    },
+    "col_cumulative": {
+        "message": "Acumulado"
+    },
+    "col_cumulativePresent": {
+        "message": "Acumulado (descontado)"
+    },
+    "col_deposited": {
+        "message": "Aportado"
+    },
+    "col_interestEarned": {
+        "message": "Intereses ganados"
+    },
+    "detailsOpen": {
+        "message": "Más"
+    },
+    "detailsOpenTitle": {
+        "message": "Calendario, análisis de sensibilidad y escenarios guardados"
+    },
+    "tabSchedule": {
+        "message": "Calendario"
+    },
+    "tabSensitivity": {
+        "message": "¿Y si…?"
+    },
+    "tabScenarios": {
+        "message": "Escenarios"
+    },
+    "exportCsv": {
+        "message": "Exportar CSV"
+    },
+    "statusCsvSaved": {
+        "message": "Archivo CSV creado."
+    },
+    "sensitivityHint": {
+        "message": "Cambia un dato un 10 % y un 20 %, al alza y a la baja, y muestra el resultado."
+    },
+    "sensVary": {
+        "message": "Dato que variar"
+    },
+    "sensResult": {
+        "message": "Resultado"
+    },
+    "sensChange": {
+        "message": "Cambio"
+    },
+    "sensInput": {
+        "message": "Dato"
+    },
+    "sensNone": {
+        "message": "Este dato es cero, así que no se puede variar."
+    },
+    "scenarioName": {
+        "message": "Nombre del escenario"
+    },
+    "scenarioSave": {
+        "message": "Guardar datos actuales"
+    },
+    "scenarioEmpty": {
+        "message": "Aún no hay escenarios guardados para esta calculadora. Se quedan en este dispositivo hasta que los elimines."
+    },
+    "scenarioLoad": {
+        "message": "Cargar"
+    },
+    "scenarioDelete": {
+        "message": "Eliminar"
+    },
+    "scenarioCurrent": {
+        "message": "Actual"
+    },
+    "statusScenarioSaved": {
+        "message": "Escenario guardado."
+    },
+    "marketNone": {
+        "message": "No hay una fuente de banco central para esta moneda. Escribe los valores."
+    },
+    "scenarioDefaultName": {
+        "message": "Escenario $NUMBER$",
+        "placeholders": {
+            "number": {
+                "content": "$1"
+            }
+        }
+    },
+    "scenarioReplaced": {
+        "message": "Guardado. Se conservan hasta $COUNT$ escenarios por calculadora, así que se ha sustituido el más antiguo.",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "marketPolicy": {
+        "message": "Tasa de política $RATE$",
+        "placeholders": {
+            "rate": {
+                "content": "$1"
+            }
+        }
+    },
+    "marketDollar": {
+        "message": "Dólar $RATE$",
+        "placeholders": {
+            "rate": {
+                "content": "$1"
+            }
+        }
+    }
 }
