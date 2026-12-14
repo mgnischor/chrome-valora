@@ -18,5 +18,5 @@
         "target": "ES2022",
         "types": ["chrome", "node"]
     },
-    "include": ["src", "tests"]
+    "include": ["src", "tests", "e2e", "playwright.config.ts", "vitest.config.ts"]
 }
