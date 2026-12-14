@@ -233,6 +233,7 @@ describe("every rating rule in the catalogue", () => {
             "liquidity",
             "markets",
             "profitability",
+            "rates",
             "returns",
         ]);
     });
