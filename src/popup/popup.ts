@@ -43,16 +43,21 @@ import {
     type MessageKey,
 } from "../shared/i18n";
 import { LOCALES } from "../shared/locales";
+import { createDetails, type Details } from "./details";
 import {
-    MARKET_PERMISSIONS,
     clearRates,
-    fetchRates,
+    fetchMarketRates,
     hasMarketPermission,
     isFresh,
     loadRates,
+    marketPermissions,
+    revokeMarketPermissions,
     saveRates,
+    sourceMarket,
+    sourceReading,
     type MarketRates,
 } from "../shared/market";
+import { marketBanks, marketForCurrency, marketProvides, type Market } from "../shared/markets";
 import {
     calculatorDescriptionKey,
     calculatorFormulaKey,
@@ -101,6 +106,9 @@ function el<T extends HTMLElement>(id: string): T {
 const ui = {
     mainView: el<HTMLElement>("main-view"),
     settingsView: el<HTMLElement>("settings-view"),
+    detailsView: el<HTMLElement>("details-view"),
+    detailsOpen: el<HTMLButtonElement>("details-open"),
+    detailsStatus: el<HTMLElement>("details-status"),
     settingsOpen: el<HTMLButtonElement>("settings-open"),
     settingsBack: el<HTMLButtonElement>("settings-back"),
     calculator: el<HTMLSelectElement>("calculator"),
@@ -144,12 +152,24 @@ const errorLines = new Map<string, HTMLElement>();
 const reported = new Set<string>();
 /** The results on screen; `null` while the form is incomplete or invalid. */
 let current: Result[] | null = null;
-/** The Selic rate and dollar quote from the Central Bank; `null` until live rates are on and downloaded. */
-let rates: MarketRates | null = null;
-/** Whether the last attempt to download the rates failed. */
-let ratesFailed = false;
-/** Whether a download is in progress. */
-let ratesLoading = false;
+/** The rates downloaded from central banks, by market id. Empty until live rates are on and downloaded. */
+let ratesByMarket: Record<string, MarketRates> = {};
+/** Whether the extension may contact the feeds of each market, as far as it has been checked. */
+const permitted = new Map<string, boolean>();
+/** The validated inputs on screen; `null` while the form is incomplete or invalid. */
+let currentValues: Values | null = null;
+/** The schedule, what-if and scenarios view. */
+let details: Details;
+/** The download state of one market's rates. */
+interface RatesStatus {
+    loading: boolean;
+    failed: boolean;
+}
+
+/** The download state of each market, so a failure in one does not mark another as failed. */
+const ratesStatus = new Map<string, RatesStatus>();
+/** Incremented whenever downloads must be abandoned, so a late answer cannot write or apply anything. */
+let ratesGeneration = 0;
 let saveTimer: number | undefined;
 let statusTimer: number | undefined;
 
@@ -166,7 +186,7 @@ function formatOptions(): FormatOptions {
  */
 function setStatus(text: string, isError = false): void {
     window.clearTimeout(statusTimer);
-    const target = ui.settingsView.hidden ? ui.status : ui.settingsStatus;
+    const target = !ui.detailsView.hidden ? ui.detailsStatus : ui.settingsView.hidden ? ui.status : ui.settingsStatus;
     target.textContent = text;
     target.classList.toggle("error", isError);
     if (text !== "" && !isError) {
@@ -207,13 +227,21 @@ function defaultText(field: FieldSpec): string {
  * Text of a field that can be filled in from the market data.
  *
  * @param field - The field.
- * @returns The current Selic rate or dollar quote as input text, or `undefined` when the field has no market source or no rates are loaded.
+ * @returns The current figure (a rate or a dollar quote) as input text, or `undefined` when the field has no market source or the figure was not downloaded.
  */
 function marketText(field: FieldSpec): string | undefined {
-    if (!field.source || !rates) return undefined;
-    return field.source === "selic"
-        ? formatInputValue(rates.selic, "percent", language)
-        : formatInputValue(rates.usdBrl, "number", language);
+    if (!field.source) return undefined;
+    const market = sourceMarket(field.source, settings.currency);
+    const downloaded = market ? ratesByMarket[market.id] : undefined;
+    const reading = downloaded ? sourceReading(downloaded, field.source) : null;
+    if (!reading) return undefined;
+    const isQuote = field.source === "usdBrl" || field.source === "usdRate";
+    // A quote such as 0.9117432531 is shown as 0.911743: seven significant digits are more than any feed publishes.
+    return formatInputValue(
+        isQuote ? Number(reading.value.toPrecision(7)) : reading.value,
+        isQuote ? "number" : "percent",
+        language
+    );
 }
 
 /**
@@ -490,6 +518,7 @@ function showValue(node: HTMLElement, result: Result): void {
  * @param values - The validated inputs, or `null` when the form is incomplete or invalid.
  */
 function renderResults(values: Values | null): void {
+    currentValues = values;
     current = values === null ? null : evaluate(calculator, values);
     ui.resultsEmpty.hidden = current !== null;
     ui.resultsBody.hidden = current === null;
@@ -582,6 +611,7 @@ function selectCalculator(id: string): void {
     refresh();
     setStatus("");
     scheduleSave();
+    void syncMarket();
 }
 
 /** Copies the inputs and results of the calculator on screen as plain text. */
@@ -624,7 +654,38 @@ function showSettings(visible: boolean): void {
         draft[calculator.id] = currentTexts();
         buildForm();
         refresh();
+        void syncMarket();
     }
+}
+
+/**
+ * Switches between the calculator and the details view (schedule, what-if analysis, scenarios).
+ *
+ * @param visible - `true` to show the details, `false` to return to the calculator.
+ */
+function showDetails(visible: boolean): void {
+    ui.mainView.hidden = visible;
+    ui.detailsView.hidden = !visible;
+    ui.settingsOpen.hidden = visible;
+    setStatus("");
+}
+
+/**
+ * Puts saved inputs into the form of the calculator on screen, in the number format of the active language.
+ *
+ * @param values - Validated values, such as those of a saved scenario.
+ */
+function loadValues(values: Values): void {
+    draft[calculator.id] = Object.fromEntries(
+        calculator.fields.map((field) => {
+            const value = values[field.id];
+            return [field.id, value === undefined ? defaultText(field) : textOf(value, field)];
+        })
+    );
+    buildForm();
+    refresh();
+    scheduleSave();
+    void syncMarket();
 }
 
 /**
@@ -638,31 +699,95 @@ function formatDay(iso: string): string {
     return new Date(year, month - 1, day).toLocaleDateString(language, { dateStyle: "short", numberingSystem: "latn" });
 }
 
+/**
+ * Finds the market whose figures the calculator on screen can use.
+ *
+ * @returns The market of the Brazilian calculators, or of the chosen currency for the others; `undefined` when the
+ * calculator has no field to fill in, or the market has no feed for any of them.
+ */
+function neededMarket(): Market | undefined {
+    const sources = calculator.fields.flatMap((field) => (field.source ? [field.source] : []));
+    const market = sources[0] === undefined ? undefined : sourceMarket(sources[0], settings.currency);
+    return market && sources.some((source) => marketProvides(market, source)) ? market : undefined;
+}
+
+/**
+ * Describes what a market has downloaded: the institutions, the figures and the date.
+ *
+ * @param market - The market.
+ * @param downloaded - Its rates.
+ * @returns A line such as `ECB: Policy rate 2.00% · Dollar € 0.9117 · 11/18/2026`.
+ */
+function describeRates(market: Market, downloaded: MarketRates): string {
+    const options = formatOptions();
+    const parts = [marketBanks(market)];
+    if (downloaded.policy) parts.push(t("marketPolicy", formatValue(downloaded.policy.value, "percent", options)));
+    if (downloaded.usd) {
+        parts.push(t("marketDollar", formatValue(downloaded.usd.value, "exchangeRate", options, market.currency)));
+    }
+    if (downloaded.cdi) parts.push(`CDI ${formatValue(downloaded.cdi.value, "percent", options)}`);
+    if (downloaded.ipca) parts.push(`IPCA ${formatValue(downloaded.ipca.value, "percent", options)}`);
+    const date = downloaded.usd?.date ?? downloaded.policy?.date;
+    if (date) parts.push(formatDay(date));
+    return parts.join(" · ");
+}
+
+/**
+ * Reads the download state of a market.
+ *
+ * @param id - Market id.
+ * @returns Its state; an idle one when nothing was downloaded.
+ */
+function statusOf(id: string): RatesStatus {
+    return ratesStatus.get(id) ?? { loading: false, failed: false };
+}
+
+/**
+ * Updates part of the download state of a market.
+ *
+ * @param id - Market id.
+ * @param patch - The flags to change.
+ */
+function setRatesStatus(id: string, patch: Partial<RatesStatus>): void {
+    ratesStatus.set(id, { ...statusOf(id), ...patch });
+}
+
+/** Abandons every download in flight and forgets the state of the markets. */
+function cancelRateRequests(): void {
+    ratesGeneration += 1;
+    ratesStatus.clear();
+}
+
 /** Shows or hides the market bar and describes the state of the rates. */
 function renderMarket(): void {
     const usesMarket = calculator.fields.some((field) => field.source !== undefined);
     ui.market.hidden = !usesMarket;
     if (!usesMarket) return;
 
-    ui.marketAction.disabled = ratesLoading;
-    ui.marketText.classList.toggle("error", ratesFailed && rates === null);
-    if (!settings.liveRates) {
-        ui.marketText.textContent = t("marketOff");
+    const market = neededMarket();
+    ui.marketAction.hidden = market === undefined;
+    if (market === undefined) {
+        ui.marketAction.disabled = false;
+        ui.marketText.classList.remove("error");
+        ui.marketText.textContent = t("marketNone");
+        return;
+    }
+    const status = statusOf(market.id);
+    const downloaded = ratesByMarket[market.id];
+    ui.marketAction.disabled = status.loading;
+    ui.marketText.classList.toggle("error", status.failed && downloaded === undefined);
+    if (!settings.liveRates || permitted.get(market.id) === false) {
+        ui.marketText.textContent = t("marketOff", marketBanks(market));
         ui.marketAction.textContent = t("marketEnable");
-    } else if (ratesLoading) {
+    } else if (status.loading || (downloaded === undefined && !status.failed)) {
         ui.marketText.textContent = t("marketLoading");
         ui.marketAction.textContent = t("marketUse");
-    } else if (rates === null) {
-        ui.marketText.textContent = t(ratesFailed ? "marketFailed" : "marketLoading");
+    } else if (downloaded === undefined) {
+        ui.marketText.textContent = t("marketFailed");
         ui.marketAction.textContent = t("marketRetry");
     } else {
-        const options = formatOptions();
-        ui.marketText.textContent = t("marketRates", [
-            formatValue(rates.selic, "percent", options),
-            formatValue(rates.usdBrl, "exchangeRate", options, "BRL"),
-            formatDay(rates.usdBrlDate),
-        ]);
-        ui.marketAction.textContent = t(ratesFailed ? "marketRetry" : "marketUse");
+        ui.marketText.textContent = describeRates(market, downloaded);
+        ui.marketAction.textContent = t(status.failed ? "marketRetry" : "marketUse");
     }
 }
 
@@ -683,31 +808,52 @@ function applyMarket(overwrite: boolean): void {
     scheduleSave();
 }
 
-/** Downloads the rates, keeps them for offline use and fills the empty fields that use them. */
-async function refreshRates(): Promise<void> {
-    ratesLoading = true;
-    ratesFailed = false;
+/**
+ * Downloads the rates of a market, keeps them for offline use and fills the empty fields that use them.
+ *
+ * @param market - The market.
+ */
+async function refreshRates(market: Market): Promise<void> {
+    const generation = ratesGeneration;
+    setRatesStatus(market.id, { loading: true, failed: false });
     renderMarket();
     try {
-        rates = await fetchRates();
-        await saveRates(rates).catch(() => undefined);
-        applyMarket(false);
+        const downloaded = await fetchMarketRates(market);
+        if (generation !== ratesGeneration) return;
+        ratesByMarket = { ...ratesByMarket, [market.id]: downloaded };
+        await saveRates(downloaded).catch(() => undefined);
+        // Live rates may have been turned off while the rates were being stored.
+        if (generation !== ratesGeneration) return;
+        setRatesStatus(market.id, { loading: false, failed: false });
+        if (neededMarket()?.id === market.id) applyMarket(false);
     } catch {
-        ratesFailed = true;
+        if (generation !== ratesGeneration) return;
+        setRatesStatus(market.id, { loading: false, failed: true });
     }
-    ratesLoading = false;
     renderMarket();
 }
 
 /**
- * Turns on live rates: asks for the permission to contact the Central Bank, then downloads the rates.
+ * Turns on live rates: asks for the permission to contact the central bank of a market, then downloads its rates.
  * Must run directly from a click, because Chrome only shows the permission prompt for a user gesture.
+ *
+ * @param markets - The markets whose feeds are needed: the calculator's market and the one of the currency. Empty when
+ * neither has a feed; then only the setting is turned on and each market asks for its permission when it is needed.
  */
-async function enableLiveRates(): Promise<void> {
-    const granted = await chrome.permissions.request(MARKET_PERMISSIONS).catch(() => false);
+async function enableLiveRates(markets: readonly (Market | undefined)[]): Promise<void> {
+    const unique = [
+        ...new Map(
+            markets
+                .filter((market): market is Market => market !== undefined)
+                .map((market) => [market.id, market] as const)
+        ).values(),
+    ];
+    const origins = [...new Set(unique.flatMap((market) => marketPermissions(market).origins ?? []))];
+    const granted =
+        origins.length === 0 ? true : await chrome.permissions.request({ origins }).catch(() => false);
+    for (const market of unique) permitted.set(market.id, granted);
     if (!granted) {
-        settings = { ...settings, liveRates: false };
-        ui.liveRates.checked = false;
+        ui.liveRates.checked = settings.liveRates;
         renderMarket();
         setStatus(t("statusMarketPermissionDenied"), true);
         return;
@@ -715,52 +861,72 @@ async function enableLiveRates(): Promise<void> {
     settings = { ...settings, liveRates: true };
     ui.liveRates.checked = true;
     scheduleSave();
-    await refreshRates();
+    // The calculator on screen may need a market other than the currency's, such as Brazil for a Selic calculator.
+    const current = neededMarket();
+    if (current) await refreshRates(current);
+    else renderMarket();
 }
 
-/** Turns off live rates and removes the permission and the downloaded figures. */
+/** Turns off live rates and removes every permission and the downloaded figures. */
 async function disableLiveRates(): Promise<void> {
+    cancelRateRequests();
     settings = { ...settings, liveRates: false };
-    rates = null;
-    ratesFailed = false;
+    ratesByMarket = {};
+    permitted.clear();
     scheduleSave();
-    await chrome.permissions.remove(MARKET_PERMISSIONS).catch(() => false);
+    await revokeMarketPermissions();
     await clearRates().catch(() => undefined);
     renderMarket();
 }
 
 /** Handles the button of the market bar: turn live rates on, retry, or put the rates in the fields. */
 async function onMarketAction(): Promise<void> {
-    if (!settings.liveRates) {
-        await enableLiveRates();
-    } else if (rates === null || ratesFailed || !isFresh(rates)) {
-        await refreshRates();
-        if (rates !== null) applyMarket(true);
+    const market = neededMarket();
+    if (market === undefined) return;
+    if (!settings.liveRates || permitted.get(market.id) !== true) {
+        await enableLiveRates([market]);
+        return;
+    }
+    const downloaded = ratesByMarket[market.id];
+    if (downloaded === undefined || statusOf(market.id).failed || !isFresh(downloaded)) {
+        await refreshRates(market);
+        if (ratesByMarket[market.id] !== undefined) applyMarket(true);
     } else {
         applyMarket(true);
     }
 }
 
-/** Loads the downloaded rates and refreshes them when they are old, if live rates are on and still permitted. */
-async function initMarket(): Promise<void> {
-    if (!settings.liveRates) return;
-    if (!(await hasMarketPermission())) {
-        // The permission was revoked in chrome://extensions.
+/**
+ * Brings the rates of the calculator on screen up to date: checks the permission, uses the stored rates and downloads
+ * new ones when they are old. Does nothing while live rates are off.
+ */
+async function syncMarket(): Promise<void> {
+    renderMarket();
+    const market = neededMarket();
+    if (market === undefined || !settings.liveRates) return;
+    if (!permitted.has(market.id)) permitted.set(market.id, await hasMarketPermission(market));
+    if (permitted.get(market.id) !== true) {
+        // The permission was revoked outside the popup: keep the setting consistent with what the bar shows.
+        cancelRateRequests();
         settings = { ...settings, liveRates: false };
+        ratesByMarket = {};
+        permitted.clear();
         ui.liveRates.checked = false;
         scheduleSave();
+        await clearRates().catch(() => undefined);
         renderMarket();
         return;
     }
-    rates = await loadRates();
-    if (rates !== null) applyMarket(false);
     renderMarket();
-    if (rates === null || !isFresh(rates)) await refreshRates();
+    const downloaded = ratesByMarket[market.id];
+    if (downloaded !== undefined) applyMarket(false);
+    if (downloaded === undefined || !isFresh(downloaded)) await refreshRates(market);
 }
 
 /** Reads the settings controls and applies them. */
 async function onSettingsChanged(): Promise<void> {
     const wasRemembering = settings.rememberInputs;
+    const previousCurrency = settings.currency;
     settings = sanitizeSettings(
         {
             ...settings,
@@ -771,6 +937,7 @@ async function onSettingsChanged(): Promise<void> {
         browserLanguage()
     );
     scheduleSave();
+    if (settings.currency !== previousCurrency) void syncMarket();
     if (wasRemembering && !settings.rememberInputs) {
         window.clearTimeout(saveTimer);
         await saveSettings(settings).catch(() => setStatus(t("statusSaveFailed"), true));
@@ -817,14 +984,15 @@ function reformatDraft(from: DecimalSeparator): void {
 
 /**
  * Switches the whole interface to the language in the settings: the page's language and reading direction, every
- * translated text, the number format of the fields and the texts that are built in code.
+ * translated text, the number format of the fields and the texts that are built in code. The language's translations are
+ * loaded first, so the switch happens in one step.
  */
-function refreshLanguage(): void {
+async function refreshLanguage(): Promise<void> {
     const firstTime = controls.size === 0;
     if (!firstTime) draft[calculator.id] = currentTexts();
     const previousDecimal = decimal;
 
-    setLanguage(settings.language, browserLanguage());
+    await setLanguage(settings.language, browserLanguage());
     language = languageTag();
     decimal = decimalSeparator(language);
     document.documentElement.lang = language;
@@ -836,12 +1004,13 @@ function refreshLanguage(): void {
     buildCalculatorSelect();
     buildForm();
     refresh();
+    if (!ui.detailsView.hidden) details.refresh();
 }
 
 /** Applies the language selector: every text of the popup switches immediately. */
-function onLanguageChanged(): void {
+async function onLanguageChanged(): Promise<void> {
     settings = sanitizeSettings({ ...settings, language: ui.language.value }, browserLanguage());
-    refreshLanguage();
+    await refreshLanguage();
     scheduleSave();
 }
 
@@ -890,8 +1059,16 @@ function bindEvents(): void {
     for (const control of [ui.currency, ui.decimals, ui.rememberInputs]) {
         control.addEventListener("change", () => void onSettingsChanged());
     }
-    ui.language.addEventListener("change", onLanguageChanged);
-    ui.liveRates.addEventListener("change", () => void (ui.liveRates.checked ? enableLiveRates() : disableLiveRates()));
+    ui.language.addEventListener("change", () => void onLanguageChanged());
+    ui.liveRates.addEventListener("change", () => {
+        if (!ui.liveRates.checked) {
+            void disableLiveRates();
+            return;
+        }
+        // The visible calculator may use a market other than the currency's (Brazil for the Selic calculators).
+        void enableLiveRates([neededMarket(), marketForCurrency(settings.currency)]);
+    });
+    ui.detailsOpen.addEventListener("click", () => details.open());
     ui.marketAction.addEventListener("click", () => void onMarketAction());
     // The popup can close before the debounce fires; write what is pending.
     window.addEventListener("pagehide", () => void persist());
@@ -903,10 +1080,23 @@ async function init(): Promise<void> {
     draft = settings.rememberInputs ? await loadDraft() : {};
     calculator = getCalculator(settings.lastCalculator);
 
-    refreshLanguage();
+    details = createDetails({
+        calculator: () => calculator,
+        values: () => currentValues,
+        results: () => current,
+        options: formatOptions,
+        decimal: () => decimal,
+        showValue,
+        loadValues,
+        setView: showDetails,
+        status: setStatus,
+    });
+    await details.ready;
+    await refreshLanguage();
     bindEvents();
     controls.values().next().value?.focus();
-    await initMarket();
+    ratesByMarket = settings.liveRates ? await loadRates() : {};
+    await syncMarket();
 }
 
 void init();
