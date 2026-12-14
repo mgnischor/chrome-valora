@@ -20,7 +20,8 @@
 */
 
 /** Calculators are listed under these headings. */
-export type GroupId = "returns" | "profitability" | "liquidity" | "accounting" | "investment" | "markets";
+export type GroupId =
+    "returns" | "profitability" | "liquidity" | "accounting" | "investment" | "rates" | "markets" | "brazil";
 
 /**
  * How an input field is read and displayed.
@@ -49,8 +50,13 @@ export type FieldKind = "currency" | "percent" | "number" | "integer" | "choice"
  */
 export type ValueKind = "currency" | "percent" | "ratio" | "multiple" | "number" | "days" | "exchangeRate" | "category";
 
-/** Market figures that a field can be filled in with when live rates are enabled. */
-export type MarketSource = "selic" | "usdBrl";
+/**
+ * Market figures that a field can be filled in with when live rates are enabled.
+ *
+ * - `selic`, `usdBrl`, `cdi` and `ipca`: figures of Brazil, for the Brazilian calculators, whatever the currency.
+ * - `policyRate` and `usdRate`: the policy rate and the dollar quote of the market of the chosen currency.
+ */
+export type MarketSource = "selic" | "usdBrl" | "cdi" | "ipca" | "policyRate" | "usdRate";
 
 /** Validated input values by field id. Percentages are fractions; a `series` field is an array. */
 export type Values = Readonly<Record<string, number | readonly number[]>>;
@@ -128,6 +134,23 @@ export interface OutputSpec {
 /** Computed results by output id. `null` marks a result that is not defined for the given inputs. */
 export type Outputs = Readonly<Record<string, number | null>>;
 
+/** How a column of a {@link Schedule} is displayed. */
+export type ScheduleKind = "currency" | "number" | "percent" | "ratio";
+
+/** One column of a {@link Schedule}. Its heading is the message `col_<id>`, shared by every calculator. */
+export interface ScheduleColumn {
+    id: string;
+    kind: ScheduleKind;
+}
+
+/** A table that spells out a result period by period, such as the payments of a loan. Every value is a finite number. */
+export interface Schedule {
+    columns: readonly ScheduleColumn[];
+    rows: readonly (readonly number[])[];
+    /** Index of the column that the chart under the table draws. */
+    chart: number;
+}
+
 /** A calculator: pure data plus one pure function. All user-facing text lives in the locale files. */
 export interface Calculator {
     id: string;
@@ -141,6 +164,14 @@ export interface Calculator {
      * @returns A value, or `null` where the result is undefined, for each output id.
      */
     calculate(values: Values): Outputs;
+    /**
+     * Spells the result out period by period, for calculators where that helps (a loan, a depreciation, a series of
+     * cash flows). Calculators without a table leave it out.
+     *
+     * @param values - Inputs that already satisfy the field specifications.
+     * @returns The table, or `null` when the inputs have no table or it would be too long to show.
+     */
+    schedule?(values: Values): Schedule | null;
 }
 
 /** One computed result, ready for display. */
