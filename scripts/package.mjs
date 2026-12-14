@@ -56,6 +56,9 @@ const FORBIDDEN_CODE = [
     [/\bnew\s+Function\s*\(/, "new Function()"],
 ];
 
+/** XML namespace names that code may contain: identifiers that are never fetched, such as the one `createElementNS` needs for SVG. */
+const NAMESPACE_URIS = new Set(["http://www.w3.org/2000/svg"]);
+
 /** A web address inside bundled code. */
 const WEB_ADDRESS = /https?:\/\/[^\s"'`)\\]+/g;
 
@@ -128,6 +131,7 @@ async function verify(files, version) {
                 if (pattern.test(code)) problems.push(`${file} contains ${label}`);
             }
             for (const [address] of code.matchAll(WEB_ADDRESS)) {
+                if (NAMESPACE_URIS.has(address)) continue;
                 let origin = "";
                 try {
                     origin = new URL(address).origin;
