@@ -3,7 +3,7 @@
     Copyright (C) 2026 Miguel Nischor
 
     File: src/shared/catalog.ts
-    Description: Every translation of the extension, bundled so the language can be switched at runtime.
+    Description: The translations, loaded one language at a time.
     Author: Miguel Nischor <miguel@nischor.com.br>
 
     Licensed under the Apache License, Version 2.0 (the "License");
@@ -18,37 +18,7 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 */
-import ar from "../locales/ar.json";
-import bho from "../locales/bho.json";
-import bn from "../locales/bn.json";
-import de from "../locales/de.json";
 import en_US from "../locales/en_US.json";
-import es from "../locales/es.json";
-import fa from "../locales/fa.json";
-import fr from "../locales/fr.json";
-import gu from "../locales/gu.json";
-import ha from "../locales/ha.json";
-import hi from "../locales/hi.json";
-import id from "../locales/id.json";
-import it from "../locales/it.json";
-import ja from "../locales/ja.json";
-import jv from "../locales/jv.json";
-import kn from "../locales/kn.json";
-import ko from "../locales/ko.json";
-import ml from "../locales/ml.json";
-import mr from "../locales/mr.json";
-import pa from "../locales/pa.json";
-import pl from "../locales/pl.json";
-import pt_BR from "../locales/pt_BR.json";
-import ru from "../locales/ru.json";
-import ta from "../locales/ta.json";
-import te from "../locales/te.json";
-import tr from "../locales/tr.json";
-import uk from "../locales/uk.json";
-import ur from "../locales/ur.json";
-import vi from "../locales/vi.json";
-import zh_CN from "../locales/zh_CN.json";
-import zh_TW from "../locales/zh_TW.json";
 import type { LocaleCode } from "./locales";
 
 /** One message of a `<code>.json` file, in the format of Chrome's `messages.json`. */
@@ -61,41 +31,52 @@ export interface MessageEntry {
 /** The messages of one language, keyed by message name. */
 export type Messages = Record<keyof typeof en_US, MessageEntry>;
 
+/** The default language. It is part of the main bundle because every other language falls back to it. */
+export const DEFAULT_MESSAGES: Messages = en_US;
+
 /**
- * All translations. Typing every file as `Messages` makes the compiler reject a language that
- * lacks a message the default language has. The build strips the translator notes (`description`,
- * placeholder `example`) while bundling.
+ * Narrows a loaded translation file to {@link Messages}. Typing every file this way makes the compiler reject a
+ * language that lacks a message the default language has.
+ *
+ * @param module - The module the dynamic import resolved to.
+ * @returns The messages.
  */
-export const CATALOG: Record<LocaleCode, Messages> = {
-    en_US,
-    zh_CN,
-    zh_TW,
-    es,
-    hi,
-    bn,
-    pt_BR,
-    ru,
-    ja,
-    pa,
-    mr,
-    te,
-    tr,
-    ko,
-    fr,
-    de,
-    vi,
-    ta,
-    ur,
-    jv,
-    it,
-    ar,
-    gu,
-    fa,
-    bho,
-    ha,
-    kn,
-    id,
-    pl,
-    ml,
-    uk,
+const messages = (module: { default: Messages }): Messages => module.default;
+
+/**
+ * Loads the translations of every language except the default. Each language is its own file, fetched only when the
+ * language is used, so opening the popup reads one language instead of thirty-one. The build strips the translator
+ * notes (`description`, placeholder `example`) from the files.
+ */
+export const LOADERS: Record<Exclude<LocaleCode, "en_US">, () => Promise<Messages>> = {
+    zh_CN: () => import("../locales/zh_CN.json").then(messages),
+    zh_TW: () => import("../locales/zh_TW.json").then(messages),
+    es: () => import("../locales/es.json").then(messages),
+    hi: () => import("../locales/hi.json").then(messages),
+    bn: () => import("../locales/bn.json").then(messages),
+    pt_BR: () => import("../locales/pt_BR.json").then(messages),
+    ru: () => import("../locales/ru.json").then(messages),
+    ja: () => import("../locales/ja.json").then(messages),
+    pa: () => import("../locales/pa.json").then(messages),
+    mr: () => import("../locales/mr.json").then(messages),
+    te: () => import("../locales/te.json").then(messages),
+    tr: () => import("../locales/tr.json").then(messages),
+    ko: () => import("../locales/ko.json").then(messages),
+    fr: () => import("../locales/fr.json").then(messages),
+    de: () => import("../locales/de.json").then(messages),
+    vi: () => import("../locales/vi.json").then(messages),
+    ta: () => import("../locales/ta.json").then(messages),
+    ur: () => import("../locales/ur.json").then(messages),
+    jv: () => import("../locales/jv.json").then(messages),
+    it: () => import("../locales/it.json").then(messages),
+    ar: () => import("../locales/ar.json").then(messages),
+    gu: () => import("../locales/gu.json").then(messages),
+    fa: () => import("../locales/fa.json").then(messages),
+    bho: () => import("../locales/bho.json").then(messages),
+    ha: () => import("../locales/ha.json").then(messages),
+    kn: () => import("../locales/kn.json").then(messages),
+    id: () => import("../locales/id.json").then(messages),
+    pl: () => import("../locales/pl.json").then(messages),
+    ml: () => import("../locales/ml.json").then(messages),
+    uk: () => import("../locales/uk.json").then(messages),
 };
