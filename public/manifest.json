@@ -21,7 +21,20 @@
         }
     },
     "permissions": ["storage"],
-    "optional_host_permissions": ["https://api.bcb.gov.br/*"],
+    "optional_host_permissions": [
+        "https://api.bcb.gov.br/*",
+        "https://data-api.ecb.europa.eu/*",
+        "https://markets.newyorkfed.org/*",
+        "https://www.bankofengland.co.uk/*",
+        "https://www.bankofcanada.ca/*",
+        "https://api.nbp.pl/*",
+        "https://static.nbp.pl/*",
+        "https://stats.bis.org/*",
+        "https://www.cbr.ru/*",
+        "https://bank.gov.ua/*",
+        "https://www.tcmb.gov.tr/*",
+        "https://api.frankfurter.dev/*"
+    ],
     "commands": {
         "_execute_action": {
             "suggested_key": {
@@ -32,6 +45,6 @@
         }
     },
     "content_security_policy": {
-        "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.bcb.gov.br"
+        "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.bcb.gov.br https://data-api.ecb.europa.eu https://markets.newyorkfed.org https://www.bankofengland.co.uk https://www.bankofcanada.ca https://api.nbp.pl https://static.nbp.pl https://stats.bis.org https://www.cbr.ru https://bank.gov.ua https://www.tcmb.gov.tr https://api.frankfurter.dev"
     }
 }
