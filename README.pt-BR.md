@@ -8,24 +8,31 @@ financiamentos. Tudo é calculado no seu dispositivo.
 
 ## Recursos
 
-- **29 calculadoras em seis grupos**, cada uma com a fórmula exibida abaixo dos resultados:
+- **35 calculadoras em oito grupos**, cada uma com a fórmula exibida abaixo dos resultados:
 
-    | Grupo                        | Calculadoras                                                                                                                                                                                                                                      |
-    | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-    | Retornos                     | ROI · CAGR · ROE e ROA (com o multiplicador de patrimônio)                                                                                                                                                                                        |
-    | Rentabilidade e preços       | Margem e markup · Preço para uma margem desejada · Ponto de equilíbrio                                                                                                                                                                            |
-    | Liquidez e solvência         | Liquidez corrente, seca e imediata e capital de giro · Ciclo de conversão de caixa · Endividamento                                                                                                                                                |
-    | Análise contábil             | Margens da DRE · DuPont (3 e 5 etapas) · Modelo Fleuriet · Z-score de Altman · Alavancagem operacional e financeira · Depreciação                                                                                                                 |
-    | Investimento e financiamento | VPL, TIR, índice de lucratividade e payback (simples e descontado) · Valor futuro · Parcela de financiamento · WACC (CAPM) · EVA · Fluxo de caixa livre (FCFF, FCFE) · Preço e duration de títulos · Conversão de taxas e taxa real · SAC x Price |
-    | Selic e dólar                | Renda fixa atrelada à Selic · Poupança x Selic · Compra de dólares · Dólar x Selic                                                                                                                                                                |
+    | Grupo                                 | Calculadoras                                                                                                                                                                                                                                     |
+    | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+    | Retornos                              | ROI · CAGR · ROE e ROA (com o multiplicador de patrimônio)                                                                                                                                                                                       |
+    | Rentabilidade e preços                | Margem e markup · Preço para uma margem desejada · Preço de venda com impostos e comissão · Ponto de equilíbrio                                                                                                                                  |
+    | Liquidez e solvência                  | Liquidez corrente, seca e imediata e capital de giro · Ciclo de conversão de caixa · Endividamento                                                                                                                                               |
+    | Análise contábil                      | Margens da DRE · DuPont (3 e 5 etapas) · Modelo Fleuriet · Z-score de Altman · Alavancagem operacional e financeira · Depreciação                                                                                                                |
+    | Investimento e financiamento          | VPL, TIR, índice de lucratividade e payback (simples e descontado) · Valor futuro · Parcela de financiamento · WACC (CAPM) · EVA · Fluxo de caixa livre (FCFF, FCFE) · Preço e duração de títulos · Conversão de taxas e taxa real · SAC x Price |
+    | Taxa básica de juros e câmbio         | Aplicação atrelada à taxa básica · Dólar x taxa básica, para a moeda escolhida                                                                                                                                                                   |
+    | Taxa básica e dólar (Brasil)          | Renda fixa atrelada à Selic · Poupança x Selic · Compra de dólares · Dólar x Selic · Retorno real (CDI e IPCA)                                                                                                                                   |
+    | Brasil: folha de pagamento e impostos | Custo de funcionário (CLT) · Imposto do Simples Nacional                                                                                                                                                                                         |
 
 - **Números do jeito que você digita** – `1,234.56`, `1.234,56`, `1 234,56`, `R$ 1.500`, `12,5%` e
   `(300)` para −300 são todos entendidos, e casos ambíguos como `1.234` são resolvidos pelo idioma do seu
   navegador (`src/core/parse.ts`).
-- **Selic e dólar do Banco Central do Brasil** (opcional, desativado por padrão) – ative as _taxas ao
-  vivo_ e os campos de Selic e dólar das calculadoras de mercado se preenchem sozinhos. O Chrome pede
-  autorização para um único host, `api.bcb.gov.br`, e a extensão passa a ler duas séries temporais
-  públicas. Veja [Taxas ao vivo](#taxas-ao-vivo).
+- **Taxas básicas de juros e cotações do dólar do banco central da sua moeda** (opcional, desativado por padrão) – ative as
+  _taxas ao vivo_ e os campos de taxa das calculadoras de mercado se preenchem sozinhos, com dados do Banco Central
+  do Brasil, do BCE, do Fed, do Banco da Inglaterra, do Banco do Canadá, do Banco Nacional da Polônia e de outros
+  (o BIS e as taxas de referência do BCE cobrem os países cujo banco central não tem feed público). O Chrome pede
+  autorização só para os hosts do mercado que você usa. Veja [Taxas ao vivo](#taxas-ao-vivo).
+- **Cronogramas, análise "e se" e cenários salvos** – o botão **Mais** mostra o resultado de financiamento, depreciação,
+  investimento e poupança período a período, com um gráfico; mostra como o resultado muda quando uma entrada varia
+  ±10 % e ±20 %; e guarda cenários nomeados lado a lado. Tabelas e comparações podem ser exportadas em CSV para uma
+  planilha. Veja [Cronogramas, "e se" e cenários](#cronogramas-e-se-e-cenários).
 - **Indicadores coloridos** – resultados com uma leitura consagrada aparecem em vermelho (ruim), na cor normal
   (neutro) ou em verde (bom), com uma pequena marca ▼ ● ▲ para que a cor não seja o único sinal. Passe o mouse
   sobre o valor para ver como ele se lê, a regra por trás e uma legenda. Veja
@@ -75,10 +82,17 @@ compactação** e selecione a pasta `dist/`.
 | `npm run watch`     | Recompila a cada alteração (sem minificar, com source maps embutidos) |
 | `npm run typecheck` | Executa `tsc --noEmit` em modo estrito                                |
 | `npm test`          | Executa os testes unitários (Vitest)                                  |
+| `npm run test:e2e`  | Compila e executa os testes de navegador no Chrome (Playwright)       |
 | `npm run icons`     | Regenera `public/icons/*.png` (gerador sem dependências)              |
 | `npm run check`     | Verificação de tipos, testes e build                                  |
 
 Depois de recompilar, clique no botão de recarregar no cartão da extensão em `chrome://extensions`.
+
+Os testes de navegador (`e2e/`) controlam o popup compilado no Chrome instalado na máquina, então nada precisa
+ser baixado; defina `PW_CHANNEL` para usar outro canal (`chrome-beta`, `msedge`) ou um valor vazio para o Chromium do
+Playwright. Eles servem o `dist/` com um substituto das APIs `chrome.*` (`e2e/stub.js`), verificam o layout de todas as
+calculadoras nos 31 idiomas (inclusive da direita para a esquerda) e exercitam as taxas ao vivo por país com as
+respostas dos bancos centrais simuladas, as vistas de cronograma, "e se" e cenários e a exportação CSV.
 
 ### Estrutura do projeto
 
@@ -87,10 +101,11 @@ public/                 Arquivos estáticos copiados para dist/ (manifesto, HTML
 scripts/                Ferramentas de build: build, package, minify, zip, gerador de ícones e idiomas do manifesto
 src/locales/            Traduções: 31 idiomas, um arquivo JSON cada (en_US é a fonte)
 src/core/               Lógica pura, sem DOM: parser, matemática financeira, regras brasileiras, calculadoras, validação
-src/shared/             Configurações, rascunho, formatação, i18n, cliente opcional do Banco Central
-src/popup/              Interface do popup
-docs/                   Respostas da Chrome Web Store e a política de privacidade
+src/shared/             Configurações, rascunho, formatação, i18n, feeds de bancos centrais e mercados, cenários, CSV
+src/popup/              Interface do popup e a vista de detalhes (cronograma, e se, cenários)
+docs/                   Respostas da Chrome Web Store, política de privacidade e notas de localização
 tests/                  Testes unitários (Vitest) de core/, shared/, dos idiomas, do manifesto e do build
+e2e/                    Testes de navegador (Playwright) do popup compilado
 ```
 
 ## Notas de projeto
@@ -140,26 +155,48 @@ são separador decimal em muitos idiomas.
 
 ### Taxas ao vivo
 
-`src/shared/market.ts` é o único código que acessa a rede. Ele só roda depois que o usuário ativa as
-**taxas ao vivo** e o Chrome concede a permissão de host opcional para `https://api.bcb.gov.br/*`.
+`src/shared/market.ts` é o único código que acessa a rede, usando os feeds de `src/shared/sources.ts` e o registro de
+`src/shared/markets.ts`. Só roda depois que o usuário ativa as **taxas ao vivo** e o Chrome concede as permissões de host
+opcionais do mercado em uso.
 
-- **O que é solicitado:** dois `GET` anônimos de séries temporais públicas da API SGS do Banco Central: a
-  meta Selic (série 432, % ao ano) e a cotação do dólar comercial, venda (série 1, R$ por US$), cada uma
-  dos últimos 30 dias. Sem cookies, sem credenciais, nada sobre o usuário.
-- **Valores com data futura:** a série da Selic é publicada com datas antecipadas (a meta decidida numa
-  reunião do Copom vale a partir de uma data posterior). As requisições terminam hoje, e `latestUntil`
-  também ignora o que tiver data posterior a hoje, usando então a observação mais recente que sobrar.
-- **Validação:** uma resposta só é aceita se for uma lista de observações bem formadas e com valores
-  plausíveis (Selic acima de 0 % e até 100 %, dólar acima de 0 e até 1.000). Qualquer outra coisa é
-  descartada e mostrada como falha, nunca usada.
-- **Cache:** o último download válido fica em `chrome.storage.local` por 15 minutos e para uso offline.
-- **Preenchimento de campos:** um campo marcado com `source` em `src/core/calculators.ts` (`selic` ou
-  `usdBrl`) é preenchido quando está vazio. O botão **Usar taxas** sobrescreve os campos. Campos que o
-  usuário digitou nunca são alterados sem que ele perceba.
-- **Desativar** remove a permissão e apaga os valores baixados. Se a permissão for revogada em
-  `chrome://extensions`, a opção se desliga sozinha na próxima vez que o popup abrir.
+- **Um mercado por moeda.** O mercado segue a moeda escolhida nas configurações (as 21 moedas de `MARKETS` têm um). As
+  calculadoras brasileiras sempre usam o Brasil, qualquer que seja a moeda; as demais usam a taxa básica e o dólar da
+  própria moeda.
+- **O feed do próprio banco central, quando existe:** Brasil (BCB: meta Selic, dólar comercial, CDI e IPCA 12 meses), área
+  do euro (BCE), Estados Unidos (NY Fed: taxa efetiva dos fundos federais), Reino Unido (Banco da Inglaterra), Canadá
+  (Banco do Canadá), Polônia (NBP), e as cotações do Banco da Rússia, do Banco Nacional da Ucrânia e do Banco Central da
+  Turquia. Quando o banco central não tem feed público sem chave, a taxa básica vem do BIS (`WS_CBPOL`), que republica a
+  taxa de dezenas de bancos centrais, e o dólar vem das taxas de referência do BCE (Frankfurter). Moedas sem feed público
+  não têm mercado, e os campos são digitados.
+- **Os parsers são puros.** Cada feed tem um montador de URL e um parser (`sources.ts`) que leem CSV, JSON ou XML; os
+  testes usam respostas capturadas dos serviços reais e todo tipo de lixo.
+- **Só os hosts do mercado em uso.** `marketOrigins` dá a permissão a pedir quando o usuário ativa as taxas ou pressiona
+  **Buscar taxas**; para outro mercado o Chrome pergunta de novo. `tests/markets.test.ts` falha se o manifesto, a política de
+  segurança e o registro divergirem sobre os hosts, e `npm run package` falha se o código mencionar qualquer outro endereço.
+- **Valores com data futura:** a série da Selic é publicada com datas antecipadas. As requisições terminam hoje e
+  `latestUntil` ignora o que for datado depois de hoje.
+- **Validação:** uma resposta só é aceita se for bem formada e o valor plausível (taxa básica de −5 % a 300 %, cotação
+  acima de 0, inflação a partir de −50 %). Um feed que falha deixa seu valor vazio e mantém os demais.
+- **Cache:** o último download válido de cada mercado fica em `chrome.storage.local` por 15 minutos e para uso offline.
+- **Preenchimento de campos:** um campo com `source` em `src/core/calculators.ts` é preenchido quando está vazio
+  (`selic`, `usdBrl`, `cdi`, `ipca` do Brasil; `policyRate` e `usdRate` da moeda escolhida). O botão **Usar taxas**
+  sobrescreve os campos. Campos digitados nunca são alterados sem você saber.
+- **Desativar** remove todas as permissões e apaga os valores baixados.
 
-### As calculadoras de Selic e dólar
+### Cronogramas, "e se" e cenários
+
+- **Cronogramas.** Uma calculadora pode declarar uma função `schedule` (`src/core/schedules.ts`) que detalha o resultado
+  período a período: parcelas de um financiamento (tabela Price), Price e SAC lado a lado, depreciação de cada ano, fluxos
+  de um investimento com seus valores presentes e o crescimento de um depósito. Os títulos das colunas são mensagens
+  compartilhadas (`col_<id>`), um gráfico de linha desenha uma coluna e tabelas acima de 720 linhas não são geradas.
+- **"E se".** `sensitivity` (`src/core/sensitivity.ts`) recalcula um resultado com uma entrada numérica a ±10 % e ±20 %,
+  mantendo as outras; uma entrada alterada que o campo não aceitaria dá resultado vazio, não errado.
+- **Cenários.** As entradas de uma calculadora podem ser salvas com um nome (até seis por calculadora, em
+  `chrome.storage.local`, como números, sem depender do idioma), comparadas lado a lado com as atuais, recarregadas ou excluídas.
+- **CSV.** Cronogramas e comparações exportam em CSV com marca de ordem de bytes, ponto e vírgula e vírgula decimal onde o
+  idioma as usa, números em precisão total e um apóstrofo antes de texto que uma planilha executaria como fórmula.
+
+### As calculadoras brasileiras
 
 Seguem convenções brasileiras, simplificadas para planejamento (`src/core/brazil.ts`):
 
@@ -177,6 +214,19 @@ Seguem convenções brasileiras, simplificadas para planejamento (`src/core/braz
 
 As taxas e as regras mudam com o tempo: a tabela de imposto, a regra da poupança e as alíquotas de IOF
 cabem ao usuário conferir. O IOF e o spread são dados de entrada, não valores padrão.
+
+Além disso:
+
+- _Retorno real_ tira o IPCA do rendimento líquido de um produto que paga uma parte do CDI.
+- _Custo de funcionário (CLT)_ é `salário × (1 + 13º + férias) × (1 + encargos) + benefícios`, com o 13º e as férias (mais
+  o terço constitucional) diluídos no ano; os encargos (INSS, RAT, terceiros, FGTS) são entradas com os valores usuais
+  como padrão, e benefícios não têm encargos.
+- _Simples Nacional_ acha a faixa da receita de 12 meses no anexo e aplica `(RBT12 × alíquota nominal − parcela a deduzir) ÷
+RBT12` à receita do mês. As tabelas são as da Lei Complementar 123/2006; as cinco primeiras faixas de cada anexo se
+  encaixam (um teste confere) e, acima de R$ 3,6 milhões, ICMS e ISS são pagos fora do Simples.
+
+As calculadoras do grupo _Taxa básica de juros e câmbio_ usam a mesma matemática, com uma alíquota fixa e a taxa básica
+da moeda escolhida. As tabelas de imposto e as regras mudam com o tempo e cabe ao usuário conferi-las.
 
 ### Modelos contábeis
 
@@ -232,26 +282,28 @@ regra (um preço, uma parcela, uma duration) mantêm a cor normal.
 
 ### Permissões
 
-| Permissão                                    | Motivo                                                                       |
-| -------------------------------------------- | ---------------------------------------------------------------------------- |
-| `storage`                                    | Lembrar suas opções de exibição e guardar na memória o que você digitou      |
-| `https://api.bcb.gov.br/*` _(host opcional)_ | Baixar a Selic e a cotação do dólar, somente se você ativar as taxas ao vivo |
+| Permissão                                     | Motivo                                                                                         |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `storage`                                     | Lembrar suas opções e cenários e guardar na memória o que você digitou                         |
+| Hosts opcionais: os feeds dos bancos centrais | Baixar taxas básicas e cotações do dólar, somente se você ativar as taxas ao vivo, por mercado |
 
-Nenhuma permissão de host obrigatória, nenhum script de conteúdo e nenhum service worker. A extensão não
-tem nada a fazer enquanto o popup está fechado. `tests/manifest.test.ts` falha se uma permissão for
-adicionada sem a justificativa correspondente em `docs/chrome-web-store.md`, e verifica que a política de
-segurança de conteúdo permite conexões a essa única origem e a nenhuma outra. `npm run package` também
-falha se o código empacotado mencionar qualquer endereço web fora das origens que o manifesto permite.
+Os hosts opcionais são `api.bcb.gov.br`, `data-api.ecb.europa.eu`, `markets.newyorkfed.org`, `www.bankofengland.co.uk`, `www.bankofcanada.ca`, `api.nbp.pl`, `static.nbp.pl`, `stats.bis.org`, `www.cbr.ru`, `bank.gov.ua`, `www.tcmb.gov.tr` e `api.frankfurter.dev`.
+
+Nenhuma permissão de host obrigatória, nenhum script de conteúdo e nenhum service worker. A extensão não tem nada a
+fazer enquanto o popup está fechado. `tests/manifest.test.ts` falha se uma permissão for adicionada sem a justificativa
+correspondente em `docs/chrome-web-store.md`, e verifica que a política de segurança de conteúdo permite conexões a essas
+origens e a nenhuma outra. `npm run package` também falha se o código empacotado mencionar qualquer endereço web fora das
+origens que o manifesto permite.
 
 ### Privacidade
 
-O que você digita é usado para calcular os resultados e é descartado quando o popup fecha, a menos que
-você mantenha ativada a opção **Lembrar o que digitei enquanto o navegador estiver aberto**. Nesse caso
-fica em `chrome.storage.session`: apenas na memória do navegador, nunca gravado em disco, apagado quando
-o Chrome fecha e removido imediatamente quando você desativa a opção. Somente suas opções de exibição
-(moeda, casas decimais, última calculadora, se as taxas ao vivo estão ativas) são gravadas, por meio de
-`chrome.storage.sync`, e por isso acompanham o seu perfil do Chrome. A extensão não faz requisições de
-rede a menos que você ative as taxas ao vivo, e essas requisições não levam nada sobre você. Veja
+O que você digita é usado para calcular os resultados e é descartado quando o popup fecha, a menos que você mantenha
+ativada a opção **Lembrar o que digitei enquanto o navegador estiver aberto**. Nesse caso fica em `chrome.storage.session`:
+apenas na memória do navegador, nunca gravado em disco, apagado quando o Chrome fecha e removido imediatamente quando você
+desativa a opção. Somente suas opções de exibição (idioma, moeda, casas decimais, última calculadora, se as taxas ao vivo
+estão ativas) são gravadas, por meio de `chrome.storage.sync`, e por isso acompanham o seu perfil do Chrome. Cenários só
+existem quando você os salva, em `chrome.storage.local` (sem sincronização), até você excluí-los. A extensão não faz
+requisições de rede a menos que você ative as taxas ao vivo, e essas requisições não levam nada sobre você. Veja
 [`docs/privacy-policy.md`](docs/privacy-policy.md).
 
 ### Não é aconselhamento financeiro
