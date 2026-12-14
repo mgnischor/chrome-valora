@@ -12,8 +12,9 @@ the README ([Localization](../README.md#localization)).
 2. **Adapt the Brazilian market data to the reader.** The Selic rate and the dollar quote come from the Central
    Bank of Brazil, but a reader in India or Germany thinks in terms of their own central bank. Wherever the
    English says _policy rate_, each language uses the policy-rate term of its main market and mentions Selic
-   only where the number itself is meant (the field that is filled from the Central Bank of Brazil, the
-   indicator in the market status line, the rules of the calculators).
+   only where the number itself is meant (the Brazilian calculators and their fields). The live rates follow
+   the same idea: the policy rate that fills a field comes from the central bank of the currency chosen in
+   the settings, not always from Brazil (see the README, "Live rates").
 3. **Keep the proper names that have no equivalent.** _Selic_, _CDB_, _LCI_, _LCA_, _IOF_, _poupança_,
    _SAC_ and _Price_ are Brazilian products, taxes or amortization systems. They are kept in Latin letters and
    explained in the same sentence, for instance _Savings account (poupança)_ or _IOF (Brazilian exchange tax)_.
@@ -67,9 +68,14 @@ translation uses the general term rather than favouring one of them.
 - **Savings and fixed-income products.** The Brazilian savings account (_poupança_) is described as a savings
   account in each language, and the _CDB_ and _Tesouro_ tax table is called a _regressive tax table_ (a
   table whose rate falls as the holding period grows). _LCI_ and _LCA_ are explained as tax-exempt.
-- **Currency and rates.** The dollar quote is always labelled _R$ per US$_ and keeps the Brazilian real symbol,
-  because the Central Bank of Brazil publishes it in that form. The currency chosen in the settings is only used
-  for amounts the user types and for results that are not fixed to the real.
+- **Currency and rates.** In the Brazilian calculators the dollar quote is labelled _R$ per US$_ and keeps the
+  Brazilian real symbol, because the Central Bank of Brazil publishes it in that form. In the calculators of the
+  _Policy rate & exchange rate_ group the quote is in the currency chosen in the settings. The institutions that
+  supply the figures are named by their short proper names (BCB, ECB, BoE…), which are not translated, and
+  the countries' own central banks are listed in the README.
+- **Brazilian payroll and tax.** _CLT_, _INSS_, _RAT_, _FGTS_, _Sistema S_, _RBT12_ and the Simples Nacional annexes
+  keep their Brazilian names in every language, with the local explanation around them, because a Brazilian
+  accountant searches for them by those names.
 - **Business-day count.** The 252 business days of the Brazilian year are written as a number, not translated.
 - **Accounting terms.** Fleuriet's model keeps the abbreviations of the Brazilian literature (`CDG`, `NCG`, `T`),
   which are explained in the field names.
