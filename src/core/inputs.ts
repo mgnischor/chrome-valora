@@ -64,6 +64,17 @@ export interface InputReading {
 }
 
 /**
+ * Checks whether a number is inside the bounds of a field.
+ *
+ * @param field - Field specification.
+ * @param value - Number in stored units.
+ * @returns `true` when the field would accept the value.
+ */
+export function withinBounds(field: FieldSpec, value: number): boolean {
+    return checkBounds(field, value) === null;
+}
+
+/**
  * Checks a number against the bounds of a field.
  *
  * @param field - Field specification.
@@ -71,6 +82,7 @@ export interface InputReading {
  * @returns The violated bound, or `null` when the number is acceptable.
  */
 function checkBounds(field: FieldSpec, value: number): FieldError | null {
+    if (!Number.isFinite(value)) return { code: "NOT_A_NUMBER" };
     const min = field.min ?? -MAX_MAGNITUDE;
     const max = field.max ?? MAX_MAGNITUDE;
     if (value < min || (field.minExclusive === true && value === min)) {
