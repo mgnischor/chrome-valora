@@ -3,24 +3,54 @@
         "message": "Valora – Business Calculator",
         "description": "Extension name shown in the browser and the Web Store."
     },
-    "extShortName": { "message": "Valora", "description": "Short extension name." },
+    "extShortName": {
+        "message": "Valora",
+        "description": "Short extension name."
+    },
     "extDescription": {
         "message": "Business calculators for ROI, liquidity, break-even, NPV, IRR and more. Everything is computed on your device.",
         "description": "Extension description. Keep it at 132 characters or fewer (Web Store limit)."
     },
-    "actionTitle": { "message": "Valora – business calculators", "description": "Tooltip of the toolbar button." },
+    "actionTitle": {
+        "message": "Valora – business calculators",
+        "description": "Tooltip of the toolbar button."
+    },
     "commandOpen": {
         "message": "Open Valora",
         "description": "Description of the keyboard shortcut that opens the popup."
     },
-    "tagline": { "message": "Business calculators", "description": "Subtitle in the popup header." },
-    "calculatorLabel": { "message": "Calculator", "description": "Label of the drop-down that selects a calculator." },
-    "inputsLabel": { "message": "Inputs", "description": "Accessible name of the section with the input fields." },
-    "resultsLabel": { "message": "Results", "description": "Accessible name of the section with the results." },
-    "exampleButton": { "message": "Example", "description": "Button that fills the form with sample values." },
-    "exampleButtonTitle": { "message": "Fill in sample values", "description": "Tooltip of the Example button." },
-    "resetButton": { "message": "Reset", "description": "Button that clears the form." },
-    "resetButtonTitle": { "message": "Clear all fields", "description": "Tooltip of the Reset button." },
+    "tagline": {
+        "message": "Business calculators",
+        "description": "Subtitle in the popup header."
+    },
+    "calculatorLabel": {
+        "message": "Calculator",
+        "description": "Label of the drop-down that selects a calculator."
+    },
+    "inputsLabel": {
+        "message": "Inputs",
+        "description": "Accessible name of the section with the input fields."
+    },
+    "resultsLabel": {
+        "message": "Results",
+        "description": "Accessible name of the section with the results."
+    },
+    "exampleButton": {
+        "message": "Example",
+        "description": "Button that fills the form with sample values."
+    },
+    "exampleButtonTitle": {
+        "message": "Fill in sample values",
+        "description": "Tooltip of the Example button."
+    },
+    "resetButton": {
+        "message": "Reset",
+        "description": "Button that clears the form."
+    },
+    "resetButtonTitle": {
+        "message": "Clear all fields",
+        "description": "Tooltip of the Reset button."
+    },
     "settingsButtonTitle": {
         "message": "Settings",
         "description": "Tooltip and accessible name of the settings button."
@@ -37,9 +67,18 @@
         "message": "This result is not defined for these values, for example because of a division by zero or because no solution exists.",
         "description": "Tooltip of a result that is not defined."
     },
-    "formulaLabel": { "message": "Formula", "description": "Heading of the formula note under the results." },
-    "copyResults": { "message": "Copy results", "description": "Button that copies the inputs and results as text." },
-    "statusCopied": { "message": "Results copied.", "description": "Status after copying the results." },
+    "formulaLabel": {
+        "message": "Formula",
+        "description": "Heading of the formula note under the results."
+    },
+    "copyResults": {
+        "message": "Copy results",
+        "description": "Button that copies the inputs and results as text."
+    },
+    "statusCopied": {
+        "message": "Results copied.",
+        "description": "Status after copying the results."
+    },
     "statusCopyFailed": {
         "message": "Could not copy to the clipboard.",
         "description": "Status when the clipboard write fails."
@@ -56,15 +95,30 @@
         "message": "One value per line (or separated by semicolons). Use a minus sign for outflows.",
         "description": "Hint under a list field such as cash flows."
     },
-    "languageLabel": { "message": "Language", "description": "Label of the language drop-down in the settings." },
+    "languageLabel": {
+        "message": "Language",
+        "description": "Label of the language drop-down in the settings."
+    },
     "languageAuto": {
         "message": "Automatic (browser language)",
         "description": "Option of the language drop-down that follows the browser's language."
     },
-    "settingsHeading": { "message": "Settings", "description": "Heading of the settings view." },
-    "settingsBack": { "message": "Back", "description": "Button that leaves the settings view." },
-    "currencyLabel": { "message": "Currency", "description": "Label of the currency drop-down." },
-    "currencyNone": { "message": "No symbol", "description": "Currency option that shows plain numbers." },
+    "settingsHeading": {
+        "message": "Settings",
+        "description": "Heading of the settings view."
+    },
+    "settingsBack": {
+        "message": "Back",
+        "description": "Button that leaves the settings view."
+    },
+    "currencyLabel": {
+        "message": "Currency",
+        "description": "Label of the currency drop-down."
+    },
+    "currencyNone": {
+        "message": "No symbol",
+        "description": "Currency option that shows plain numbers."
+    },
     "decimalsLabel": {
         "message": "Decimal places for percentages and ratios",
         "description": "Label of the decimals drop-down."
@@ -77,7 +131,10 @@
         "message": "Kept in browser memory only and erased when Chrome closes. Turning this off deletes it now.",
         "description": "Hint under the remember-inputs checkbox."
     },
-    "errorNotNumber": { "message": "Enter a valid number.", "description": "Field error: the text is not a number." },
+    "errorNotNumber": {
+        "message": "Enter a valid number.",
+        "description": "Field error: the text is not a number."
+    },
     "errorNotInteger": {
         "message": "Enter a whole number.",
         "description": "Field error: a whole number is required."
@@ -85,17 +142,32 @@
     "errorMin": {
         "message": "Must be at least $VALUE$.",
         "description": "Field error: below the minimum.",
-        "placeholders": { "value": { "content": "$1", "example": "0" } }
+        "placeholders": {
+            "value": {
+                "content": "$1",
+                "example": "0"
+            }
+        }
     },
     "errorMinExclusive": {
         "message": "Must be greater than $VALUE$.",
         "description": "Field error: not above the exclusive minimum.",
-        "placeholders": { "value": { "content": "$1", "example": "0" } }
+        "placeholders": {
+            "value": {
+                "content": "$1",
+                "example": "0"
+            }
+        }
     },
     "errorMax": {
         "message": "Must be at most $VALUE$.",
         "description": "Field error: above the maximum.",
-        "placeholders": { "value": { "content": "$1", "example": "100" } }
+        "placeholders": {
+            "value": {
+                "content": "$1",
+                "example": "100"
+            }
+        }
     },
     "errorNotAllowed": {
         "message": "Choose a value from the list.",
@@ -104,26 +176,53 @@
     "errorTooFewEntries": {
         "message": "Enter at least $COUNT$ value(s).",
         "description": "Field error: list too short.",
-        "placeholders": { "count": { "content": "$1", "example": "1" } }
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
     },
     "errorTooManyEntries": {
         "message": "Enter at most $COUNT$ values.",
         "description": "Field error: list too long.",
-        "placeholders": { "count": { "content": "$1", "example": "120" } }
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "120"
+            }
+        }
     },
     "errorInvalidEntry": {
         "message": "Entry $POSITION$ is not a valid number.",
         "description": "Field error: an entry of a list is not a number.",
-        "placeholders": { "position": { "content": "$1", "example": "3" } }
+        "placeholders": {
+            "position": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
     },
-    "group_returns": { "message": "Returns", "description": "Heading of a group of calculators." },
+    "group_returns": {
+        "message": "Returns",
+        "description": "Heading of a group of calculators."
+    },
     "group_profitability": {
         "message": "Profitability & pricing",
         "description": "Heading of a group of calculators."
     },
-    "group_liquidity": { "message": "Liquidity & solvency", "description": "Heading of a group of calculators." },
-    "group_investment": { "message": "Investment & financing", "description": "Heading of a group of calculators." },
-    "calc_roi_name": { "message": "Return on investment (ROI)", "description": "Name of the calculator in the list." },
+    "group_liquidity": {
+        "message": "Liquidity & solvency",
+        "description": "Heading of a group of calculators."
+    },
+    "group_investment": {
+        "message": "Investment & financing",
+        "description": "Heading of a group of calculators."
+    },
+    "calc_roi_name": {
+        "message": "Return on investment (ROI)",
+        "description": "Name of the calculator in the list."
+    },
     "calc_roi_desc": {
         "message": "How much an investment gained or lost compared with what was put in.",
         "description": "One-sentence explanation shown under the calculator selector."
@@ -132,11 +231,26 @@
         "message": "ROI = (Returned − Invested) ÷ Invested",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_roi_invested": { "message": "Amount invested", "description": "Label of an input field." },
-    "field_roi_returned": { "message": "Amount returned", "description": "Label of an input field." },
-    "out_roi_roi": { "message": "ROI", "description": "Label of a result." },
-    "out_roi_netProfit": { "message": "Net profit", "description": "Label of a result." },
-    "out_roi_multiple": { "message": "Return multiple", "description": "Label of a result." },
+    "field_roi_invested": {
+        "message": "Amount invested",
+        "description": "Label of an input field."
+    },
+    "field_roi_returned": {
+        "message": "Amount returned",
+        "description": "Label of an input field."
+    },
+    "out_roi_roi": {
+        "message": "ROI",
+        "description": "Label of a result."
+    },
+    "out_roi_netProfit": {
+        "message": "Net profit",
+        "description": "Label of a result."
+    },
+    "out_roi_multiple": {
+        "message": "Return multiple",
+        "description": "Label of a result."
+    },
     "calc_cagr_name": {
         "message": "Compound annual growth rate (CAGR)",
         "description": "Name of the calculator in the list."
@@ -149,11 +263,26 @@
         "message": "CAGR = (End ÷ Start)^(1 ÷ Years) − 1",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_cagr_startValue": { "message": "Starting value", "description": "Label of an input field." },
-    "field_cagr_endValue": { "message": "Ending value", "description": "Label of an input field." },
-    "field_cagr_years": { "message": "Years", "description": "Label of an input field." },
-    "out_cagr_cagr": { "message": "CAGR", "description": "Label of a result." },
-    "out_cagr_totalGrowth": { "message": "Total growth", "description": "Label of a result." },
+    "field_cagr_startValue": {
+        "message": "Starting value",
+        "description": "Label of an input field."
+    },
+    "field_cagr_endValue": {
+        "message": "Ending value",
+        "description": "Label of an input field."
+    },
+    "field_cagr_years": {
+        "message": "Years",
+        "description": "Label of an input field."
+    },
+    "out_cagr_cagr": {
+        "message": "CAGR",
+        "description": "Label of a result."
+    },
+    "out_cagr_totalGrowth": {
+        "message": "Total growth",
+        "description": "Label of a result."
+    },
     "calc_roe_name": {
         "message": "Return on equity & assets (ROE, ROA)",
         "description": "Name of the calculator in the list."
@@ -166,13 +295,34 @@
         "message": "ROE = Net income ÷ Equity · ROA = Net income ÷ Assets",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_roe_netIncome": { "message": "Net income", "description": "Label of an input field." },
-    "field_roe_equity": { "message": "Shareholders' equity", "description": "Label of an input field." },
-    "field_roe_assets": { "message": "Total assets", "description": "Label of an input field." },
-    "out_roe_roe": { "message": "Return on equity (ROE)", "description": "Label of a result." },
-    "out_roe_roa": { "message": "Return on assets (ROA)", "description": "Label of a result." },
-    "out_roe_equityMultiplier": { "message": "Equity multiplier", "description": "Label of a result." },
-    "calc_margin_name": { "message": "Margin & markup", "description": "Name of the calculator in the list." },
+    "field_roe_netIncome": {
+        "message": "Net income",
+        "description": "Label of an input field."
+    },
+    "field_roe_equity": {
+        "message": "Shareholders' equity",
+        "description": "Label of an input field."
+    },
+    "field_roe_assets": {
+        "message": "Total assets",
+        "description": "Label of an input field."
+    },
+    "out_roe_roe": {
+        "message": "Return on equity (ROE)",
+        "description": "Label of a result."
+    },
+    "out_roe_roa": {
+        "message": "Return on assets (ROA)",
+        "description": "Label of a result."
+    },
+    "out_roe_equityMultiplier": {
+        "message": "Equity multiplier",
+        "description": "Label of a result."
+    },
+    "calc_margin_name": {
+        "message": "Margin & markup",
+        "description": "Name of the calculator in the list."
+    },
     "calc_margin_desc": {
         "message": "Profit as a share of the selling price (margin) and of the cost (markup).",
         "description": "One-sentence explanation shown under the calculator selector."
@@ -181,11 +331,26 @@
         "message": "Margin = (Price − Cost) ÷ Price · Markup = (Price − Cost) ÷ Cost",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_margin_cost": { "message": "Unit cost", "description": "Label of an input field." },
-    "field_margin_price": { "message": "Selling price", "description": "Label of an input field." },
-    "out_margin_margin": { "message": "Margin", "description": "Label of a result." },
-    "out_margin_markup": { "message": "Markup", "description": "Label of a result." },
-    "out_margin_profit": { "message": "Profit per unit", "description": "Label of a result." },
+    "field_margin_cost": {
+        "message": "Unit cost",
+        "description": "Label of an input field."
+    },
+    "field_margin_price": {
+        "message": "Selling price",
+        "description": "Label of an input field."
+    },
+    "out_margin_margin": {
+        "message": "Margin",
+        "description": "Label of a result."
+    },
+    "out_margin_markup": {
+        "message": "Markup",
+        "description": "Label of a result."
+    },
+    "out_margin_profit": {
+        "message": "Profit per unit",
+        "description": "Label of a result."
+    },
     "calc_pricing_name": {
         "message": "Price for a target margin",
         "description": "Name of the calculator in the list."
@@ -198,12 +363,30 @@
         "message": "Price = Cost ÷ (1 − Margin) · Markup = Margin ÷ (1 − Margin)",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_pricing_cost": { "message": "Unit cost", "description": "Label of an input field." },
-    "field_pricing_targetMargin": { "message": "Target margin", "description": "Label of an input field." },
-    "out_pricing_price": { "message": "Selling price", "description": "Label of a result." },
-    "out_pricing_markup": { "message": "Markup needed", "description": "Label of a result." },
-    "out_pricing_profit": { "message": "Profit per unit", "description": "Label of a result." },
-    "calc_breakeven_name": { "message": "Break-even point", "description": "Name of the calculator in the list." },
+    "field_pricing_cost": {
+        "message": "Unit cost",
+        "description": "Label of an input field."
+    },
+    "field_pricing_targetMargin": {
+        "message": "Target margin",
+        "description": "Label of an input field."
+    },
+    "out_pricing_price": {
+        "message": "Selling price",
+        "description": "Label of a result."
+    },
+    "out_pricing_markup": {
+        "message": "Markup needed",
+        "description": "Label of a result."
+    },
+    "out_pricing_profit": {
+        "message": "Profit per unit",
+        "description": "Label of a result."
+    },
+    "calc_breakeven_name": {
+        "message": "Break-even point",
+        "description": "Name of the calculator in the list."
+    },
     "calc_breakeven_desc": {
         "message": "How many units you must sell to cover your fixed costs, and optionally reach a profit goal.",
         "description": "One-sentence explanation shown under the calculator selector."
@@ -212,12 +395,30 @@
         "message": "Units = (Fixed costs + Target profit) ÷ (Price − Variable cost)",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_breakeven_fixedCosts": { "message": "Fixed costs", "description": "Label of an input field." },
-    "field_breakeven_price": { "message": "Price per unit", "description": "Label of an input field." },
-    "field_breakeven_variableCost": { "message": "Variable cost per unit", "description": "Label of an input field." },
-    "field_breakeven_targetProfit": { "message": "Target profit", "description": "Label of an input field." },
-    "out_breakeven_units": { "message": "Units to sell", "description": "Label of a result." },
-    "out_breakeven_revenue": { "message": "Revenue needed", "description": "Label of a result." },
+    "field_breakeven_fixedCosts": {
+        "message": "Fixed costs",
+        "description": "Label of an input field."
+    },
+    "field_breakeven_price": {
+        "message": "Price per unit",
+        "description": "Label of an input field."
+    },
+    "field_breakeven_variableCost": {
+        "message": "Variable cost per unit",
+        "description": "Label of an input field."
+    },
+    "field_breakeven_targetProfit": {
+        "message": "Target profit",
+        "description": "Label of an input field."
+    },
+    "out_breakeven_units": {
+        "message": "Units to sell",
+        "description": "Label of a result."
+    },
+    "out_breakeven_revenue": {
+        "message": "Revenue needed",
+        "description": "Label of a result."
+    },
     "out_breakeven_contributionMargin": {
         "message": "Contribution margin per unit",
         "description": "Label of a result."
@@ -226,7 +427,10 @@
         "message": "Contribution margin ratio",
         "description": "Label of a result."
     },
-    "calc_liquidity_name": { "message": "Liquidity ratios", "description": "Name of the calculator in the list." },
+    "calc_liquidity_name": {
+        "message": "Liquidity ratios",
+        "description": "Name of the calculator in the list."
+    },
     "calc_liquidity_desc": {
         "message": "Whether a company can pay its short-term obligations with its short-term assets.",
         "description": "One-sentence explanation shown under the calculator selector."
@@ -235,9 +439,18 @@
         "message": "Current = Current assets ÷ Current liabilities · Quick = (Cash + Receivables) ÷ Current liabilities · Cash = Cash ÷ Current liabilities",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_liquidity_cash": { "message": "Cash & equivalents", "description": "Label of an input field." },
-    "field_liquidity_receivables": { "message": "Accounts receivable", "description": "Label of an input field." },
-    "field_liquidity_inventory": { "message": "Inventory", "description": "Label of an input field." },
+    "field_liquidity_cash": {
+        "message": "Cash & equivalents",
+        "description": "Label of an input field."
+    },
+    "field_liquidity_receivables": {
+        "message": "Accounts receivable",
+        "description": "Label of an input field."
+    },
+    "field_liquidity_inventory": {
+        "message": "Inventory",
+        "description": "Label of an input field."
+    },
     "field_liquidity_otherCurrentAssets": {
         "message": "Other current assets",
         "description": "Label of an input field."
@@ -246,11 +459,26 @@
         "message": "Current liabilities",
         "description": "Label of an input field."
     },
-    "out_liquidity_currentRatio": { "message": "Current ratio", "description": "Label of a result." },
-    "out_liquidity_quickRatio": { "message": "Quick ratio", "description": "Label of a result." },
-    "out_liquidity_cashRatio": { "message": "Cash ratio", "description": "Label of a result." },
-    "out_liquidity_workingCapital": { "message": "Working capital", "description": "Label of a result." },
-    "calc_cashCycle_name": { "message": "Cash conversion cycle", "description": "Name of the calculator in the list." },
+    "out_liquidity_currentRatio": {
+        "message": "Current ratio",
+        "description": "Label of a result."
+    },
+    "out_liquidity_quickRatio": {
+        "message": "Quick ratio",
+        "description": "Label of a result."
+    },
+    "out_liquidity_cashRatio": {
+        "message": "Cash ratio",
+        "description": "Label of a result."
+    },
+    "out_liquidity_workingCapital": {
+        "message": "Working capital",
+        "description": "Label of a result."
+    },
+    "calc_cashCycle_name": {
+        "message": "Cash conversion cycle",
+        "description": "Name of the calculator in the list."
+    },
     "calc_cashCycle_desc": {
         "message": "How many days cash stays tied up between paying suppliers and collecting from customers.",
         "description": "One-sentence explanation shown under the calculator selector."
@@ -259,24 +487,66 @@
         "message": "CCC = Inventory days + Receivable days − Payable days",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_cashCycle_revenue": { "message": "Revenue for the period", "description": "Label of an input field." },
-    "field_cashCycle_cogs": { "message": "Cost of goods sold", "description": "Label of an input field." },
-    "field_cashCycle_inventory": { "message": "Average inventory", "description": "Label of an input field." },
-    "field_cashCycle_receivables": { "message": "Average receivables", "description": "Label of an input field." },
-    "field_cashCycle_payables": { "message": "Average payables", "description": "Label of an input field." },
-    "field_cashCycle_periodDays": { "message": "Days in the period", "description": "Label of an input field." },
-    "out_cashCycle_cashConversionCycle": { "message": "Cash conversion cycle", "description": "Label of a result." },
-    "out_cashCycle_daysInventory": { "message": "Days of inventory", "description": "Label of a result." },
-    "out_cashCycle_daysReceivables": { "message": "Days of receivables", "description": "Label of a result." },
-    "out_cashCycle_daysPayables": { "message": "Days of payables", "description": "Label of a result." },
-    "out_cashCycle_inventoryTurnover": { "message": "Inventory turnover", "description": "Label of a result." },
-    "choice_cashCycle_periodDays_365": { "message": "365 days (year)", "description": "Option of a drop-down list." },
+    "field_cashCycle_revenue": {
+        "message": "Revenue for the period",
+        "description": "Label of an input field."
+    },
+    "field_cashCycle_cogs": {
+        "message": "Cost of goods sold",
+        "description": "Label of an input field."
+    },
+    "field_cashCycle_inventory": {
+        "message": "Average inventory",
+        "description": "Label of an input field."
+    },
+    "field_cashCycle_receivables": {
+        "message": "Average receivables",
+        "description": "Label of an input field."
+    },
+    "field_cashCycle_payables": {
+        "message": "Average payables",
+        "description": "Label of an input field."
+    },
+    "field_cashCycle_periodDays": {
+        "message": "Days in the period",
+        "description": "Label of an input field."
+    },
+    "out_cashCycle_cashConversionCycle": {
+        "message": "Cash conversion cycle",
+        "description": "Label of a result."
+    },
+    "out_cashCycle_daysInventory": {
+        "message": "Days of inventory",
+        "description": "Label of a result."
+    },
+    "out_cashCycle_daysReceivables": {
+        "message": "Days of receivables",
+        "description": "Label of a result."
+    },
+    "out_cashCycle_daysPayables": {
+        "message": "Days of payables",
+        "description": "Label of a result."
+    },
+    "out_cashCycle_inventoryTurnover": {
+        "message": "Inventory turnover",
+        "description": "Label of a result."
+    },
+    "choice_cashCycle_periodDays_365": {
+        "message": "365 days (year)",
+        "description": "Option of a drop-down list."
+    },
     "choice_cashCycle_periodDays_360": {
         "message": "360 days (commercial year)",
         "description": "Option of a drop-down list."
     },
-    "choice_cashCycle_periodDays_90": { "message": "90 days (quarter)", "description": "Option of a drop-down list." },
-    "choice_cashCycle_periodDays_30": { "message": "30 days (month)", "description": "Option of a drop-down list." },
+    "choice_cashCycle_periodDays_90": {
+        "message": "90 days (quarter)",
+        "description": "Option of a drop-down list."
+    },
+    "choice_cashCycle_periodDays_30": {
+        "message": "30 days (month)",
+        "description": "Option of a drop-down list."
+    },
     "calc_leverage_name": {
         "message": "Leverage & interest coverage",
         "description": "Name of the calculator in the list."
@@ -289,13 +559,34 @@
         "message": "Debt/Equity = Debt ÷ Equity · Debt/Capital = Debt ÷ (Debt + Equity) · Coverage = EBIT ÷ Interest",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_leverage_totalDebt": { "message": "Total debt", "description": "Label of an input field." },
-    "field_leverage_equity": { "message": "Shareholders' equity", "description": "Label of an input field." },
-    "field_leverage_ebit": { "message": "EBIT (operating profit)", "description": "Label of an input field." },
-    "field_leverage_interestExpense": { "message": "Interest expense", "description": "Label of an input field." },
-    "out_leverage_debtToEquity": { "message": "Debt-to-equity", "description": "Label of a result." },
-    "out_leverage_debtToCapital": { "message": "Debt-to-capital", "description": "Label of a result." },
-    "out_leverage_interestCoverage": { "message": "Interest coverage", "description": "Label of a result." },
+    "field_leverage_totalDebt": {
+        "message": "Total debt",
+        "description": "Label of an input field."
+    },
+    "field_leverage_equity": {
+        "message": "Shareholders' equity",
+        "description": "Label of an input field."
+    },
+    "field_leverage_ebit": {
+        "message": "EBIT (operating profit)",
+        "description": "Label of an input field."
+    },
+    "field_leverage_interestExpense": {
+        "message": "Interest expense",
+        "description": "Label of an input field."
+    },
+    "out_leverage_debtToEquity": {
+        "message": "Debt-to-equity",
+        "description": "Label of a result."
+    },
+    "out_leverage_debtToCapital": {
+        "message": "Debt-to-capital",
+        "description": "Label of a result."
+    },
+    "out_leverage_interestCoverage": {
+        "message": "Interest coverage",
+        "description": "Label of a result."
+    },
     "calc_investment_name": {
         "message": "Investment analysis (NPV, IRR, payback)",
         "description": "Name of the calculator in the list."
@@ -308,7 +599,10 @@
         "message": "NPV = Σ CFₜ ÷ (1 + r)ᵗ − Investment · IRR: the rate where NPV = 0",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_investment_rate": { "message": "Discount rate (per period)", "description": "Label of an input field." },
+    "field_investment_rate": {
+        "message": "Discount rate (per period)",
+        "description": "Label of an input field."
+    },
     "field_investment_initialInvestment": {
         "message": "Initial investment",
         "description": "Label of an input field."
@@ -317,10 +611,22 @@
         "message": "Cash flows (period 1, 2, 3…)",
         "description": "Label of an input field."
     },
-    "out_investment_npv": { "message": "Net present value (NPV)", "description": "Label of a result." },
-    "out_investment_irr": { "message": "Internal rate of return (IRR)", "description": "Label of a result." },
-    "out_investment_profitabilityIndex": { "message": "Profitability index", "description": "Label of a result." },
-    "out_investment_payback": { "message": "Payback (periods)", "description": "Label of a result." },
+    "out_investment_npv": {
+        "message": "Net present value (NPV)",
+        "description": "Label of a result."
+    },
+    "out_investment_irr": {
+        "message": "Internal rate of return (IRR)",
+        "description": "Label of a result."
+    },
+    "out_investment_profitabilityIndex": {
+        "message": "Profitability index",
+        "description": "Label of a result."
+    },
+    "out_investment_payback": {
+        "message": "Payback (periods)",
+        "description": "Label of a result."
+    },
     "out_investment_discountedPayback": {
         "message": "Discounted payback (periods)",
         "description": "Label of a result."
@@ -337,21 +643,66 @@
         "message": "FV = PV × (1 + i)ⁿ + Deposit × ((1 + i)ⁿ − 1) ÷ i, with i = annual rate ÷ periods per year",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_futureValue_presentValue": { "message": "Initial amount", "description": "Label of an input field." },
-    "field_futureValue_contribution": { "message": "Deposit each period", "description": "Label of an input field." },
-    "field_futureValue_annualRate": { "message": "Annual interest rate", "description": "Label of an input field." },
-    "field_futureValue_years": { "message": "Years", "description": "Label of an input field." },
-    "field_futureValue_frequency": { "message": "Compounding & deposits", "description": "Label of an input field." },
-    "out_futureValue_futureValue": { "message": "Future value", "description": "Label of a result." },
-    "out_futureValue_totalContributions": { "message": "Total deposited", "description": "Label of a result." },
-    "out_futureValue_interestEarned": { "message": "Interest earned", "description": "Label of a result." },
-    "choice_futureValue_frequency_12": { "message": "Monthly", "description": "Option of a drop-down list." },
-    "choice_futureValue_frequency_1": { "message": "Yearly", "description": "Option of a drop-down list." },
-    "choice_futureValue_frequency_2": { "message": "Twice a year", "description": "Option of a drop-down list." },
-    "choice_futureValue_frequency_4": { "message": "Quarterly", "description": "Option of a drop-down list." },
-    "choice_futureValue_frequency_52": { "message": "Weekly", "description": "Option of a drop-down list." },
-    "choice_futureValue_frequency_365": { "message": "Daily", "description": "Option of a drop-down list." },
-    "calc_loan_name": { "message": "Loan payment", "description": "Name of the calculator in the list." },
+    "field_futureValue_presentValue": {
+        "message": "Initial amount",
+        "description": "Label of an input field."
+    },
+    "field_futureValue_contribution": {
+        "message": "Deposit each period",
+        "description": "Label of an input field."
+    },
+    "field_futureValue_annualRate": {
+        "message": "Annual interest rate",
+        "description": "Label of an input field."
+    },
+    "field_futureValue_years": {
+        "message": "Years",
+        "description": "Label of an input field."
+    },
+    "field_futureValue_frequency": {
+        "message": "Compounding & deposits",
+        "description": "Label of an input field."
+    },
+    "out_futureValue_futureValue": {
+        "message": "Future value",
+        "description": "Label of a result."
+    },
+    "out_futureValue_totalContributions": {
+        "message": "Total deposited",
+        "description": "Label of a result."
+    },
+    "out_futureValue_interestEarned": {
+        "message": "Interest earned",
+        "description": "Label of a result."
+    },
+    "choice_futureValue_frequency_12": {
+        "message": "Monthly",
+        "description": "Option of a drop-down list."
+    },
+    "choice_futureValue_frequency_1": {
+        "message": "Yearly",
+        "description": "Option of a drop-down list."
+    },
+    "choice_futureValue_frequency_2": {
+        "message": "Twice a year",
+        "description": "Option of a drop-down list."
+    },
+    "choice_futureValue_frequency_4": {
+        "message": "Quarterly",
+        "description": "Option of a drop-down list."
+    },
+    "choice_futureValue_frequency_52": {
+        "message": "Weekly",
+        "description": "Option of a drop-down list."
+    },
+    "choice_futureValue_frequency_365": {
+        "message": "Daily",
+        "description": "Option of a drop-down list."
+    },
+    "calc_loan_name": {
+        "message": "Loan payment",
+        "description": "Name of the calculator in the list."
+    },
     "calc_loan_desc": {
         "message": "The fixed monthly payment of a loan and how much interest it costs in total.",
         "description": "One-sentence explanation shown under the calculator selector."
@@ -360,47 +711,71 @@
         "message": "Payment = Principal × i ÷ (1 − (1 + i)⁻ⁿ), with i = annual rate ÷ 12",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_loan_principal": { "message": "Loan amount", "description": "Label of an input field." },
-    "field_loan_annualRate": { "message": "Annual interest rate", "description": "Label of an input field." },
-    "field_loan_termMonths": { "message": "Term (months)", "description": "Label of an input field." },
-    "out_loan_monthlyPayment": { "message": "Monthly payment", "description": "Label of a result." },
-    "out_loan_totalPaid": { "message": "Total paid", "description": "Label of a result." },
-    "out_loan_totalInterest": { "message": "Total interest", "description": "Label of a result." },
-    "marketOff": {
-        "message": "Brazil's policy rate (Selic) and the dollar quote can be filled in from the Central Bank of Brazil.",
-        "description": "Shown under the fields of a market calculator while live rates are off."
+    "field_loan_principal": {
+        "message": "Loan amount",
+        "description": "Label of an input field."
     },
-    "marketEnable": { "message": "Fetch rates", "description": "Button that turns on live rates and downloads them." },
+    "field_loan_annualRate": {
+        "message": "Annual interest rate",
+        "description": "Label of an input field."
+    },
+    "field_loan_termMonths": {
+        "message": "Term (months)",
+        "description": "Label of an input field."
+    },
+    "out_loan_monthlyPayment": {
+        "message": "Monthly payment",
+        "description": "Label of a result."
+    },
+    "out_loan_totalPaid": {
+        "message": "Total paid",
+        "description": "Label of a result."
+    },
+    "out_loan_totalInterest": {
+        "message": "Total interest",
+        "description": "Label of a result."
+    },
+    "marketOff": {
+        "message": "Live rates are off. Turn them on to fill these fields from $BANKS$.",
+        "description": "Shown under the fields of a market calculator while live rates are off. The placeholder is the short name of the central bank, such as ECB.",
+        "placeholders": {
+            "banks": {
+                "content": "$1",
+                "example": "ECB"
+            }
+        }
+    },
+    "marketEnable": {
+        "message": "Fetch rates",
+        "description": "Button that turns on live rates and downloads them."
+    },
     "marketUse": {
         "message": "Use rates",
         "description": "Button that puts the downloaded Selic and dollar rates into the fields."
     },
-    "marketRetry": { "message": "Retry", "description": "Button that tries to download the rates again." },
-    "marketLoading": { "message": "Fetching rates…", "description": "Shown while the rates are being downloaded." },
-    "marketFailed": {
-        "message": "Could not reach the Central Bank. Check your connection.",
-        "description": "Shown when the download of the rates fails."
+    "marketRetry": {
+        "message": "Retry",
+        "description": "Button that tries to download the rates again."
     },
-    "marketRates": {
-        "message": "Selic $SELIC$ · Dollar $USD$ · $DATE$",
-        "description": "The downloaded rates and the date of the dollar quote.",
-        "placeholders": {
-            "selic": { "content": "$1", "example": "13.75%" },
-            "usd": { "content": "$2", "example": "R$ 5.0377" },
-            "date": { "content": "$3", "example": "10/23/2026" }
-        }
+    "marketLoading": {
+        "message": "Fetching rates…",
+        "description": "Shown while the rates are being downloaded."
+    },
+    "marketFailed": {
+        "message": "Could not reach the central bank. Check your connection.",
+        "description": "Shown when downloading the rates failed."
     },
     "statusMarketPermissionDenied": {
         "message": "Permission denied, so no rates were fetched.",
         "description": "Status when the user declines the permission to contact the Central Bank."
     },
     "liveRatesLabel": {
-        "message": "Fetch Brazil's policy rate (Selic) and the dollar quote from the Central Bank of Brazil",
-        "description": "Label of the live-rates checkbox."
+        "message": "Fetch policy rates and dollar quotes from central banks",
+        "description": "Label of the setting that turns on live rates."
     },
     "liveRatesHint": {
-        "message": "Off by default. When on, Chrome asks permission to contact api.bcb.gov.br, which receives no information about you. Turning this off removes the permission.",
-        "description": "Hint under the live-rates checkbox."
+        "message": "Off by default. When on, Chrome asks permission to contact the central bank of your currency, which receives no information about you. Turning this off removes the permissions.",
+        "description": "Explains the live rates setting."
     },
     "group_markets": {
         "message": "Policy rate & dollar (Brazil)",
@@ -418,19 +793,46 @@
         "message": "Net profit = Amount × (growth − 1) × (1 − income tax); growth accrues daily over 252 business days a year",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_selicYield_amount": { "message": "Amount invested", "description": "Label of an input field." },
-    "field_selicYield_months": { "message": "Term (months)", "description": "Label of an input field." },
-    "field_selicYield_selic": { "message": "Policy rate (Selic, per year)", "description": "Label of an input field." },
+    "field_selicYield_amount": {
+        "message": "Amount invested",
+        "description": "Label of an input field."
+    },
+    "field_selicYield_months": {
+        "message": "Term (months)",
+        "description": "Label of an input field."
+    },
+    "field_selicYield_selic": {
+        "message": "Policy rate (Selic, per year)",
+        "description": "Label of an input field."
+    },
     "field_selicYield_percentOfRate": {
         "message": "Share of the policy rate paid",
         "description": "Label of an input field."
     },
-    "field_selicYield_taxTreatment": { "message": "Income tax", "description": "Label of an input field." },
-    "out_selicYield_netFinal": { "message": "Net amount at the end", "description": "Label of a result." },
-    "out_selicYield_netProfit": { "message": "Net profit", "description": "Label of a result." },
-    "out_selicYield_incomeTax": { "message": "Income tax", "description": "Label of a result." },
-    "out_selicYield_taxRate": { "message": "Income tax rate", "description": "Label of a result." },
-    "out_selicYield_netAnnualRate": { "message": "Net rate per year", "description": "Label of a result." },
+    "field_selicYield_taxTreatment": {
+        "message": "Income tax",
+        "description": "Label of an input field."
+    },
+    "out_selicYield_netFinal": {
+        "message": "Net amount at the end",
+        "description": "Label of a result."
+    },
+    "out_selicYield_netProfit": {
+        "message": "Net profit",
+        "description": "Label of a result."
+    },
+    "out_selicYield_incomeTax": {
+        "message": "Income tax",
+        "description": "Label of a result."
+    },
+    "out_selicYield_taxRate": {
+        "message": "Income tax rate",
+        "description": "Label of a result."
+    },
+    "out_selicYield_netAnnualRate": {
+        "message": "Net rate per year",
+        "description": "Label of a result."
+    },
     "choice_selicYield_taxTreatment_1": {
         "message": "Regressive table (CDB, Treasury)",
         "description": "Option of a drop-down list."
@@ -451,16 +853,34 @@
         "message": "Savings: 0.5% a month if the Selic is above 8.5%, else 70% of the Selic. Fixed income pays regressive income tax",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_savings_amount": { "message": "Amount invested", "description": "Label of an input field." },
-    "field_savings_months": { "message": "Term (months)", "description": "Label of an input field." },
-    "field_savings_selic": { "message": "Policy rate (Selic, per year)", "description": "Label of an input field." },
+    "field_savings_amount": {
+        "message": "Amount invested",
+        "description": "Label of an input field."
+    },
+    "field_savings_months": {
+        "message": "Term (months)",
+        "description": "Label of an input field."
+    },
+    "field_savings_selic": {
+        "message": "Policy rate (Selic, per year)",
+        "description": "Label of an input field."
+    },
     "field_savings_percentOfRate": {
         "message": "Share of the policy rate paid (fixed income)",
         "description": "Label of an input field."
     },
-    "out_savings_advantage": { "message": "Fixed income advantage", "description": "Label of a result." },
-    "out_savings_savingsFinal": { "message": "Savings account at the end", "description": "Label of a result." },
-    "out_savings_fixedIncomeFinal": { "message": "Fixed income at the end (net)", "description": "Label of a result." },
+    "out_savings_advantage": {
+        "message": "Fixed income advantage",
+        "description": "Label of a result."
+    },
+    "out_savings_savingsFinal": {
+        "message": "Savings account at the end",
+        "description": "Label of a result."
+    },
+    "out_savings_fixedIncomeFinal": {
+        "message": "Fixed income at the end (net)",
+        "description": "Label of a result."
+    },
     "out_savings_breakEvenPercent": {
         "message": "Share of the policy rate to tie",
         "description": "Label of a result."
@@ -477,19 +897,34 @@
         "message": "Dollars = Reais ÷ (Rate × (1 + Spread) × (1 + IOF))",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_dollarConversion_amount": { "message": "Amount in reais", "description": "Label of an input field." },
+    "field_dollarConversion_amount": {
+        "message": "Amount in reais",
+        "description": "Label of an input field."
+    },
     "field_dollarConversion_rate": {
         "message": "Dollar quote (R$ per US$)",
         "description": "Label of an input field."
     },
-    "field_dollarConversion_spread": { "message": "Bank spread", "description": "Label of an input field." },
+    "field_dollarConversion_spread": {
+        "message": "Bank spread",
+        "description": "Label of an input field."
+    },
     "field_dollarConversion_iof": {
         "message": "IOF (Brazilian exchange tax)",
         "description": "Label of an input field."
     },
-    "out_dollarConversion_usdReceived": { "message": "Dollars received", "description": "Label of a result." },
-    "out_dollarConversion_effectiveRate": { "message": "Effective rate paid", "description": "Label of a result." },
-    "out_dollarConversion_cost": { "message": "Cost of spread and IOF", "description": "Label of a result." },
+    "out_dollarConversion_usdReceived": {
+        "message": "Dollars received",
+        "description": "Label of a result."
+    },
+    "out_dollarConversion_effectiveRate": {
+        "message": "Effective rate paid",
+        "description": "Label of a result."
+    },
+    "out_dollarConversion_cost": {
+        "message": "Cost of spread and IOF",
+        "description": "Label of a result."
+    },
     "out_dollarConversion_costPercent": {
         "message": "Cost as a share of the amount",
         "description": "Label of a result."
@@ -506,9 +941,18 @@
         "message": "Break-even dollar = policy-rate result ÷ dollars held at the end",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_dollarVsSelic_amount": { "message": "Amount in reais", "description": "Label of an input field." },
-    "field_dollarVsSelic_months": { "message": "Term (months)", "description": "Label of an input field." },
-    "field_dollarVsSelic_spot": { "message": "Dollar today (R$ per US$)", "description": "Label of an input field." },
+    "field_dollarVsSelic_amount": {
+        "message": "Amount in reais",
+        "description": "Label of an input field."
+    },
+    "field_dollarVsSelic_months": {
+        "message": "Term (months)",
+        "description": "Label of an input field."
+    },
+    "field_dollarVsSelic_spot": {
+        "message": "Dollar today (R$ per US$)",
+        "description": "Label of an input field."
+    },
     "field_dollarVsSelic_expected": {
         "message": "Expected dollar at the end",
         "description": "Label of an input field."
@@ -521,20 +965,38 @@
         "message": "Dollar yield (per year, in US$)",
         "description": "Label of an input field."
     },
-    "out_dollarVsSelic_breakEvenRate": { "message": "Break-even dollar", "description": "Label of a result." },
-    "out_dollarVsSelic_requiredChange": { "message": "Dollar rise needed", "description": "Label of a result." },
+    "out_dollarVsSelic_breakEvenRate": {
+        "message": "Break-even dollar",
+        "description": "Label of a result."
+    },
+    "out_dollarVsSelic_requiredChange": {
+        "message": "Dollar rise needed",
+        "description": "Label of a result."
+    },
     "out_dollarVsSelic_selicFinal": {
         "message": "Policy rate at the end (gross)",
         "description": "Label of a result."
     },
-    "out_dollarVsSelic_dollarFinal": { "message": "Dollars at the end (gross)", "description": "Label of a result." },
-    "out_dollarVsSelic_difference": { "message": "Dollar minus policy rate", "description": "Label of a result." },
-    "ratingGood": { "message": "Good", "description": "How an indicator reads: good (shown in green)." },
+    "out_dollarVsSelic_dollarFinal": {
+        "message": "Dollars at the end (gross)",
+        "description": "Label of a result."
+    },
+    "out_dollarVsSelic_difference": {
+        "message": "Dollar minus policy rate",
+        "description": "Label of a result."
+    },
+    "ratingGood": {
+        "message": "Good",
+        "description": "How an indicator reads: good (shown in green)."
+    },
     "ratingNeutral": {
         "message": "Neutral",
         "description": "How an indicator reads: neutral (shown in the normal colour)."
     },
-    "ratingBad": { "message": "Bad", "description": "How an indicator reads: bad (shown in red)." },
+    "ratingBad": {
+        "message": "Bad",
+        "description": "How an indicator reads: bad (shown in red)."
+    },
     "ratingLegend": {
         "message": "Green: good · Plain: neutral · Red: bad",
         "description": "Legend of the indicator colours, shown when hovering an indicator."
@@ -543,33 +1005,58 @@
         "message": "Below $BAD$: bad · $BAD$ to $GOOD$: neutral · Above $GOOD$: good",
         "description": "Rule of an indicator where more is better. $BAD$ and $GOOD$ are the limits.",
         "placeholders": {
-            "bad": { "content": "$1", "example": "1.00" },
-            "good": { "content": "$2", "example": "1.50" }
+            "bad": {
+                "content": "$1",
+                "example": "1.00"
+            },
+            "good": {
+                "content": "$2",
+                "example": "1.50"
+            }
         }
     },
     "ratingRuleLower": {
         "message": "Above $BAD$: bad · $GOOD$ to $BAD$: neutral · Below $GOOD$: good",
         "description": "Rule of an indicator where less is better. $BAD$ and $GOOD$ are the limits.",
         "placeholders": {
-            "bad": { "content": "$1", "example": "2.00" },
-            "good": { "content": "$2", "example": "1.00" }
+            "bad": {
+                "content": "$1",
+                "example": "2.00"
+            },
+            "good": {
+                "content": "$2",
+                "example": "1.00"
+            }
         }
     },
     "ratingRuleSplitHigher": {
         "message": "Below $VALUE$: bad · At $VALUE$: neutral · Above $VALUE$: good",
         "description": "Rule of an indicator where more is better and there is a single limit.",
-        "placeholders": { "value": { "content": "$1", "example": "0.00" } }
+        "placeholders": {
+            "value": {
+                "content": "$1",
+                "example": "0.00"
+            }
+        }
     },
     "ratingRuleSplitLower": {
         "message": "Above $VALUE$: bad · At $VALUE$: neutral · Below $VALUE$: good",
         "description": "Rule of an indicator where less is better and there is a single limit.",
-        "placeholders": { "value": { "content": "$1", "example": "0.00" } }
+        "placeholders": {
+            "value": {
+                "content": "$1",
+                "example": "0.00"
+            }
+        }
     },
     "ratingDisclaimer": {
         "message": "Rule of thumb: what is healthy varies by industry.",
         "description": "Caution shown with the indicator legend."
     },
-    "group_accounting": { "message": "Accounting analysis", "description": "Heading of a group of calculators." },
+    "group_accounting": {
+        "message": "Accounting analysis",
+        "description": "Heading of a group of calculators."
+    },
     "calc_incomeStatement_name": {
         "message": "Income statement analysis (margins)",
         "description": "Name of the calculator in the list."
@@ -582,8 +1069,14 @@
         "message": "EBITDA = Revenue − COGS − Operating expenses · EBIT = EBITDA − Depreciation · Net = (EBIT − Interest) × (1 − tax)",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_incomeStatement_revenue": { "message": "Net revenue", "description": "Label of an input field." },
-    "field_incomeStatement_cogs": { "message": "Cost of goods sold", "description": "Label of an input field." },
+    "field_incomeStatement_revenue": {
+        "message": "Net revenue",
+        "description": "Label of an input field."
+    },
+    "field_incomeStatement_cogs": {
+        "message": "Cost of goods sold",
+        "description": "Label of an input field."
+    },
     "field_incomeStatement_operatingExpenses": {
         "message": "Operating expenses",
         "description": "Label of an input field."
@@ -596,15 +1089,30 @@
         "message": "Interest expense",
         "description": "Label of an input field."
     },
-    "field_incomeStatement_taxRate": { "message": "Income tax rate", "description": "Label of an input field." },
-    "out_incomeStatement_netIncome": { "message": "Net income", "description": "Label of a result." },
-    "out_incomeStatement_grossMargin": { "message": "Gross margin", "description": "Label of a result." },
-    "out_incomeStatement_ebitdaMargin": { "message": "EBITDA margin", "description": "Label of a result." },
+    "field_incomeStatement_taxRate": {
+        "message": "Income tax rate",
+        "description": "Label of an input field."
+    },
+    "out_incomeStatement_netIncome": {
+        "message": "Net income",
+        "description": "Label of a result."
+    },
+    "out_incomeStatement_grossMargin": {
+        "message": "Gross margin",
+        "description": "Label of a result."
+    },
+    "out_incomeStatement_ebitdaMargin": {
+        "message": "EBITDA margin",
+        "description": "Label of a result."
+    },
     "out_incomeStatement_operatingMargin": {
         "message": "Operating (EBIT) margin",
         "description": "Label of a result."
     },
-    "out_incomeStatement_netMargin": { "message": "Net margin", "description": "Label of a result." },
+    "out_incomeStatement_netMargin": {
+        "message": "Net margin",
+        "description": "Label of a result."
+    },
     "calc_dupont_name": {
         "message": "DuPont analysis (3 steps)",
         "description": "Name of the calculator in the list."
@@ -617,15 +1125,42 @@
         "message": "ROE = Net margin × Asset turnover × Equity multiplier",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_dupont_netIncome": { "message": "Net income", "description": "Label of an input field." },
-    "field_dupont_revenue": { "message": "Net revenue", "description": "Label of an input field." },
-    "field_dupont_assets": { "message": "Total assets", "description": "Label of an input field." },
-    "field_dupont_equity": { "message": "Shareholders' equity", "description": "Label of an input field." },
-    "out_dupont_roe": { "message": "Return on equity (ROE)", "description": "Label of a result." },
-    "out_dupont_netMargin": { "message": "Net margin", "description": "Label of a result." },
-    "out_dupont_assetTurnover": { "message": "Asset turnover", "description": "Label of a result." },
-    "out_dupont_equityMultiplier": { "message": "Equity multiplier", "description": "Label of a result." },
-    "out_dupont_roa": { "message": "Return on assets (ROA)", "description": "Label of a result." },
+    "field_dupont_netIncome": {
+        "message": "Net income",
+        "description": "Label of an input field."
+    },
+    "field_dupont_revenue": {
+        "message": "Net revenue",
+        "description": "Label of an input field."
+    },
+    "field_dupont_assets": {
+        "message": "Total assets",
+        "description": "Label of an input field."
+    },
+    "field_dupont_equity": {
+        "message": "Shareholders' equity",
+        "description": "Label of an input field."
+    },
+    "out_dupont_roe": {
+        "message": "Return on equity (ROE)",
+        "description": "Label of a result."
+    },
+    "out_dupont_netMargin": {
+        "message": "Net margin",
+        "description": "Label of a result."
+    },
+    "out_dupont_assetTurnover": {
+        "message": "Asset turnover",
+        "description": "Label of a result."
+    },
+    "out_dupont_equityMultiplier": {
+        "message": "Equity multiplier",
+        "description": "Label of a result."
+    },
+    "out_dupont_roa": {
+        "message": "Return on assets (ROA)",
+        "description": "Label of a result."
+    },
     "calc_dupont5_name": {
         "message": "DuPont analysis (5 steps)",
         "description": "Name of the calculator in the list."
@@ -638,18 +1173,54 @@
         "message": "ROE = (NI ÷ EBT) × (EBT ÷ EBIT) × (EBIT ÷ Revenue) × (Revenue ÷ Assets) × (Assets ÷ Equity)",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_dupont5_netIncome": { "message": "Net income (NI)", "description": "Label of an input field." },
-    "field_dupont5_pretaxIncome": { "message": "Pre-tax income (EBT)", "description": "Label of an input field." },
-    "field_dupont5_ebit": { "message": "EBIT (operating profit)", "description": "Label of an input field." },
-    "field_dupont5_revenue": { "message": "Net revenue", "description": "Label of an input field." },
-    "field_dupont5_assets": { "message": "Total assets", "description": "Label of an input field." },
-    "field_dupont5_equity": { "message": "Shareholders' equity", "description": "Label of an input field." },
-    "out_dupont5_roe": { "message": "Return on equity (ROE)", "description": "Label of a result." },
-    "out_dupont5_taxBurden": { "message": "Tax burden (NI ÷ EBT)", "description": "Label of a result." },
-    "out_dupont5_interestBurden": { "message": "Interest burden (EBT ÷ EBIT)", "description": "Label of a result." },
-    "out_dupont5_operatingMargin": { "message": "Operating margin (EBIT)", "description": "Label of a result." },
-    "out_dupont5_assetTurnover": { "message": "Asset turnover", "description": "Label of a result." },
-    "out_dupont5_equityMultiplier": { "message": "Equity multiplier", "description": "Label of a result." },
+    "field_dupont5_netIncome": {
+        "message": "Net income (NI)",
+        "description": "Label of an input field."
+    },
+    "field_dupont5_pretaxIncome": {
+        "message": "Pre-tax income (EBT)",
+        "description": "Label of an input field."
+    },
+    "field_dupont5_ebit": {
+        "message": "EBIT (operating profit)",
+        "description": "Label of an input field."
+    },
+    "field_dupont5_revenue": {
+        "message": "Net revenue",
+        "description": "Label of an input field."
+    },
+    "field_dupont5_assets": {
+        "message": "Total assets",
+        "description": "Label of an input field."
+    },
+    "field_dupont5_equity": {
+        "message": "Shareholders' equity",
+        "description": "Label of an input field."
+    },
+    "out_dupont5_roe": {
+        "message": "Return on equity (ROE)",
+        "description": "Label of a result."
+    },
+    "out_dupont5_taxBurden": {
+        "message": "Tax burden (NI ÷ EBT)",
+        "description": "Label of a result."
+    },
+    "out_dupont5_interestBurden": {
+        "message": "Interest burden (EBT ÷ EBIT)",
+        "description": "Label of a result."
+    },
+    "out_dupont5_operatingMargin": {
+        "message": "Operating margin (EBIT)",
+        "description": "Label of a result."
+    },
+    "out_dupont5_assetTurnover": {
+        "message": "Asset turnover",
+        "description": "Label of a result."
+    },
+    "out_dupont5_equityMultiplier": {
+        "message": "Equity multiplier",
+        "description": "Label of a result."
+    },
     "calc_fleuriet_name": {
         "message": "Fleuriet model (dynamic working capital)",
         "description": "Name of the calculator in the list."
@@ -670,12 +1241,30 @@
         "message": "Operating current liabilities",
         "description": "Label of an input field."
     },
-    "field_fleuriet_nonCurrentAssets": { "message": "Non-current assets", "description": "Label of an input field." },
-    "field_fleuriet_permanentFunds": { "message": "Permanent funds", "description": "Label of an input field." },
-    "out_fleuriet_structureType": { "message": "Financial structure", "description": "Label of a result." },
-    "out_fleuriet_workingCapital": { "message": "Working capital (CDG)", "description": "Label of a result." },
-    "out_fleuriet_workingCapitalNeed": { "message": "Working capital need (NCG)", "description": "Label of a result." },
-    "out_fleuriet_treasury": { "message": "Treasury balance (T)", "description": "Label of a result." },
+    "field_fleuriet_nonCurrentAssets": {
+        "message": "Non-current assets",
+        "description": "Label of an input field."
+    },
+    "field_fleuriet_permanentFunds": {
+        "message": "Permanent funds",
+        "description": "Label of an input field."
+    },
+    "out_fleuriet_structureType": {
+        "message": "Financial structure",
+        "description": "Label of a result."
+    },
+    "out_fleuriet_workingCapital": {
+        "message": "Working capital (CDG)",
+        "description": "Label of a result."
+    },
+    "out_fleuriet_workingCapitalNeed": {
+        "message": "Working capital need (NCG)",
+        "description": "Label of a result."
+    },
+    "out_fleuriet_treasury": {
+        "message": "Treasury balance (T)",
+        "description": "Label of a result."
+    },
     "cat_fleuriet_structureType_1": {
         "message": "Type I – Excellent",
         "description": "Name of one possible outcome of a result."
@@ -712,26 +1301,74 @@
         "message": "Z = 1.2·X1 + 1.4·X2 + 3.3·X3 + 0.6·X4 + 1.0·X5 · Z″ = 3.25 + 6.56·X1 + 3.26·X2 + 6.72·X3 + 1.05·X4",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_altman_workingCapital": { "message": "Working capital", "description": "Label of an input field." },
-    "field_altman_retainedEarnings": { "message": "Retained earnings", "description": "Label of an input field." },
-    "field_altman_ebit": { "message": "EBIT", "description": "Label of an input field." },
-    "field_altman_equityValue": { "message": "Equity value", "description": "Label of an input field." },
-    "field_altman_sales": { "message": "Sales", "description": "Label of an input field." },
-    "field_altman_totalAssets": { "message": "Total assets", "description": "Label of an input field." },
-    "field_altman_totalLiabilities": { "message": "Total liabilities", "description": "Label of an input field." },
-    "out_altman_zScore": { "message": "Z-score (original)", "description": "Label of a result." },
-    "out_altman_zZone": { "message": "Zone (original)", "description": "Label of a result." },
-    "out_altman_emergingScore": { "message": "Z″-score (emerging markets)", "description": "Label of a result." },
-    "out_altman_emergingZone": { "message": "Zone (emerging markets)", "description": "Label of a result." },
-    "cat_altman_zZone_0": { "message": "Distress zone", "description": "Name of one possible outcome of a result." },
-    "cat_altman_zZone_1": { "message": "Grey zone", "description": "Name of one possible outcome of a result." },
-    "cat_altman_zZone_2": { "message": "Safe zone", "description": "Name of one possible outcome of a result." },
+    "field_altman_workingCapital": {
+        "message": "Working capital",
+        "description": "Label of an input field."
+    },
+    "field_altman_retainedEarnings": {
+        "message": "Retained earnings",
+        "description": "Label of an input field."
+    },
+    "field_altman_ebit": {
+        "message": "EBIT",
+        "description": "Label of an input field."
+    },
+    "field_altman_equityValue": {
+        "message": "Equity value",
+        "description": "Label of an input field."
+    },
+    "field_altman_sales": {
+        "message": "Sales",
+        "description": "Label of an input field."
+    },
+    "field_altman_totalAssets": {
+        "message": "Total assets",
+        "description": "Label of an input field."
+    },
+    "field_altman_totalLiabilities": {
+        "message": "Total liabilities",
+        "description": "Label of an input field."
+    },
+    "out_altman_zScore": {
+        "message": "Z-score (original)",
+        "description": "Label of a result."
+    },
+    "out_altman_zZone": {
+        "message": "Zone (original)",
+        "description": "Label of a result."
+    },
+    "out_altman_emergingScore": {
+        "message": "Z″-score (emerging markets)",
+        "description": "Label of a result."
+    },
+    "out_altman_emergingZone": {
+        "message": "Zone (emerging markets)",
+        "description": "Label of a result."
+    },
+    "cat_altman_zZone_0": {
+        "message": "Distress zone",
+        "description": "Name of one possible outcome of a result."
+    },
+    "cat_altman_zZone_1": {
+        "message": "Grey zone",
+        "description": "Name of one possible outcome of a result."
+    },
+    "cat_altman_zZone_2": {
+        "message": "Safe zone",
+        "description": "Name of one possible outcome of a result."
+    },
     "cat_altman_emergingZone_0": {
         "message": "Distress zone",
         "description": "Name of one possible outcome of a result."
     },
-    "cat_altman_emergingZone_1": { "message": "Grey zone", "description": "Name of one possible outcome of a result." },
-    "cat_altman_emergingZone_2": { "message": "Safe zone", "description": "Name of one possible outcome of a result." },
+    "cat_altman_emergingZone_1": {
+        "message": "Grey zone",
+        "description": "Name of one possible outcome of a result."
+    },
+    "cat_altman_emergingZone_2": {
+        "message": "Safe zone",
+        "description": "Name of one possible outcome of a result."
+    },
     "calc_leverageDegrees_name": {
         "message": "Operating & financial leverage degrees",
         "description": "Name of the calculator in the list."
@@ -744,9 +1381,18 @@
         "message": "DOL = Contribution margin ÷ EBIT · DFL = EBIT ÷ (EBIT − Interest) · DTL = DOL × DFL",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_leverageDegrees_revenue": { "message": "Net revenue", "description": "Label of an input field." },
-    "field_leverageDegrees_variableCosts": { "message": "Variable costs", "description": "Label of an input field." },
-    "field_leverageDegrees_fixedCosts": { "message": "Fixed costs", "description": "Label of an input field." },
+    "field_leverageDegrees_revenue": {
+        "message": "Net revenue",
+        "description": "Label of an input field."
+    },
+    "field_leverageDegrees_variableCosts": {
+        "message": "Variable costs",
+        "description": "Label of an input field."
+    },
+    "field_leverageDegrees_fixedCosts": {
+        "message": "Fixed costs",
+        "description": "Label of an input field."
+    },
     "field_leverageDegrees_interestExpense": {
         "message": "Interest expense",
         "description": "Label of an input field."
@@ -759,8 +1405,14 @@
         "message": "Financial leverage (DFL)",
         "description": "Label of a result."
     },
-    "out_leverageDegrees_combinedLeverage": { "message": "Total leverage (DTL)", "description": "Label of a result." },
-    "out_leverageDegrees_ebit": { "message": "EBIT (operating profit)", "description": "Label of a result." },
+    "out_leverageDegrees_combinedLeverage": {
+        "message": "Total leverage (DTL)",
+        "description": "Label of a result."
+    },
+    "out_leverageDegrees_ebit": {
+        "message": "EBIT (operating profit)",
+        "description": "Label of a result."
+    },
     "calc_depreciation_name": {
         "message": "Depreciation schedule",
         "description": "Name of the calculator in the list."
@@ -773,15 +1425,42 @@
         "message": "Straight line = (Cost − Salvage) ÷ Life · Declining = Book value × 2 ÷ Life · Sum of digits = (Cost − Salvage) × Remaining life ÷ Σ years",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_depreciation_cost": { "message": "Cost of the asset", "description": "Label of an input field." },
-    "field_depreciation_salvage": { "message": "Salvage value", "description": "Label of an input field." },
-    "field_depreciation_lifeYears": { "message": "Useful life (years)", "description": "Label of an input field." },
-    "field_depreciation_method": { "message": "Method", "description": "Label of an input field." },
-    "field_depreciation_year": { "message": "Year to show", "description": "Label of an input field." },
-    "out_depreciation_charge": { "message": "Depreciation in the year", "description": "Label of a result." },
-    "out_depreciation_accumulated": { "message": "Accumulated depreciation", "description": "Label of a result." },
-    "out_depreciation_bookValue": { "message": "Book value", "description": "Label of a result." },
-    "choice_depreciation_method_1": { "message": "Straight line", "description": "Option of a drop-down list." },
+    "field_depreciation_cost": {
+        "message": "Cost of the asset",
+        "description": "Label of an input field."
+    },
+    "field_depreciation_salvage": {
+        "message": "Salvage value",
+        "description": "Label of an input field."
+    },
+    "field_depreciation_lifeYears": {
+        "message": "Useful life (years)",
+        "description": "Label of an input field."
+    },
+    "field_depreciation_method": {
+        "message": "Method",
+        "description": "Label of an input field."
+    },
+    "field_depreciation_year": {
+        "message": "Year to show",
+        "description": "Label of an input field."
+    },
+    "out_depreciation_charge": {
+        "message": "Depreciation in the year",
+        "description": "Label of a result."
+    },
+    "out_depreciation_accumulated": {
+        "message": "Accumulated depreciation",
+        "description": "Label of a result."
+    },
+    "out_depreciation_bookValue": {
+        "message": "Book value",
+        "description": "Label of a result."
+    },
+    "choice_depreciation_method_1": {
+        "message": "Straight line",
+        "description": "Option of a drop-down list."
+    },
     "choice_depreciation_method_2": {
         "message": "Double declining balance",
         "description": "Option of a drop-down list."
@@ -802,19 +1481,58 @@
         "message": "Ke = Rf + β × ERP · WACC = E ÷ (D + E) × Ke + D ÷ (D + E) × Kd × (1 − tax)",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_wacc_equityValue": { "message": "Equity value", "description": "Label of an input field." },
-    "field_wacc_debtValue": { "message": "Debt value", "description": "Label of an input field." },
-    "field_wacc_riskFree": { "message": "Risk-free rate", "description": "Label of an input field." },
-    "field_wacc_beta": { "message": "Beta", "description": "Label of an input field." },
-    "field_wacc_marketPremium": { "message": "Equity risk premium", "description": "Label of an input field." },
-    "field_wacc_costOfDebt": { "message": "Cost of debt (pre-tax)", "description": "Label of an input field." },
-    "field_wacc_taxRate": { "message": "Income tax rate", "description": "Label of an input field." },
-    "out_wacc_wacc": { "message": "WACC", "description": "Label of a result." },
-    "out_wacc_costOfEquity": { "message": "Cost of equity (Ke)", "description": "Label of a result." },
-    "out_wacc_afterTaxCostOfDebt": { "message": "Cost of debt after tax (Kd)", "description": "Label of a result." },
-    "out_wacc_equityWeight": { "message": "Equity weight", "description": "Label of a result." },
-    "out_wacc_debtWeight": { "message": "Debt weight", "description": "Label of a result." },
-    "calc_eva_name": { "message": "Economic value added (EVA)", "description": "Name of the calculator in the list." },
+    "field_wacc_equityValue": {
+        "message": "Equity value",
+        "description": "Label of an input field."
+    },
+    "field_wacc_debtValue": {
+        "message": "Debt value",
+        "description": "Label of an input field."
+    },
+    "field_wacc_riskFree": {
+        "message": "Risk-free rate",
+        "description": "Label of an input field."
+    },
+    "field_wacc_beta": {
+        "message": "Beta",
+        "description": "Label of an input field."
+    },
+    "field_wacc_marketPremium": {
+        "message": "Equity risk premium",
+        "description": "Label of an input field."
+    },
+    "field_wacc_costOfDebt": {
+        "message": "Cost of debt (pre-tax)",
+        "description": "Label of an input field."
+    },
+    "field_wacc_taxRate": {
+        "message": "Income tax rate",
+        "description": "Label of an input field."
+    },
+    "out_wacc_wacc": {
+        "message": "WACC",
+        "description": "Label of a result."
+    },
+    "out_wacc_costOfEquity": {
+        "message": "Cost of equity (Ke)",
+        "description": "Label of a result."
+    },
+    "out_wacc_afterTaxCostOfDebt": {
+        "message": "Cost of debt after tax (Kd)",
+        "description": "Label of a result."
+    },
+    "out_wacc_equityWeight": {
+        "message": "Equity weight",
+        "description": "Label of a result."
+    },
+    "out_wacc_debtWeight": {
+        "message": "Debt weight",
+        "description": "Label of a result."
+    },
+    "calc_eva_name": {
+        "message": "Economic value added (EVA)",
+        "description": "Name of the calculator in the list."
+    },
     "calc_eva_desc": {
         "message": "Whether the operation earns more than the cost of the capital invested in it.",
         "description": "One-sentence explanation shown under the calculator selector."
@@ -823,15 +1541,42 @@
         "message": "EVA = NOPAT − WACC × Invested capital · NOPAT = EBIT × (1 − tax) · ROIC = NOPAT ÷ Invested capital",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_eva_ebit": { "message": "EBIT (operating profit)", "description": "Label of an input field." },
-    "field_eva_taxRate": { "message": "Income tax rate", "description": "Label of an input field." },
-    "field_eva_investedCapital": { "message": "Invested capital", "description": "Label of an input field." },
-    "field_eva_wacc": { "message": "Cost of capital (WACC)", "description": "Label of an input field." },
-    "out_eva_eva": { "message": "Economic value added (EVA)", "description": "Label of a result." },
-    "out_eva_nopat": { "message": "NOPAT", "description": "Label of a result." },
-    "out_eva_roic": { "message": "Return on invested capital (ROIC)", "description": "Label of a result." },
-    "out_eva_spread": { "message": "Spread (ROIC − WACC)", "description": "Label of a result." },
-    "out_eva_capitalCharge": { "message": "Capital charge", "description": "Label of a result." },
+    "field_eva_ebit": {
+        "message": "EBIT (operating profit)",
+        "description": "Label of an input field."
+    },
+    "field_eva_taxRate": {
+        "message": "Income tax rate",
+        "description": "Label of an input field."
+    },
+    "field_eva_investedCapital": {
+        "message": "Invested capital",
+        "description": "Label of an input field."
+    },
+    "field_eva_wacc": {
+        "message": "Cost of capital (WACC)",
+        "description": "Label of an input field."
+    },
+    "out_eva_eva": {
+        "message": "Economic value added (EVA)",
+        "description": "Label of a result."
+    },
+    "out_eva_nopat": {
+        "message": "NOPAT",
+        "description": "Label of a result."
+    },
+    "out_eva_roic": {
+        "message": "Return on invested capital (ROIC)",
+        "description": "Label of a result."
+    },
+    "out_eva_spread": {
+        "message": "Spread (ROIC − WACC)",
+        "description": "Label of a result."
+    },
+    "out_eva_capitalCharge": {
+        "message": "Capital charge",
+        "description": "Label of a result."
+    },
     "calc_freeCashFlow_name": {
         "message": "Free cash flow (FCFF and FCFE)",
         "description": "Name of the calculator in the list."
@@ -844,23 +1589,50 @@
         "message": "FCFF = EBIT × (1 − tax) + D&A − CapEx − ΔNWC · FCFE = FCFF − Interest × (1 − tax) + Net borrowing",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_freeCashFlow_ebit": { "message": "EBIT (operating profit)", "description": "Label of an input field." },
-    "field_freeCashFlow_taxRate": { "message": "Income tax rate", "description": "Label of an input field." },
+    "field_freeCashFlow_ebit": {
+        "message": "EBIT (operating profit)",
+        "description": "Label of an input field."
+    },
+    "field_freeCashFlow_taxRate": {
+        "message": "Income tax rate",
+        "description": "Label of an input field."
+    },
     "field_freeCashFlow_depreciation": {
         "message": "Depreciation & amortization",
         "description": "Label of an input field."
     },
-    "field_freeCashFlow_capex": { "message": "Capital expenditure (CapEx)", "description": "Label of an input field." },
+    "field_freeCashFlow_capex": {
+        "message": "Capital expenditure (CapEx)",
+        "description": "Label of an input field."
+    },
     "field_freeCashFlow_changeInWorkingCapital": {
         "message": "Increase in working capital",
         "description": "Label of an input field."
     },
-    "field_freeCashFlow_interestExpense": { "message": "Interest expense", "description": "Label of an input field." },
-    "field_freeCashFlow_netBorrowing": { "message": "Net borrowing", "description": "Label of an input field." },
-    "out_freeCashFlow_fcff": { "message": "Free cash flow to the firm (FCFF)", "description": "Label of a result." },
-    "out_freeCashFlow_fcfe": { "message": "Free cash flow to equity (FCFE)", "description": "Label of a result." },
-    "out_freeCashFlow_nopat": { "message": "NOPAT", "description": "Label of a result." },
-    "calc_bond_name": { "message": "Bond price and duration", "description": "Name of the calculator in the list." },
+    "field_freeCashFlow_interestExpense": {
+        "message": "Interest expense",
+        "description": "Label of an input field."
+    },
+    "field_freeCashFlow_netBorrowing": {
+        "message": "Net borrowing",
+        "description": "Label of an input field."
+    },
+    "out_freeCashFlow_fcff": {
+        "message": "Free cash flow to the firm (FCFF)",
+        "description": "Label of a result."
+    },
+    "out_freeCashFlow_fcfe": {
+        "message": "Free cash flow to equity (FCFE)",
+        "description": "Label of a result."
+    },
+    "out_freeCashFlow_nopat": {
+        "message": "NOPAT",
+        "description": "Label of a result."
+    },
+    "calc_bond_name": {
+        "message": "Bond price and duration",
+        "description": "Name of the calculator in the list."
+    },
     "calc_bond_desc": {
         "message": "Price of a bond that pays coupons, its premium or discount, and how sensitive it is to the yield.",
         "description": "One-sentence explanation shown under the calculator selector."
@@ -869,23 +1641,62 @@
         "message": "Price = Σ Coupon ÷ (1 + y)ᵗ + Face ÷ (1 + y)ⁿ · Modified duration = Macaulay ÷ (1 + y)",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_bond_faceValue": { "message": "Face value", "description": "Label of an input field." },
-    "field_bond_couponRate": { "message": "Coupon rate (per year)", "description": "Label of an input field." },
+    "field_bond_faceValue": {
+        "message": "Face value",
+        "description": "Label of an input field."
+    },
+    "field_bond_couponRate": {
+        "message": "Coupon rate (per year)",
+        "description": "Label of an input field."
+    },
     "field_bond_yieldToMaturity": {
         "message": "Yield to maturity (per year)",
         "description": "Label of an input field."
     },
-    "field_bond_years": { "message": "Years to maturity", "description": "Label of an input field." },
-    "field_bond_frequency": { "message": "Coupons per year", "description": "Label of an input field." },
-    "out_bond_price": { "message": "Bond price", "description": "Label of a result." },
-    "out_bond_premium": { "message": "Premium (+) or discount (−)", "description": "Label of a result." },
-    "out_bond_currentYield": { "message": "Current yield", "description": "Label of a result." },
-    "out_bond_macaulayDuration": { "message": "Macaulay duration (years)", "description": "Label of a result." },
-    "out_bond_modifiedDuration": { "message": "Modified duration (years)", "description": "Label of a result." },
-    "choice_bond_frequency_2": { "message": "Semiannual", "description": "Option of a drop-down list." },
-    "choice_bond_frequency_1": { "message": "Annual", "description": "Option of a drop-down list." },
-    "choice_bond_frequency_4": { "message": "Quarterly", "description": "Option of a drop-down list." },
-    "choice_bond_frequency_12": { "message": "Monthly", "description": "Option of a drop-down list." },
+    "field_bond_years": {
+        "message": "Years to maturity",
+        "description": "Label of an input field."
+    },
+    "field_bond_frequency": {
+        "message": "Coupons per year",
+        "description": "Label of an input field."
+    },
+    "out_bond_price": {
+        "message": "Bond price",
+        "description": "Label of a result."
+    },
+    "out_bond_premium": {
+        "message": "Premium (+) or discount (−)",
+        "description": "Label of a result."
+    },
+    "out_bond_currentYield": {
+        "message": "Current yield",
+        "description": "Label of a result."
+    },
+    "out_bond_macaulayDuration": {
+        "message": "Macaulay duration (years)",
+        "description": "Label of a result."
+    },
+    "out_bond_modifiedDuration": {
+        "message": "Modified duration (years)",
+        "description": "Label of a result."
+    },
+    "choice_bond_frequency_2": {
+        "message": "Semiannual",
+        "description": "Option of a drop-down list."
+    },
+    "choice_bond_frequency_1": {
+        "message": "Annual",
+        "description": "Option of a drop-down list."
+    },
+    "choice_bond_frequency_4": {
+        "message": "Quarterly",
+        "description": "Option of a drop-down list."
+    },
+    "choice_bond_frequency_12": {
+        "message": "Monthly",
+        "description": "Option of a drop-down list."
+    },
     "calc_rates_name": {
         "message": "Interest rate conversion & real rate",
         "description": "Name of the calculator in the list."
@@ -898,18 +1709,54 @@
         "message": "Effective = (1 + nominal ÷ m)ᵐ − 1 · Equivalent = (1 + effective)^(1 ÷ n) − 1 · Real = (1 + effective) ÷ (1 + inflation) − 1",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_rates_nominalRate": { "message": "Nominal rate (per year)", "description": "Label of an input field." },
-    "field_rates_compounding": { "message": "Compounding", "description": "Label of an input field." },
-    "field_rates_inflation": { "message": "Inflation (per year)", "description": "Label of an input field." },
-    "out_rates_effectiveAnnual": { "message": "Effective annual rate", "description": "Label of a result." },
-    "out_rates_monthlyEquivalent": { "message": "Equivalent monthly rate", "description": "Label of a result." },
-    "out_rates_dailyEquivalent": { "message": "Equivalent daily rate (252 days)", "description": "Label of a result." },
-    "out_rates_realRate": { "message": "Real rate (above inflation)", "description": "Label of a result." },
-    "choice_rates_compounding_12": { "message": "Monthly", "description": "Option of a drop-down list." },
-    "choice_rates_compounding_1": { "message": "Yearly", "description": "Option of a drop-down list." },
-    "choice_rates_compounding_2": { "message": "Twice a year", "description": "Option of a drop-down list." },
-    "choice_rates_compounding_4": { "message": "Quarterly", "description": "Option of a drop-down list." },
-    "choice_rates_compounding_365": { "message": "Daily", "description": "Option of a drop-down list." },
+    "field_rates_nominalRate": {
+        "message": "Nominal rate (per year)",
+        "description": "Label of an input field."
+    },
+    "field_rates_compounding": {
+        "message": "Compounding",
+        "description": "Label of an input field."
+    },
+    "field_rates_inflation": {
+        "message": "Inflation (per year)",
+        "description": "Label of an input field."
+    },
+    "out_rates_effectiveAnnual": {
+        "message": "Effective annual rate",
+        "description": "Label of a result."
+    },
+    "out_rates_monthlyEquivalent": {
+        "message": "Equivalent monthly rate",
+        "description": "Label of a result."
+    },
+    "out_rates_dailyEquivalent": {
+        "message": "Equivalent daily rate (252 days)",
+        "description": "Label of a result."
+    },
+    "out_rates_realRate": {
+        "message": "Real rate (above inflation)",
+        "description": "Label of a result."
+    },
+    "choice_rates_compounding_12": {
+        "message": "Monthly",
+        "description": "Option of a drop-down list."
+    },
+    "choice_rates_compounding_1": {
+        "message": "Yearly",
+        "description": "Option of a drop-down list."
+    },
+    "choice_rates_compounding_2": {
+        "message": "Twice a year",
+        "description": "Option of a drop-down list."
+    },
+    "choice_rates_compounding_4": {
+        "message": "Quarterly",
+        "description": "Option of a drop-down list."
+    },
+    "choice_rates_compounding_365": {
+        "message": "Daily",
+        "description": "Option of a drop-down list."
+    },
     "calc_amortization_name": {
         "message": "SAC vs Price (loan amortization)",
         "description": "Name of the calculator in the list."
@@ -922,12 +1769,576 @@
         "message": "Price = P × i ÷ (1 − (1 + i)⁻ⁿ) · SAC = P ÷ n + remaining balance × i, with i = annual rate ÷ 12",
         "description": "Plain-text formula shown under the results. Keep the operators."
     },
-    "field_amortization_principal": { "message": "Loan amount", "description": "Label of an input field." },
-    "field_amortization_annualRate": { "message": "Annual interest rate", "description": "Label of an input field." },
-    "field_amortization_termMonths": { "message": "Term (months)", "description": "Label of an input field." },
-    "out_amortization_pricePayment": { "message": "Price: monthly payment", "description": "Label of a result." },
-    "out_amortization_priceTotalInterest": { "message": "Price: total interest", "description": "Label of a result." },
-    "out_amortization_sacFirstPayment": { "message": "SAC: first payment", "description": "Label of a result." },
-    "out_amortization_sacLastPayment": { "message": "SAC: last payment", "description": "Label of a result." },
-    "out_amortization_sacTotalInterest": { "message": "SAC: total interest", "description": "Label of a result." }
+    "field_amortization_principal": {
+        "message": "Loan amount",
+        "description": "Label of an input field."
+    },
+    "field_amortization_annualRate": {
+        "message": "Annual interest rate",
+        "description": "Label of an input field."
+    },
+    "field_amortization_termMonths": {
+        "message": "Term (months)",
+        "description": "Label of an input field."
+    },
+    "out_amortization_pricePayment": {
+        "message": "Price: monthly payment",
+        "description": "Label of a result."
+    },
+    "out_amortization_priceTotalInterest": {
+        "message": "Price: total interest",
+        "description": "Label of a result."
+    },
+    "out_amortization_sacFirstPayment": {
+        "message": "SAC: first payment",
+        "description": "Label of a result."
+    },
+    "out_amortization_sacLastPayment": {
+        "message": "SAC: last payment",
+        "description": "Label of a result."
+    },
+    "out_amortization_sacTotalInterest": {
+        "message": "SAC: total interest",
+        "description": "Label of a result."
+    },
+    "calc_policyYield_name": {
+        "message": "Deposit at the policy rate",
+        "description": "Name of the calculator in the list."
+    },
+    "calc_policyYield_desc": {
+        "message": "What an investment that pays a share of the central bank's policy rate earns after tax.",
+        "description": "One-sentence explanation shown under the calculator selector."
+    },
+    "calc_policyYield_formula": {
+        "message": "Net profit = amount × ((1 + rate × share + spread)^years − 1) × (1 − tax)",
+        "description": "Plain-text formula shown under the results. Keep the operators."
+    },
+    "field_policyYield_amount": {
+        "message": "Amount invested",
+        "description": "Label of an input field."
+    },
+    "field_policyYield_years": {
+        "message": "Term (years)",
+        "description": "Label of an input field."
+    },
+    "field_policyYield_policyRate": {
+        "message": "Policy rate (per year)",
+        "description": "Label of an input field."
+    },
+    "field_policyYield_percentOfRate": {
+        "message": "Share of the policy rate paid",
+        "description": "Label of an input field."
+    },
+    "field_policyYield_spread": {
+        "message": "Spread over the rate (per year)",
+        "description": "Label of an input field."
+    },
+    "field_policyYield_taxRate": {
+        "message": "Income tax rate",
+        "description": "Label of an input field."
+    },
+    "out_policyYield_netFinal": {
+        "message": "Net amount at the end",
+        "description": "Label of a result."
+    },
+    "out_policyYield_netProfit": {
+        "message": "Net profit",
+        "description": "Label of a result."
+    },
+    "out_policyYield_tax": {
+        "message": "Income tax",
+        "description": "Label of a result."
+    },
+    "out_policyYield_netAnnualRate": {
+        "message": "Net rate per year",
+        "description": "Label of a result."
+    },
+    "calc_currencyVsPolicy_name": {
+        "message": "Dollar vs policy rate",
+        "description": "Name of the calculator in the list."
+    },
+    "calc_currencyVsPolicy_desc": {
+        "message": "Where must the dollar be at the end for holding dollars to beat the policy rate of your currency? Compared gross, before income tax.",
+        "description": "One-sentence explanation shown under the calculator selector."
+    },
+    "calc_currencyVsPolicy_formula": {
+        "message": "Break-even dollar = policy-rate result ÷ dollars held at the end",
+        "description": "Plain-text formula shown under the results. Keep the operators."
+    },
+    "field_currencyVsPolicy_amount": {
+        "message": "Amount invested",
+        "description": "Label of an input field."
+    },
+    "field_currencyVsPolicy_months": {
+        "message": "Term (months)",
+        "description": "Label of an input field."
+    },
+    "field_currencyVsPolicy_spot": {
+        "message": "Dollar today (local currency per US$)",
+        "description": "Label of an input field."
+    },
+    "field_currencyVsPolicy_expected": {
+        "message": "Expected dollar at the end",
+        "description": "Label of an input field."
+    },
+    "field_currencyVsPolicy_policyRate": {
+        "message": "Policy rate (per year)",
+        "description": "Label of an input field."
+    },
+    "field_currencyVsPolicy_usdYield": {
+        "message": "Return on the dollar (per year, in US$)",
+        "description": "Label of an input field."
+    },
+    "out_currencyVsPolicy_breakEvenRate": {
+        "message": "Break-even dollar",
+        "description": "Label of a result."
+    },
+    "out_currencyVsPolicy_requiredChange": {
+        "message": "Required dollar change",
+        "description": "Label of a result."
+    },
+    "out_currencyVsPolicy_localFinal": {
+        "message": "Policy-rate investment at the end",
+        "description": "Label of a result."
+    },
+    "out_currencyVsPolicy_dollarFinal": {
+        "message": "Dollar investment at the end",
+        "description": "Label of a result."
+    },
+    "out_currencyVsPolicy_difference": {
+        "message": "Dollar minus policy rate",
+        "description": "Label of a result."
+    },
+    "calc_realReturn_name": {
+        "message": "Real return (CDI and IPCA)",
+        "description": "Name of the calculator in the list."
+    },
+    "calc_realReturn_desc": {
+        "message": "Takes inflation out of a fixed-income yield: what an investment that pays a share of the CDI really earns above the IPCA.",
+        "description": "One-sentence explanation shown under the calculator selector."
+    },
+    "calc_realReturn_formula": {
+        "message": "Real rate = (1 + net rate) ÷ (1 + IPCA) − 1",
+        "description": "Plain-text formula shown under the results. Keep the operators."
+    },
+    "field_realReturn_amount": {
+        "message": "Amount invested",
+        "description": "Label of an input field."
+    },
+    "field_realReturn_months": {
+        "message": "Term (months)",
+        "description": "Label of an input field."
+    },
+    "field_realReturn_cdi": {
+        "message": "CDI rate (per year)",
+        "description": "Label of an input field."
+    },
+    "field_realReturn_percentOfRate": {
+        "message": "Share of the CDI paid",
+        "description": "Label of an input field."
+    },
+    "field_realReturn_ipca": {
+        "message": "IPCA inflation (last 12 months)",
+        "description": "Label of an input field."
+    },
+    "field_realReturn_taxTreatment": {
+        "message": "Income tax",
+        "description": "Label of an input field."
+    },
+    "out_realReturn_realAnnualRate": {
+        "message": "Real rate per year (above inflation)",
+        "description": "Label of a result."
+    },
+    "out_realReturn_netFinal": {
+        "message": "Net amount at the end",
+        "description": "Label of a result."
+    },
+    "out_realReturn_realFinal": {
+        "message": "Net amount in today's money",
+        "description": "Label of a result."
+    },
+    "out_realReturn_netAnnualRate": {
+        "message": "Net rate per year",
+        "description": "Label of a result."
+    },
+    "out_realReturn_taxRate": {
+        "message": "Income tax rate",
+        "description": "Label of a result."
+    },
+    "choice_realReturn_taxTreatment_1": {
+        "message": "Regressive table (CDB, Treasury)",
+        "description": "Option of a drop-down list."
+    },
+    "choice_realReturn_taxTreatment_0": {
+        "message": "Tax-exempt (LCI, LCA)",
+        "description": "Option of a drop-down list."
+    },
+    "calc_priceFormation_name": {
+        "message": "Selling price with taxes and commission",
+        "description": "Name of the calculator in the list."
+    },
+    "calc_priceFormation_desc": {
+        "message": "The price that covers the cost, the taxes and commission charged on the sale, other expenses and the margin you want.",
+        "description": "One-sentence explanation shown under the calculator selector."
+    },
+    "calc_priceFormation_formula": {
+        "message": "Price = cost ÷ (1 − taxes − commission − expenses − margin)",
+        "description": "Plain-text formula shown under the results. Keep the operators."
+    },
+    "field_priceFormation_cost": {
+        "message": "Unit cost",
+        "description": "Label of an input field."
+    },
+    "field_priceFormation_salesTaxes": {
+        "message": "Taxes on the sale price",
+        "description": "Label of an input field."
+    },
+    "field_priceFormation_commission": {
+        "message": "Commission on the sale price",
+        "description": "Label of an input field."
+    },
+    "field_priceFormation_otherExpenses": {
+        "message": "Other expenses on the sale price",
+        "description": "Label of an input field."
+    },
+    "field_priceFormation_margin": {
+        "message": "Desired margin",
+        "description": "Label of an input field."
+    },
+    "out_priceFormation_price": {
+        "message": "Selling price",
+        "description": "Label of a result."
+    },
+    "out_priceFormation_profit": {
+        "message": "Profit per unit",
+        "description": "Label of a result."
+    },
+    "out_priceFormation_markupMultiplier": {
+        "message": "Markup multiplier",
+        "description": "Label of a result."
+    },
+    "out_priceFormation_deductions": {
+        "message": "Total taken from the price",
+        "description": "Label of a result."
+    },
+    "calc_employerCost_name": {
+        "message": "Employee cost (CLT)",
+        "description": "Name of the calculator in the list."
+    },
+    "calc_employerCost_desc": {
+        "message": "What an employee under Brazil's CLT really costs the company each month: salary, 13th salary, vacation, social charges and benefits.",
+        "description": "One-sentence explanation shown under the calculator selector."
+    },
+    "calc_employerCost_formula": {
+        "message": "Cost = salary × (1 + 13th + vacation) × (1 + charges) + benefits",
+        "description": "Plain-text formula shown under the results. Keep the operators."
+    },
+    "field_employerCost_salary": {
+        "message": "Gross monthly salary",
+        "description": "Label of an input field."
+    },
+    "field_employerCost_benefits": {
+        "message": "Monthly benefits",
+        "description": "Label of an input field."
+    },
+    "field_employerCost_inss": {
+        "message": "Employer INSS",
+        "description": "Label of an input field."
+    },
+    "field_employerCost_rat": {
+        "message": "RAT (work accident insurance)",
+        "description": "Label of an input field."
+    },
+    "field_employerCost_thirdParties": {
+        "message": "Third-party contributions (Sistema S)",
+        "description": "Label of an input field."
+    },
+    "field_employerCost_fgts": {
+        "message": "FGTS",
+        "description": "Label of an input field."
+    },
+    "out_employerCost_monthlyCost": {
+        "message": "Monthly cost to the company",
+        "description": "Label of a result."
+    },
+    "out_employerCost_annualCost": {
+        "message": "Annual cost",
+        "description": "Label of a result."
+    },
+    "out_employerCost_costMultiplier": {
+        "message": "Cost as a multiple of the salary",
+        "description": "Label of a result."
+    },
+    "out_employerCost_chargesAndProvisions": {
+        "message": "Charges and provisions per month",
+        "description": "Label of a result."
+    },
+    "calc_simplesNacional_name": {
+        "message": "Simples Nacional tax",
+        "description": "Name of the calculator in the list."
+    },
+    "calc_simplesNacional_desc": {
+        "message": "The tax of a small Brazilian company under the Simples Nacional, by annex and revenue band. Uses the tables of Complementary Law 123/2006, so check the current law; above R$ 3.6 million, ICMS and ISS are paid apart.",
+        "description": "One-sentence explanation shown under the calculator selector."
+    },
+    "calc_simplesNacional_formula": {
+        "message": "Effective rate = (RBT12 × nominal rate − deduction) ÷ RBT12",
+        "description": "Plain-text formula shown under the results. Keep the operators."
+    },
+    "field_simplesNacional_revenue12Months": {
+        "message": "Revenue of the last 12 months (RBT12)",
+        "description": "Label of an input field."
+    },
+    "field_simplesNacional_monthlyRevenue": {
+        "message": "Revenue of the month",
+        "description": "Label of an input field."
+    },
+    "field_simplesNacional_annex": {
+        "message": "Annex",
+        "description": "Label of an input field."
+    },
+    "out_simplesNacional_monthlyTax": {
+        "message": "Tax of the month",
+        "description": "Label of a result."
+    },
+    "out_simplesNacional_effectiveRate": {
+        "message": "Effective rate",
+        "description": "Label of a result."
+    },
+    "out_simplesNacional_nominalRate": {
+        "message": "Nominal rate of the band",
+        "description": "Label of a result."
+    },
+    "out_simplesNacional_band": {
+        "message": "Revenue band",
+        "description": "Label of a result."
+    },
+    "choice_simplesNacional_annex_1": {
+        "message": "Annex I – Commerce",
+        "description": "Option of a drop-down list."
+    },
+    "choice_simplesNacional_annex_2": {
+        "message": "Annex II – Industry",
+        "description": "Option of a drop-down list."
+    },
+    "choice_simplesNacional_annex_3": {
+        "message": "Annex III – Services",
+        "description": "Option of a drop-down list."
+    },
+    "choice_simplesNacional_annex_4": {
+        "message": "Annex IV – Services (payroll charged apart)",
+        "description": "Option of a drop-down list."
+    },
+    "choice_simplesNacional_annex_5": {
+        "message": "Annex V – Services (intellectual)",
+        "description": "Option of a drop-down list."
+    },
+    "group_rates": {
+        "message": "Policy rate & exchange rate",
+        "description": "Heading of a group of calculators."
+    },
+    "group_brazil": {
+        "message": "Brazil: payroll & taxes",
+        "description": "Heading of a group of calculators."
+    },
+    "col_period": {
+        "message": "Period",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_payment": {
+        "message": "Payment",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_interest": {
+        "message": "Interest",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_principal": {
+        "message": "Principal",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_balance": {
+        "message": "Balance",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_pricePayment": {
+        "message": "Price payment",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_priceBalance": {
+        "message": "Price balance",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_sacPayment": {
+        "message": "SAC payment",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_sacBalance": {
+        "message": "SAC balance",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_year": {
+        "message": "Year",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_charge": {
+        "message": "Depreciation",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_accumulated": {
+        "message": "Accumulated",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_bookValue": {
+        "message": "Book value",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_cashFlow": {
+        "message": "Cash flow",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_presentValue": {
+        "message": "Present value",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_cumulative": {
+        "message": "Cumulative",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_cumulativePresent": {
+        "message": "Cumulative (discounted)",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_deposited": {
+        "message": "Deposited",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "col_interestEarned": {
+        "message": "Interest earned",
+        "description": "Heading of a column of a table that lists a result period by period."
+    },
+    "detailsOpen": {
+        "message": "More",
+        "description": "Button that opens the schedule, what-if and scenarios view."
+    },
+    "detailsOpenTitle": {
+        "message": "Schedule, what-if analysis and saved scenarios",
+        "description": "Tooltip of the button that opens the details view."
+    },
+    "tabSchedule": {
+        "message": "Schedule",
+        "description": "Tab: the result spelled out period by period."
+    },
+    "tabSensitivity": {
+        "message": "What-if",
+        "description": "Tab: how a result changes when one input changes."
+    },
+    "tabScenarios": {
+        "message": "Scenarios",
+        "description": "Tab: saved sets of inputs, compared side by side."
+    },
+    "exportCsv": {
+        "message": "Export CSV",
+        "description": "Button that downloads a table as a CSV file for a spreadsheet."
+    },
+    "statusCsvSaved": {
+        "message": "CSV file created.",
+        "description": "Status after the CSV file was created."
+    },
+    "sensitivityHint": {
+        "message": "Changes one input by 10 % and 20 %, up and down, and shows the result.",
+        "description": "Explains the what-if tab."
+    },
+    "sensVary": {
+        "message": "Input to vary",
+        "description": "Label of the drop-down that picks the input to change."
+    },
+    "sensResult": {
+        "message": "Result",
+        "description": "Label of the drop-down that picks the result to follow, and heading of the result column."
+    },
+    "sensChange": {
+        "message": "Change",
+        "description": "Heading of the column with the change of the input, such as +10 %."
+    },
+    "sensInput": {
+        "message": "Input",
+        "description": "Heading of the column with the changed input."
+    },
+    "sensNone": {
+        "message": "This input is zero, so it cannot be varied.",
+        "description": "Shown when the chosen input is zero."
+    },
+    "scenarioName": {
+        "message": "Scenario name",
+        "description": "Label and placeholder of the field where a scenario is named."
+    },
+    "scenarioSave": {
+        "message": "Save current inputs",
+        "description": "Button that saves the inputs on screen as a scenario."
+    },
+    "scenarioEmpty": {
+        "message": "No saved scenarios for this calculator yet. They stay on this device until you delete them.",
+        "description": "Shown when the calculator has no saved scenarios."
+    },
+    "scenarioLoad": {
+        "message": "Load",
+        "description": "Button that puts a saved scenario back into the form."
+    },
+    "scenarioDelete": {
+        "message": "Delete",
+        "description": "Button that deletes a saved scenario."
+    },
+    "scenarioCurrent": {
+        "message": "Current",
+        "description": "Heading of the column with the inputs on screen, next to the saved scenarios."
+    },
+    "statusScenarioSaved": {
+        "message": "Scenario saved.",
+        "description": "Status after saving a scenario."
+    },
+    "marketNone": {
+        "message": "No central bank feed is available for this currency. Type the values.",
+        "description": "Shown under the fields of a market calculator when the chosen currency has no feed."
+    },
+    "scenarioDefaultName": {
+        "message": "Scenario $NUMBER$",
+        "description": "Name given to a scenario saved without a name.",
+        "placeholders": {
+            "number": {
+                "content": "$1",
+                "example": "2"
+            }
+        }
+    },
+    "scenarioReplaced": {
+        "message": "Saved. Up to $COUNT$ scenarios are kept per calculator, so the oldest one was replaced.",
+        "description": "Status after saving a scenario when the oldest one had to be replaced.",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "6"
+            }
+        }
+    },
+    "marketPolicy": {
+        "message": "Policy rate $RATE$",
+        "description": "Part of the line that describes the downloaded rates.",
+        "placeholders": {
+            "rate": {
+                "content": "$1",
+                "example": "13.75%"
+            }
+        }
+    },
+    "marketDollar": {
+        "message": "Dollar $RATE$",
+        "description": "Part of the line that describes the downloaded rates: the price of one US dollar.",
+        "placeholders": {
+            "rate": {
+                "content": "$1",
+                "example": "R$ 5.7851"
+            }
+        }
+    }
 }
