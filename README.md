@@ -3,29 +3,36 @@
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es-ES.md)
 
 A Chrome (Manifest V3) extension, written in TypeScript, with business calculators for return on
-investment, margins and pricing, liquidity, leverage, investment appraisal and financing. Everything is
-computed on your device.
+investment, margins and pricing, liquidity, leverage, investment appraisal, financing and Brazilian payroll
+and taxes. Everything is computed on your device.
 
 ## Features
 
-- **29 calculators in six groups**, each with its formula shown under the results:
+- **35 calculators in eight groups**, each with its formula shown under the results:
 
-    | Group                   | Calculators                                                                                                                                                                                                 |
-    | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-    | Returns                 | ROI · CAGR · ROE & ROA (with the equity multiplier)                                                                                                                                                         |
-    | Profitability & pricing | Margin & markup · Price for a target margin · Break-even point                                                                                                                                              |
-    | Liquidity & solvency    | Current / quick / cash ratios and working capital · Cash conversion cycle · Leverage                                                                                                                        |
-    | Accounting analysis     | Income statement margins · DuPont (3 and 5 steps) · Fleuriet model · Altman Z-score · Operating & financial leverage · Depreciation                                                                         |
-    | Investment & financing  | NPV, IRR, profitability index and (discounted) payback · Future value · Loan payment · WACC (CAPM) · EVA · Free cash flow (FCFF, FCFE) · Bond price & duration · Rate conversion & real rate · SAC vs Price |
-    | Selic & dollar          | Selic-linked fixed income · Savings account vs Selic · Buying dollars · Dollar vs Selic                                                                                                                     |
+    | Group                         | Calculators                                                                                                                                                                                                 |
+    | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+    | Returns                       | ROI · CAGR · ROE & ROA (with the equity multiplier)                                                                                                                                                         |
+    | Profitability & pricing       | Margin & markup · Price for a target margin · Selling price with taxes and commission · Break-even point                                                                                                    |
+    | Liquidity & solvency          | Current / quick / cash ratios and working capital · Cash conversion cycle · Leverage                                                                                                                        |
+    | Accounting analysis           | Income statement margins · DuPont (3 and 5 steps) · Fleuriet model · Altman Z-score · Operating & financial leverage · Depreciation                                                                         |
+    | Investment & financing        | NPV, IRR, profitability index and (discounted) payback · Future value · Loan payment · WACC (CAPM) · EVA · Free cash flow (FCFF, FCFE) · Bond price & duration · Rate conversion & real rate · SAC vs Price |
+    | Policy rate & exchange rate   | Deposit at the policy rate · Dollar vs policy rate, for the currency you chose                                                                                                                              |
+    | Policy rate & dollar (Brazil) | Selic-linked fixed income · Savings account vs Selic · Buying dollars · Dollar vs Selic · Real return (CDI and IPCA)                                                                                        |
+    | Brazil: payroll & taxes       | Employee cost (CLT) · Simples Nacional tax                                                                                                                                                                  |
 
 - **Numbers the way you type them** – `1,234.56`, `1.234,56`, `1 234,56`, `R$ 1.500`, `12,5%` and
   `(300)` for −300 are all understood, and ambiguous cases such as `1.234` are resolved by your browser's
   language (`src/core/parse.ts`).
-- **Selic and dollar rates from the Central Bank of Brazil** (optional, off by default) – turn on _live
-  rates_ and the Selic and dollar fields of the market calculators fill themselves in. Chrome asks you
-  to allow one host, `api.bcb.gov.br`, and the extension then reads two public time series. See
-  [Live rates](#live-rates).
+- **Policy rates and dollar quotes from the central bank of your currency** (optional, off by default) – turn on
+  _live rates_ and the rate fields of the market calculators fill themselves in, from the Central Bank of
+  Brazil, the ECB, the Fed, the Bank of England, the Bank of Canada, the National Bank of Poland and others,
+  with the BIS and the ECB reference rates for the countries whose central bank has no public feed. Chrome
+  asks you to allow only the hosts of the market you use. See [Live rates](#live-rates).
+- **Schedules, what-if analysis and saved scenarios** – the **More** button opens the loan, depreciation,
+  investment and savings result period by period with a chart, shows how a result moves when one input changes by
+  ±10 % and ±20 %, and keeps named scenarios side by side. Tables and comparisons export to CSV for a
+  spreadsheet. See [Schedules, what-if and scenarios](#schedules-what-if-analysis-and-scenarios).
 - **Colour-coded indicators** – results with an accepted reading are shown in red (bad), the normal colour
   (neutral) or green (good), with a small ▼ ● ▲ mark so colour is not the only cue. Hover a value to see how it
   reads, the rule behind it and a legend. See [Indicator ratings](#indicator-ratings).
@@ -40,7 +47,7 @@ computed on your device.
 - **Copy results** – copies the calculator's name, your inputs and the results as plain text.
 - **Example / Reset** – fill a calculator with sample figures to see how it works, or clear it.
 - **Remembers what you typed** (optional, on by default) – kept in browser memory only and erased when
-  Chrome closes. See [Privacy](#privacy).
+  Chrome closes. Scenarios are saved only when you ask, on your device. See [Privacy](#privacy).
 - **Roomy popup** that uses the full 640 × 400 px an extension popup can have.
 - **Localized in 31 languages**, from English and Brazilian Portuguese to Hindi, Arabic (right-to-left),
   Japanese and Hausa. The language follows the browser by default and can be changed in the settings. The
@@ -73,10 +80,18 @@ Then open `chrome://extensions`, enable **Developer mode**, click **Load unpacke
 | `npm run watch`     | Rebuild on change (unminified, inline source maps)             |
 | `npm run typecheck` | Run `tsc --noEmit` in strict mode                              |
 | `npm test`          | Run the unit tests (Vitest)                                    |
+| `npm run test:e2e`  | Build and run the browser tests in Chrome (Playwright)         |
 | `npm run icons`     | Regenerate `public/icons/*.png` (dependency-free generator)    |
 | `npm run check`     | Typecheck, test and build                                      |
 
 After a rebuild, press the reload button on the extension's card in `chrome://extensions`.
+
+The browser tests (`e2e/`) drive the built popup in the Chrome that is installed on the machine, so nothing
+has to be downloaded; set `PW_CHANNEL` to use another channel (`chrome-beta`, `msedge`) or an empty value
+for Playwright's own Chromium. They serve `dist/` with a small stand-in for the `chrome.*` APIs
+(`e2e/stub.js`), check the layout of every calculator in all 31 languages (including right-to-left), and
+exercise live rates by country with the central banks' answers mocked, the schedule, what-if and scenarios
+views and the CSV export.
 
 ### Project layout
 
@@ -85,10 +100,11 @@ public/                 Static files copied to dist/ (manifest, HTML, CSS, icons
 scripts/                Build tooling: build, package, minify, zip, icon generator and manifest locales
 src/locales/            Translations: 31 languages, one JSON file each (en_US is the source)
 src/core/               Pure, DOM-free logic: parser, finance math, Brazilian rules, calculators, validation
-src/shared/             Settings, draft, formatting, i18n helpers, optional Central Bank client
-src/popup/              Popup UI
-docs/                   Chrome Web Store answers and the privacy policy
+src/shared/             Settings, draft, formatting, i18n, central bank feeds and markets, scenarios, CSV
+src/popup/              Popup UI, and the details view (schedule, what-if, scenarios)
+docs/                   Chrome Web Store answers, privacy policy and localization notes
 tests/                  Vitest unit tests for core/, shared/, the locales, the manifest and the build
+e2e/                    Playwright browser tests of the built popup
 ```
 
 ## Design notes
@@ -137,26 +153,68 @@ locales.
 
 ### Live rates
 
-`src/shared/market.ts` is the only code that touches the network. It runs only after the user turns on
-**live rates** and Chrome grants the optional host permission for `https://api.bcb.gov.br/*`.
+`src/shared/market.ts` is the only code that touches the network, using the feeds of `src/shared/sources.ts`
+and the registry of `src/shared/markets.ts`. It runs only after the user turns on **live rates** and Chrome
+grants the optional host permissions of the market in use.
 
-- **What is requested:** two anonymous `GET`s of public time series from the Central Bank's SGS API: the
-  Selic target (series 432, % per year) and the commercial US dollar quote, selling (series 1, R$ per
-  US$), each for the last 30 days. No cookies, no credentials, nothing about the user.
-- **Future-dated values:** the Selic series is published with dates ahead of time (the target decided at
-  a Copom meeting applies from a later date). The requests end today, and `latestUntil` also ignores
-  anything dated after today, then takes the newest remaining observation.
-- **Validation:** a response is accepted only if it is a list of well-formed observations and the values
-  are plausible (a Selic above 0 % and up to 100 %, a dollar above 0 and up to 1,000). Anything else is
-  discarded and shown as a failure, never used.
-- **Cache:** the last good download is kept in `chrome.storage.local` for 15 minutes, and for offline use.
-- **Filling fields:** a field marked with a `source` in `src/core/calculators.ts` (`selic` or `usdBrl`)
-  is filled in when it is empty. The **Use rates** button overwrites the fields. Fields the user has
-  typed in are never changed behind their back.
-- **Turning it off** removes the permission and deletes the downloaded figures. If the permission is
-  revoked in `chrome://extensions`, the setting switches itself off the next time the popup opens.
+- **One market per currency.** The market follows the currency chosen in the settings (the 21 currencies of
+  `MARKETS` have one). The Brazilian calculators always use Brazil, whatever the currency, so a user of the
+  euro can still use them; the other calculators use the policy rate and the dollar quote of their own currency.
+- **The central bank's own feed where there is one:**
 
-### The Selic and dollar calculators
+    | Market         | Policy rate                                                                    | Dollar quote                          |
+    | -------------- | ------------------------------------------------------------------------------ | ------------------------------------- |
+    | Brazil         | BCB: Selic target (SGS 432), and the CDI (4389) and IPCA 12 months (13522)     | BCB: commercial dollar (SGS 1)        |
+    | Euro area      | ECB: deposit facility rate                                                     | ECB: EXR USD/EUR, inverted            |
+    | United States  | New York Fed: effective federal funds rate                                     | (the dollar itself)                   |
+    | United Kingdom | Bank of England: Bank Rate (IUDBEDR)                                           | Bank of England (XUDLUSS), inverted   |
+    | Canada         | Bank of Canada: overnight rate target                                          | Bank of Canada (FXUSDCAD)             |
+    | Poland         | NBP: reference rate (XML)                                                      | NBP: table A mid rate                 |
+    | Russia         | BIS                                                                            | Bank of Russia (daily XML)            |
+    | Ukraine        | none (type it)                                                                 | NBU                                   |
+    | Turkey         | BIS                                                                            | CBTR (`today.xml`)                    |
+    | Other markets  | BIS (`WS_CBPOL`), which republishes the policy rate of dozens of central banks | ECB reference rates, from Frankfurter |
+
+    A currency without a public feed (the Bangladeshi taka, the naira…) has no market, and the fields are typed.
+
+- **Parsers are pure.** Each feed has a URL builder and a parser (`sources.ts`) that read CSV, JSON or XML; the
+  tests feed them answers captured from the real services and every kind of garbage.
+- **Only the hosts of the market in use.** `marketOrigins` gives the permission to request when the user
+  turns live rates on or presses **Fetch rates**; Chrome asks again for another market. `tests/markets.test.ts`
+  fails if the manifest, the content security policy and the registry disagree about the hosts, and
+  `npm run package` fails if the bundled code mentions any other web address.
+- **Future-dated values:** the Selic series is published with dates ahead of time (the target decided at a
+  Copom meeting applies from a later date). The requests end today, and `latestUntil` also ignores anything dated
+  after today, then takes the newest remaining observation.
+- **Validation:** a response is accepted only if it is well formed and the figure is plausible (a policy rate
+  from −5 % to 300 %, a quote above 0, inflation from −50 %). Anything else is discarded, never used. One
+  feed failing leaves its figure empty and keeps the others.
+- **Cache:** the last good download of each market is kept in `chrome.storage.local` for 15 minutes, and for
+  offline use.
+- **Filling fields:** a field marked with a `source` in `src/core/calculators.ts` is filled in when it is empty:
+  `selic`, `usdBrl`, `cdi` and `ipca` from Brazil, `policyRate` and `usdRate` from the chosen currency. The **Use
+  rates** button overwrites the fields. Fields the user has typed in are never changed behind their back.
+- **Turning it off** removes every permission and deletes the downloaded figures. If a permission is revoked in
+  `chrome://extensions`, the bar offers to ask again.
+
+### Schedules, what-if analysis and scenarios
+
+- **Schedules.** A calculator can declare a `schedule` function (`src/core/schedules.ts`) that spells its
+  result out period by period: the payments of a loan (Price table), Price and SAC side by side, the
+  depreciation of every year, the cash flows of an investment with their present values, and the growth of a
+  deposit. Column headings are shared messages (`col_<id>`), a line chart draws one column, and tables longer
+  than 720 rows are not produced.
+- **What-if analysis.** `sensitivity` (`src/core/sensitivity.ts`) recalculates a result with one numeric
+  input at ±10 % and ±20 %, keeping the others fixed; a changed input that the field would not accept gives an
+  empty result instead of a wrong one.
+- **Scenarios.** The inputs of a calculator can be saved under a name (up to six per calculator, in
+  `chrome.storage.local`, as numbers so they do not depend on the language), compared side by side with the
+  current inputs, loaded back or deleted.
+- **CSV.** Schedules and scenario comparisons export as CSV with a byte order mark, semicolons and decimal
+  commas where the language writes them, full-precision numbers, and a leading apostrophe on text that a
+  spreadsheet would run as a formula.
+
+### The Brazilian calculators
 
 They follow Brazilian conventions, simplified for planning (`src/core/brazil.ts`):
 
@@ -172,8 +230,18 @@ They follow Brazilian conventions, simplified for planning (`src/core/brazil.ts`
 - _Buying dollars_ puts the bank's spread on the exchange rate and the IOF on top of the operation, so
   the dollars received are `reais ÷ (rate × (1 + spread) × (1 + IOF))`.
 
-The rates and rules change over time: the tax table, the savings rule and the IOF rates are the user's to
-check. The IOF and the spread are inputs, not defaults.
+- _Real return_ takes the IPCA out of the net yield of a product that pays a share of the CDI.
+- _Employee cost (CLT)_ is `salary × (1 + 13th + vacation) × (1 + charges) + benefits`, with the 13th salary
+  and vacation (plus the constitutional third) spread over the year; the charges (INSS, RAT, third parties,
+  FGTS) are inputs with the usual values as defaults, and benefits carry no charges.
+- _Simples Nacional_ finds the band of the twelve-month revenue in the annex and applies
+  `(RBT12 × nominal rate − deduction) ÷ RBT12` to the month's revenue. The tables are those of Complementary
+  Law 123/2006; the first five bands of every annex join up (a test checks it), and above R$ 3.6 million ICMS
+  and ISS are paid outside the Simples.
+
+The rates and rules change over time: the tax tables, the savings rule and the IOF rates are the user's to
+check. The IOF and the spread are inputs, not defaults. The calculators of the _Policy rate & exchange rate_
+group use the same maths with a flat tax rate and the policy rate of the currency you chose.
 
 ### Accounting models
 
@@ -229,15 +297,19 @@ rule (a price, a payment, a duration) keep the normal colour.
 
 ### Permissions
 
-| Permission                                   | Why                                                                          |
-| -------------------------------------------- | ---------------------------------------------------------------------------- |
-| `storage`                                    | Remember your display options, and hold what you typed in memory only        |
-| `https://api.bcb.gov.br/*` _(optional host)_ | Download the Selic rate and the dollar quote, only if you turn on live rates |
+| Permission                                   | Why                                                                                 |
+| -------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `storage`                                    | Remember your options and scenarios, and hold what you typed in memory only         |
+| Optional hosts: the central bank feeds above | Download policy rates and dollar quotes, only if you turn on live rates, per market |
+
+The optional hosts are `api.bcb.gov.br`, `data-api.ecb.europa.eu`, `markets.newyorkfed.org`,
+`www.bankofengland.co.uk`, `www.bankofcanada.ca`, `api.nbp.pl`, `static.nbp.pl`, `stats.bis.org`, `www.cbr.ru`,
+`bank.gov.ua`, `www.tcmb.gov.tr` and `api.frankfurter.dev`.
 
 No required host permissions, no content scripts and no service worker. The extension has nothing to do
 while the popup is closed. `tests/manifest.test.ts` fails if a permission is added without a matching
 justification in `docs/chrome-web-store.md`, and checks that the content security policy allows
-connections to that one origin and no other. `npm run package` also fails if the bundled code mentions
+connections to those origins and no other. `npm run package` also fails if the bundled code mentions
 any web address outside the origins the manifest allows.
 
 ### Privacy
@@ -245,16 +317,17 @@ any web address outside the origins the manifest allows.
 The figures you type are used to compute the results and are discarded when the popup closes, unless you
 leave **Remember what I typed while the browser is open** on. In that case they live in
 `chrome.storage.session`: browser memory only, never written to disk, erased when Chrome closes, and
-deleted immediately when you turn the option off. Only your display options (currency, decimals, last
-calculator, whether live rates are on) are persisted, through `chrome.storage.sync`, so they follow
-your Chrome profile. The extension makes no network requests unless you turn on live rates, and those
+deleted immediately when you turn the option off. Only your display options (language, currency, decimals,
+last calculator, whether live rates are on) are persisted, through `chrome.storage.sync`, so they follow
+your Chrome profile. Scenarios exist only when you save them, in `chrome.storage.local` (not synced), until
+you delete them. The extension makes no network requests unless you turn on live rates, and those
 requests carry nothing about you. See [`docs/privacy-policy.md`](docs/privacy-policy.md).
 
 ### Not financial advice
 
-The results are mathematical estimates from textbook formulas. Apart from the income tax of the
-Selic-linked calculators, they ignore taxes, fees, inflation and risk, and downloaded rates can be delayed
-or revised. Check important decisions with a qualified professional.
+The results are mathematical estimates from textbook formulas. Apart from the Brazilian income tax of
+fixed income and the Simples Nacional tables, which are those in force when this was written, they ignore
+taxes, fees, inflation and risk, and downloaded rates can be delayed or revised. Check important decisions with a qualified professional.
 
 ### Localization
 
