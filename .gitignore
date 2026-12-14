@@ -3,3 +3,6 @@ dist/
 *.zip
 release/
 docs/chrome-web-store.md
+# Browser test output.
+test-results/
+playwright-report/
