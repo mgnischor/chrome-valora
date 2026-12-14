@@ -21,10 +21,10 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { MANIFEST_KEYS, MANIFEST_LOCALES } from "../scripts/manifest-locales.mjs";
 import { CALCULATORS, GROUPS, getCalculator } from "../src/core/calculators";
-import { CATALOG } from "../src/shared/catalog";
+import { DEFAULT_MESSAGES, LOADERS } from "../src/shared/catalog";
 import { formatMessage, languageTag, setLanguage, t, textDirection } from "../src/shared/i18n";
 import {
     calculatorDescriptionKey,
@@ -35,6 +35,7 @@ import {
     fieldKey,
     groupKey,
     outputKey,
+    scheduleColumnKey,
 } from "../src/shared/labels";
 import { DEFAULT_LOCALE, LOCALES, isLocaleCode, matchLocale } from "../src/shared/locales";
 
@@ -104,6 +105,9 @@ function calculatorKeys(): string[] {
             keys.push(outputKey(calculator.id, output.id));
             for (const category of output.categories ?? []) keys.push(categoryKey(calculator.id, output.id, category));
         }
+        // The headings of a schedule's columns are shared by the calculators that have one.
+        const example = Object.fromEntries(calculator.fields.map((field) => [field.id, field.example]));
+        for (const column of calculator.schedule?.(example)?.columns ?? []) keys.push(scheduleColumnKey(column.id));
     }
     return keys;
 }
@@ -136,8 +140,14 @@ describe("supported languages", () => {
         expect(rtl.sort()).toEqual(["ar", "fa", "ur"]);
     });
 
-    it("is typed so that every language has a catalog entry", () => {
-        expect(Object.keys(CATALOG).sort()).toEqual([...CODES].sort());
+    it("has a loader for every language except the default, which is bundled", () => {
+        expect(Object.keys(LOADERS).sort()).toEqual(TRANSLATED_CODES.slice().sort());
+    });
+
+    it.each(TRANSLATED_CODES)("loads the %s translations on demand and they match the file", async (code) => {
+        const loaded = await LOADERS[code as keyof typeof LOADERS]();
+        expect(Object.keys(loaded).sort()).toEqual(Object.keys(defaults).sort());
+        expect(loaded.extName!.message).toBe(loadLocale(code).extName!.message);
     });
 });
 
@@ -206,7 +216,22 @@ describe("translation files", () => {
         expect(messages.calc_selicYield_name!.message, code).toContain("CDB");
         expect(messages.calc_savings_name!.message.toLowerCase(), code).toContain("poupança");
         expect(messages.field_dollarConversion_iof!.message, code).toContain("IOF");
-        expect(messages.marketRates!.message, code).toContain("Selic");
+        expect(messages.calc_realReturn_name!.message, code).toContain("CDI");
+        expect(messages.calc_realReturn_name!.message, code).toContain("IPCA");
+        expect(messages.calc_simplesNacional_name!.message, code).toContain("Simples Nacional");
+        expect(messages.calc_employerCost_name!.message, code).toContain("CLT");
+        expect(messages.field_employerCost_inss!.message, code).toContain("INSS");
+        expect(messages.field_employerCost_fgts!.message, code).toContain("FGTS");
+        expect(messages.field_employerCost_rat!.message, code).toContain("RAT");
+    });
+
+    it.each(CODES)("%s keeps the placeholder of the market messages", (code) => {
+        const messages = loadLocale(code);
+        expect(messages.marketOff!.message, code).toContain("$BANKS$");
+        expect(messages.marketPolicy!.message, code).toContain("$RATE$");
+        expect(messages.marketDollar!.message, code).toContain("$RATE$");
+        expect(messages.scenarioDefaultName!.message, code).toContain("$NUMBER$");
+        expect(messages.scenarioReplaced!.message, code).toContain("$COUNT$");
     });
 });
 
@@ -319,40 +344,60 @@ describe("formatMessage", () => {
 });
 
 describe("t", () => {
-    afterEach(() => {
-        setLanguage("auto", "en-US");
+    afterEach(async () => {
+        vi.restoreAllMocks();
+        await setLanguage("auto", "en-US");
     });
 
-    it("follows the browser language when the setting is automatic", () => {
-        expect(setLanguage("auto", "pt-BR")).toBe("pt_BR");
+    it("follows the browser language when the setting is automatic", async () => {
+        expect(await setLanguage("auto", "pt-BR")).toBe("pt_BR");
         expect(t("copyResults")).toBe("Copiar resultados");
-        expect(setLanguage("auto", "de-DE")).toBe("de");
+        expect(await setLanguage("auto", "de-DE")).toBe("de");
         expect(t("copyResults")).toBe("Ergebnisse kopieren");
     });
 
-    it("lets an explicit language override the browser", () => {
-        expect(setLanguage("es", "pt-BR")).toBe("es");
+    it("lets an explicit language override the browser", async () => {
+        expect(await setLanguage("es", "pt-BR")).toBe("es");
         expect(t("copyResults")).toBe("Copiar resultados");
     });
 
-    it("ignores a language it does not know and follows the browser instead", () => {
-        expect(setLanguage("klingon", "fr")).toBe("fr");
+    it("ignores a language it does not know and follows the browser instead", async () => {
+        expect(await setLanguage("klingon", "fr")).toBe("fr");
         expect(t("copyResults")).toBe("Copier les résultats");
     });
 
-    it("fills placeholders in the active language", () => {
-        setLanguage("pt_BR", "en");
+    it("fills placeholders in the active language", async () => {
+        await setLanguage("pt_BR", "en");
         expect(t("errorMin", "0")).toBe("Deve ser no mínimo 0.");
         expect(t("errorTooFewEntries", "2")).toBe("Digite pelo menos 2 valor(es).");
     });
 
-    it("reports the tag and the reading direction of the active language", () => {
-        setLanguage("ar", "en");
+    it("reports the tag and the reading direction of the active language", async () => {
+        await setLanguage("ar", "en");
         expect(languageTag()).toBe("ar");
         expect(textDirection()).toBe("rtl");
-        setLanguage("pt_BR", "en");
+        await setLanguage("pt_BR", "en");
         expect(languageTag()).toBe("pt-BR");
         expect(textDirection()).toBe("ltr");
+    });
+
+    it("keeps the last language requested when an earlier load finishes later", async () => {
+        let release!: () => void;
+        const gate = new Promise<void>((resolve) => {
+            release = resolve;
+        });
+        vi.spyOn(LOADERS, "ja").mockImplementation(async () => {
+            await gate;
+            return DEFAULT_MESSAGES;
+        });
+        vi.spyOn(LOADERS, "kn").mockImplementation(async () => DEFAULT_MESSAGES);
+
+        const first = setLanguage("ja", "en");
+        const second = setLanguage("kn", "en");
+        release();
+        await Promise.all([first, second]);
+
+        expect(languageTag()).toBe("kn");
     });
 });
 
