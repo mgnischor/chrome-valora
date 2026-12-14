@@ -431,3 +431,165 @@ describe("field rules protect the formulas from undefined results", () => {
         expect(zero("loan", "termMonths").ok).toBe(false);
     });
 });
+
+describe("policy rate calculators", () => {
+    it("policyYield compounds the share of the policy rate plus the spread, then takes the income tax off the gain", () => {
+        const results = run("policyYield", {
+            amount: 10_000,
+            years: 3,
+            policyRate: 0.05,
+            percentOfRate: 1,
+            spread: 0.005,
+            taxRate: 0.15,
+        });
+        expect(results.netFinal).toBeCloseTo(11_481.0516875, 6);
+        expect(results.netProfit).toBeCloseTo(1_481.0516875, 6);
+        expect(results.tax).toBeCloseTo(261.3620625, 6);
+        expect(results.netAnnualRate).toBeCloseTo(0.04711381803357462, 12);
+    });
+
+    it("policyYield pays a share of the rate, and charges no tax on a loss", () => {
+        const half = run("policyYield", {
+            amount: 1_000,
+            years: 1,
+            policyRate: 0.1,
+            percentOfRate: 0.5,
+            spread: 0,
+            taxRate: 0,
+        });
+        expect(half.netFinal).toBeCloseTo(1_050, 10);
+        const loss = run("policyYield", {
+            amount: 1_000,
+            years: 1,
+            policyRate: 0,
+            percentOfRate: 1,
+            spread: -0.1,
+            taxRate: 0.3,
+        });
+        expect(loss.netProfit).toBeCloseTo(-100, 10);
+        expect(loss.tax).toBe(0);
+    });
+
+    it("policyYield has no result when the yearly rate is -100 % or worse", () => {
+        const results = run("policyYield", {
+            amount: 1_000,
+            years: 2,
+            policyRate: 0,
+            percentOfRate: 1,
+            spread: -1,
+            taxRate: 0,
+        });
+        expect(results.netFinal).toBeNull();
+        expect(results.netAnnualRate).toBeNull();
+    });
+
+    it("currencyVsPolicy finds the dollar at which holding dollars equals the policy rate", () => {
+        const results = run("currencyVsPolicy", {
+            amount: 10_000,
+            months: 12,
+            spot: 5,
+            expected: 5.4,
+            policyRate: 0.05,
+            usdYield: 0.045,
+        });
+        expect(results.localFinal).toBeCloseTo(10_500, 8);
+        expect(results.dollarFinal).toBeCloseTo(11_286, 8);
+        expect(results.difference).toBeCloseTo(786, 8);
+        expect(results.breakEvenRate).toBeCloseTo(5.023923444976076, 10);
+        expect(results.requiredChange).toBeCloseTo(0.004784688995215225, 12);
+    });
+
+    it("currencyVsPolicy is even when the dollar ends at the break-even rate", () => {
+        const base = { amount: 10_000, months: 12, spot: 5, policyRate: 0.05, usdYield: 0.045 };
+        const { breakEvenRate } = run("currencyVsPolicy", { ...base, expected: 5 });
+        const even = run("currencyVsPolicy", { ...base, expected: breakEvenRate! });
+        expect(even.difference).toBeCloseTo(0, 6);
+    });
+});
+
+describe("realReturn", () => {
+    const base = { amount: 10_000, months: 12, cdi: 0.1365, percentOfRate: 1.05, ipca: 0.0463, taxTreatment: 1 };
+
+    it("takes inflation out of the net yield of a CDI-linked investment", () => {
+        const results = run("realReturn", base);
+        expect(results.taxRate).toBe(0.175);
+        expect(results.netFinal).toBeCloseTo(11_186.286540015315, 6);
+        expect(results.netAnnualRate).toBeCloseTo(0.11862865400153155, 12);
+        expect(results.realAnnualRate).toBeCloseTo(0.06912802638013149, 12);
+        expect(results.realFinal).toBeCloseTo(10_691.280263801315, 6);
+    });
+
+    it("is negative when inflation outruns the yield, and taxes nothing in a tax-exempt product", () => {
+        const exempt = run("realReturn", { ...base, taxTreatment: 0, ipca: 0.2 });
+        expect(exempt.taxRate).toBe(0);
+        expect(exempt.realAnnualRate).toBeLessThan(0);
+    });
+});
+
+describe("priceFormation", () => {
+    it("sets a price that leaves the margin after taxes, commission and other expenses", () => {
+        const results = run("priceFormation", {
+            cost: 60,
+            salesTaxes: 0.18,
+            commission: 0.05,
+            otherExpenses: 0.07,
+            margin: 0.2,
+        });
+        expect(results.price).toBeCloseTo(120, 10);
+        expect(results.profit).toBeCloseTo(24, 10);
+        expect(results.markupMultiplier).toBeCloseTo(2, 10);
+        expect(results.deductions).toBeCloseTo(0.5, 10);
+    });
+
+    it("has no price when the deductions take the whole price or more", () => {
+        for (const margin of [0.5, 0.9]) {
+            const results = run("priceFormation", {
+                cost: 60,
+                salesTaxes: 0.3,
+                commission: 0.1,
+                otherExpenses: 0.1,
+                margin,
+            });
+            expect(results.price).toBeNull();
+            expect(results.profit).toBeNull();
+            expect(results.markupMultiplier).toBeNull();
+        }
+    });
+});
+
+describe("Brazilian payroll and tax calculators", () => {
+    it("employerCost adds the 13th salary, vacation and the charges on them to the salary, then the benefits", () => {
+        const results = run("employerCost", {
+            salary: 5_000,
+            benefits: 800,
+            inss: 0.2,
+            rat: 0.02,
+            thirdParties: 0.058,
+            fgts: 0.08,
+        });
+        expect(results.monthlyCost).toBeCloseTo(8_910.277777777777, 6);
+        expect(results.annualCost).toBeCloseTo(106_923.33333333333, 5);
+        expect(results.costMultiplier).toBeCloseTo(1.7820555555555555, 10);
+        expect(results.chargesAndProvisions).toBeCloseTo(3_110.2777777777774, 6);
+    });
+
+    it("employerCost with no charges still carries the 13th salary and vacation", () => {
+        const results = run("employerCost", { salary: 1_200, benefits: 0, inss: 0, rat: 0, thirdParties: 0, fgts: 0 });
+        expect(results.monthlyCost).toBeCloseTo(1_200 * (1 + 1 / 12 + 1 / 9), 8);
+    });
+
+    it("simplesNacional applies the effective rate of the band to the month's revenue", () => {
+        const results = run("simplesNacional", { revenue12Months: 900_000, monthlyRevenue: 80_000, annex: 1 });
+        expect(results.band).toBe(4);
+        expect(results.nominalRate).toBeCloseTo(0.107, 12);
+        expect(results.effectiveRate).toBeCloseTo(0.082, 12);
+        expect(results.monthlyTax).toBeCloseTo(6_560, 8);
+    });
+
+    it("simplesNacional rejects revenue above the ceiling of the regime", () => {
+        const field = getCalculator("simplesNacional").fields.find((candidate) => candidate.id === "revenue12Months")!;
+        expect(readField(field, "4800000", ".").ok).toBe(true);
+        expect(readField(field, "4800001", ".").ok).toBe(false);
+        expect(readField(field, "0", ".").ok).toBe(false);
+    });
+});
