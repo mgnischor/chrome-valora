@@ -114,3 +114,97 @@ export function breakEvenPercentOfRate(selic: number, months: number, netFactor:
     const required = (grossFactor ** (1 / (months * BUSINESS_DAYS_PER_MONTH)) - 1) / dailyRate;
     return Number.isFinite(required) ? required : null;
 }
+
+/** One band of a Simples Nacional annex. */
+export interface SimplesBand {
+    /** Highest twelve-month revenue (RBT12) of the band, in reais. */
+    readonly upTo: number;
+    /** Nominal rate of the band, as a fraction. */
+    readonly rate: number;
+    /** Amount deducted from the revenue taxed at the nominal rate, in reais. */
+    readonly deduction: number;
+}
+
+/** The revenue ceiling of the Simples Nacional regime: R$ 4.8 million over twelve months. */
+export const SIMPLES_REVENUE_LIMIT = 4_800_000;
+
+/** Revenue limits of the six bands that every annex shares. */
+const SIMPLES_LIMITS = [180_000, 360_000, 720_000, 1_800_000, 3_600_000, SIMPLES_REVENUE_LIMIT] as const;
+
+/**
+ * Builds the bands of an annex from its rates and deductions.
+ *
+ * @param rates - Nominal rate of each band, in percent.
+ * @param deductions - Deduction of each band, in reais.
+ * @returns The bands, in increasing order of revenue.
+ */
+function bands(rates: readonly number[], deductions: readonly number[]): readonly SimplesBand[] {
+    return SIMPLES_LIMITS.map((upTo, index) => ({
+        upTo,
+        rate: (rates[index] ?? 0) / 100,
+        deduction: deductions[index] ?? 0,
+    }));
+}
+
+/**
+ * The annexes of the Simples Nacional (Complementary Law 123/2006): I commerce, II industry, III and V services, IV
+ * services with separate payroll contributions. The tables are those in force when this was written; the law is
+ * amended from time to time, so a result is an estimate.
+ */
+export const SIMPLES_ANNEXES: Readonly<Record<number, readonly SimplesBand[]>> = {
+    1: bands([4, 7.3, 9.5, 10.7, 14.3, 19], [0, 5_940, 13_860, 22_500, 87_300, 378_000]),
+    2: bands([4.5, 7.8, 10, 11.2, 14.7, 30], [0, 5_940, 13_860, 22_500, 85_500, 720_000]),
+    3: bands([6, 11.2, 13.5, 16, 21, 33], [0, 9_360, 17_640, 35_640, 125_640, 648_000]),
+    4: bands([4.5, 9, 10.2, 14, 22, 33], [0, 8_100, 12_420, 39_780, 183_780, 828_000]),
+    5: bands([15.5, 18, 19.5, 20.5, 23, 30.5], [0, 4_500, 9_900, 17_100, 62_100, 540_000]),
+};
+
+/** What the Simples Nacional charges at a level of revenue. */
+export interface SimplesRate {
+    /** The band that the twelve-month revenue falls in, starting at 1. */
+    band: number;
+    /** Nominal rate of the band, as a fraction. */
+    nominalRate: number;
+    /** Effective rate, as a fraction: `(RBT12 × nominal − deduction) ÷ RBT12`. */
+    effectiveRate: number;
+}
+
+/**
+ * The Simples Nacional rate of a company.
+ *
+ * @param annex - The annex, 1 to 5.
+ * @param revenue12Months - Revenue of the last twelve months (RBT12), in reais.
+ * @returns The band and the rates, or `null` for an unknown annex, a revenue that is not positive, or one above the
+ * ceiling of the regime.
+ */
+export function simplesRate(annex: number, revenue12Months: number): SimplesRate | null {
+    const table = SIMPLES_ANNEXES[annex];
+    if (!table || !(revenue12Months > 0) || revenue12Months > SIMPLES_REVENUE_LIMIT) return null;
+    const index = table.findIndex((band) => revenue12Months <= band.upTo);
+    const band = table[index];
+    if (!band) return null;
+    return {
+        band: index + 1,
+        nominalRate: band.rate,
+        effectiveRate: (revenue12Months * band.rate - band.deduction) / revenue12Months,
+    };
+}
+
+/** Share of a month's salary set aside for the 13th salary: one twelfth. */
+export const THIRTEENTH_SALARY_SHARE = 1 / 12;
+
+/** Share of a month's salary set aside for vacation pay: one twelfth, plus the constitutional third. */
+export const VACATION_SHARE = (1 / 12) * (4 / 3);
+
+/**
+ * Monthly cost of an employee under the CLT, with the 13th salary and vacation spread over the year.
+ *
+ * @param salary - Gross monthly salary.
+ * @param benefits - Monthly benefits paid on top, which carry no charges.
+ * @param chargeRates - The charges the employer pays on pay, as fractions (INSS, RAT, third parties, FGTS…).
+ * @returns The monthly cost: `salary × (1 + 13th + vacation) × (1 + charges) + benefits`.
+ */
+export function employerMonthlyCost(salary: number, benefits: number, chargeRates: readonly number[]): number {
+    const charges = chargeRates.reduce((total, rate) => total + rate, 0);
+    return salary * (1 + THIRTEENTH_SALARY_SHARE + VACATION_SHARE) * (1 + charges) + benefits;
+}
