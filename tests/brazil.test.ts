@@ -19,7 +19,19 @@
     limitations under the License.
 */
 import { describe, expect, it } from "vitest";
-import { accrualFactor, breakEvenPercentOfRate, calendarDays, incomeTaxRate, savingsFactor } from "../src/core/brazil";
+import {
+    SIMPLES_ANNEXES,
+    SIMPLES_REVENUE_LIMIT,
+    THIRTEENTH_SALARY_SHARE,
+    VACATION_SHARE,
+    accrualFactor,
+    breakEvenPercentOfRate,
+    calendarDays,
+    employerMonthlyCost,
+    incomeTaxRate,
+    savingsFactor,
+    simplesRate,
+} from "../src/core/brazil";
 import { getCalculator } from "../src/core/calculators";
 import { evaluate } from "../src/core/inputs";
 import type { Values } from "../src/core/types";
@@ -226,5 +238,71 @@ describe("market fields", () => {
                 expect(output.currency, `${id}.${output.id}`).toMatch(/^(BRL|USD)$/);
             }
         }
+    });
+});
+
+describe("simplesRate", () => {
+    it("is the nominal rate at the bottom band, where there is no deduction", () => {
+        expect(simplesRate(1, 100_000)).toEqual({ band: 1, nominalRate: 0.04, effectiveRate: 0.04 });
+        expect(simplesRate(1, 180_000)).toEqual({ band: 1, nominalRate: 0.04, effectiveRate: 0.04 });
+    });
+
+    it("moves to the next band just above each limit", () => {
+        expect(simplesRate(1, 180_000.01)?.band).toBe(2);
+        expect(simplesRate(1, 360_000)?.band).toBe(2);
+        expect(simplesRate(1, 360_001)?.band).toBe(3);
+        expect(simplesRate(1, 1_800_000)?.band).toBe(4);
+        expect(simplesRate(1, 1_800_001)?.band).toBe(5);
+        expect(simplesRate(1, 3_600_001)?.band).toBe(6);
+    });
+
+    it("computes the effective rate as (revenue × nominal − deduction) ÷ revenue", () => {
+        expect(simplesRate(1, 900_000)!.effectiveRate).toBeCloseTo((900_000 * 0.107 - 22_500) / 900_000, 12);
+        expect(simplesRate(3, 4_800_000)!.effectiveRate).toBeCloseTo((4_800_000 * 0.33 - 648_000) / 4_800_000, 12);
+        expect(simplesRate(5, 250_000)!.effectiveRate).toBeCloseTo((250_000 * 0.18 - 4_500) / 250_000, 12);
+    });
+
+    it("has tables whose first five bands join up: at each limit both bands give the same effective rate", () => {
+        // A typo in a rate or a deduction breaks this, so it checks the 25 pairs of numbers against each other.
+        for (const annex of [1, 2, 3, 4, 5]) {
+            const bands = SIMPLES_ANNEXES[annex]!;
+            expect(bands).toHaveLength(6);
+            for (let i = 1; i < 5; i += 1) {
+                const limit = bands[i - 1]!.upTo;
+                const below = (limit * bands[i - 1]!.rate - bands[i - 1]!.deduction) / limit;
+                const above = (limit * bands[i]!.rate - bands[i]!.deduction) / limit;
+                expect(above, `annex ${annex}, limit ${limit}`).toBeCloseTo(below, 3);
+            }
+        }
+    });
+
+    it("has a sixth band that does not join up, because above R$ 3.6 million ICMS and ISS are paid outside the Simples", () => {
+        const limit = SIMPLES_ANNEXES[1]![4]!.upTo;
+        expect(simplesRate(1, limit)!.effectiveRate).toBeCloseTo(0.11875, 5);
+        expect(simplesRate(1, limit + 1)!.effectiveRate).toBeLessThan(0.1);
+    });
+
+    it("has no rate for an unknown annex, a revenue of zero or less, or above the ceiling", () => {
+        expect(simplesRate(6, 100_000)).toBeNull();
+        expect(simplesRate(0, 100_000)).toBeNull();
+        expect(simplesRate(1, 0)).toBeNull();
+        expect(simplesRate(1, -5)).toBeNull();
+        expect(simplesRate(1, SIMPLES_REVENUE_LIMIT + 1)).toBeNull();
+        expect(simplesRate(1, SIMPLES_REVENUE_LIMIT)).not.toBeNull();
+    });
+});
+
+describe("employerMonthlyCost", () => {
+    it("is the salary with the 13th and vacation set aside, plus the charges on that, plus the benefits", () => {
+        const provisions = 1 + THIRTEENTH_SALARY_SHARE + VACATION_SHARE;
+        expect(provisions).toBeCloseTo(1.19444444, 6);
+        expect(employerMonthlyCost(5_000, 800, [0.2, 0.02, 0.058, 0.08])).toBeCloseTo(
+            5_000 * provisions * 1.358 + 800,
+            8
+        );
+    });
+
+    it("does not charge anything on the benefits", () => {
+        expect(employerMonthlyCost(0, 500, [0.5])).toBe(500);
     });
 });
