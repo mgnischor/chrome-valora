@@ -24,8 +24,8 @@
  * The default (production) build is what gets packaged and minifies everything:
  * JavaScript with esbuild, and the static files from `./public` (HTML, CSS and
  * the manifest) with `minify.mjs`. The translations from `./src/locales` are
- * bundled into the JavaScript, and the few strings Chrome reads itself are
- * written to `_locales`. `--watch` produces a readable development build with
+ * bundled into the JavaScript as one chunk per language, and the few strings
+ * Chrome reads itself are written to `_locales`. `--watch` produces a readable development build with
  * inline source maps and rebuilds the JavaScript on change.
  */
 import { build, context } from "esbuild";
@@ -49,9 +49,11 @@ const minify = !watch;
 const stripNotes = {
     name: "strip-translator-notes",
     setup(build) {
+        // Emitted as a module with only a default export: the JSON loader would also create one named export per
+        // message key, which would add roughly half again to the size of every language.
         build.onLoad({ filter: /[\\/]src[\\/]locales[\\/][^\\/]+\.json$/ }, async (args) => ({
-            contents: JSON.stringify(stripTranslatorNotes(JSON.parse(await readFile(args.path, "utf8")))),
-            loader: "json",
+            contents: `export default ${JSON.stringify(stripTranslatorNotes(JSON.parse(await readFile(args.path, "utf8"))))}`,
+            loader: "js",
         }));
     },
 };
@@ -62,7 +64,10 @@ const buildOptions = {
     },
     outdir: dist,
     bundle: true,
-    format: "iife",
+    // ES modules with code splitting: every translation file becomes a chunk that is loaded only when its language is used.
+    format: "esm",
+    splitting: true,
+    chunkNames: "chunks/[name]-[hash]",
     target: "chrome116",
     // Keep non-Latin text as UTF-8 instead of \uXXXX escapes, which would triple its size.
     charset: "utf8",
