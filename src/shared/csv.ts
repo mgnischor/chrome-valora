@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: src/shared/csv.ts
     Description: CSV text for the tables the user can export.
@@ -40,8 +40,8 @@ export function csvDelimiter(decimal: DecimalSeparator): ";" | "," {
 /**
  * Writes one cell.
  *
- * Numbers are written in full precision with the language's decimal mark. Text that a spreadsheet would run as a
- * formula (it starts with `=`, `+`, `-`, `@`, a tab or a carriage return) gets a leading apostrophe, and text with a
+ * Integers retain their value. Fractions use 15 significant digits to suppress floating-point noise.
+ * Formula-like text, including after whitespace, gets a leading apostrophe. Text with a
  * delimiter, a quote or a line break is quoted.
  *
  * @param cell - The cell's content.
@@ -52,9 +52,11 @@ export function csvDelimiter(decimal: DecimalSeparator): ";" | "," {
 export function csvCellText(cell: CsvCell, delimiter: string, decimal: DecimalSeparator): string {
     if (cell === null) return "";
     if (typeof cell === "number") {
-        return Number.isFinite(cell) ? String(Number(cell.toPrecision(15))).replace(".", decimal) : "";
+        if (!Number.isFinite(cell)) return "";
+        const value = Number.isInteger(cell) ? cell : Number(cell.toPrecision(15));
+        return String(value).replace(".", decimal);
     }
-    const safe = /^[=+\-@\t\r]/.test(cell) ? `'${cell}` : cell;
+    const safe = /^\s*[=+\-@\t\r\n]/.test(cell) ? `'${cell}` : cell;
     return safe.includes(delimiter) || /["\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
 
