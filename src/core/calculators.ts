@@ -72,6 +72,7 @@ import {
     loanSchedule,
 } from "./schedules";
 import { METRICS } from "./metrics";
+import { STATISTICS } from "./statistics";
 import { employeeInss, monthlyIrrf, overtimePay, takeHomePay, thirteenthPay, vacationPay } from "./payroll";
 import type { Calculator, CategoryRatings, FieldSpec, GroupId, RatingBands, Values } from "./types";
 
@@ -82,6 +83,7 @@ export const GROUPS: readonly GroupId[] = [
     "liquidity",
     "accounting",
     "investment",
+    "statistics",
     "rates",
     "markets",
     "brazil",
@@ -1405,6 +1407,7 @@ export const CALCULATORS = [
     overtime,
     simplesNacional,
     ...METRICS,
+    ...STATISTICS,
 ] as const;
 
 /** The id of a calculator. */
