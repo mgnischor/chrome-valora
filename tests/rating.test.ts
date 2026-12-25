@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: tests/rating.test.ts
     Description: Unit tests for the indicator ratings (bad, neutral, good) and the rules of every rated output.
