@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "প্রকল্পের কৃতিত্ব"
+    },
+    "aboutVersion": {
+        "message": "সংস্করণ $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "নির্মাতা: Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "ওপেন সোর্স, Apache লাইসেন্স 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "সোর্স কোড, সমস্যা ও আপডেট"
+    },
     "extName": {
         "message": "Valora – ব্যবসায়িক ক্যালকুলেটর"
     },
