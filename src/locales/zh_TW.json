@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "專案致謝"
+    },
+    "aboutVersion": {
+        "message": "版本 $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "作者：Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "開放原始碼，Apache 授權條款 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "原始碼、問題回報與更新"
+    },
     "extName": {
         "message": "Valora – 商業計算機"
     },
