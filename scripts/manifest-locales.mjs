@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: scripts/manifest-locales.mjs
     Description: Which translations Chrome itself reads: the manifest strings, in the languages Chrome supports.
