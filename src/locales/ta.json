@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "திட்டப் பங்களிப்பாளர்கள்"
+    },
+    "aboutVersion": {
+        "message": "பதிப்பு $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "உருவாக்கியவர்: Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "திறந்த மூலம், Apache உரிமம் 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "மூலக் குறியீடு, சிக்கல்கள் மற்றும் புதுப்பிப்புகள்"
+    },
     "extName": {
         "message": "Valora – வணிகக் கணிப்பான்"
     },
