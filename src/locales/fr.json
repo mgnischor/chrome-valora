@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "Crédits du projet"
+    },
+    "aboutVersion": {
+        "message": "Version $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "Créé par Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "Open source, licence Apache 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "Code source, tickets et mises à jour"
+    },
     "extName": {
         "message": "Valora – Calculatrice d'entreprise"
     },
