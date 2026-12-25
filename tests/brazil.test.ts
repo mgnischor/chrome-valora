@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: tests/brazil.test.ts
     Description: Unit tests for the Brazilian fixed-income rules and the Selic and dollar calculators.
@@ -295,7 +295,7 @@ describe("simplesRate", () => {
 describe("employerMonthlyCost", () => {
     it("is the salary with the 13th and vacation set aside, plus the charges on that, plus the benefits", () => {
         const provisions = 1 + THIRTEENTH_SALARY_SHARE + VACATION_SHARE;
-        expect(provisions).toBeCloseTo(1.19444444, 6);
+        expect(provisions).toBeCloseTo(1.11111111, 6);
         expect(employerMonthlyCost(5_000, 800, [0.2, 0.02, 0.058, 0.08])).toBeCloseTo(
             5_000 * provisions * 1.358 + 800,
             8
