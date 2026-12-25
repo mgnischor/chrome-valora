@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "عوامل پروژه"
+    },
+    "aboutVersion": {
+        "message": "نسخهٔ $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "سازنده: Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "متن‌باز، مجوز Apache 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "کد منبع، مشکلات و به‌روزرسانی‌ها"
+    },
     "extName": {
         "message": "Valora – ماشین‌حساب کسب‌وکار"
     },
