@@ -105,3 +105,5 @@ The per-language Chrome Web Store listing (long description, screenshots) is not
 yet. The extension name and description of the 26 languages that Chrome supports are generated from the
 catalogs into `_locales` at build time; Punjabi, Urdu, Javanese, Bhojpuri and Hausa show English in Chrome's own
 screens because Chrome has no UI language for them. The extension itself is fully translated.
+
+<!-- Copyright (C) 2026-2027 Miguel Nischor -->
