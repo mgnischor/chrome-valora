@@ -1,3 +1,24 @@
+<!--
+    Valora Chrome Extension
+    Copyright (C) 2026-2027 Miguel Nischor
+
+    File: docs/privacy-policy.md
+    Description: Privacy policy for local storage and optional market data requests.
+    Author: Miguel Nischor <miguel@nischor.com.br>
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+
 # Valora Privacy Policy
 
 **Effective date:** November 18, 2026
@@ -11,6 +32,8 @@ explains what the extension does with your information.
 - Valora **does not collect, transmit, sell or share any personal data**.
 - Everything happens locally in your browser. The extension has no server, no account system, no
   analytics and no tracking. **By default it makes no network requests.**
+- The project credits open locally. Only following the repository link opens GitHub in a separate
+  tab. The link contains no calculator inputs or results.
 - If you turn on the optional **live rates**, it downloads public figures (a policy rate and the US
   dollar quote) from the central bank of the currency you chose. Those requests carry no information
   about you. See [Optional network requests](#optional-network-requests).
@@ -149,5 +172,3 @@ will change.
 ## Contact
 
 Questions about this policy: Miguel Nischor, [miguel@nischor.com.br](mailto:miguel@nischor.com.br).
-
-<!-- Copyright (C) 2026-2027 Miguel Nischor -->
