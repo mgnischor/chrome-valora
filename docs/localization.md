@@ -27,7 +27,10 @@ the README ([Localization](../README.md#localization)).
 
 ## Calculator availability
 
-The 78 general calculators are available in every language. The `markets` and `brazil` groups
+The 93 general calculators, including all 15 statistics calculators, are available in every language.
+English, Brazilian Portuguese and Spanish include full statistics descriptions and field labels.
+Other locales show localized calculator names and use mathematical notation for inputs and results.
+The `markets` and `brazil` groups
 require an explicit `pt_BR` selection or automatic mode with a `pt-BR` browser. Other Portuguese
 regions can share the translation without enabling Brazilian rules. The display currency remains
 independent. All catalogs retain their full set of messages so switching languages preserves
