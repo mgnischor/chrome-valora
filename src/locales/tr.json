@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "Proje ekibi"
+    },
+    "aboutVersion": {
+        "message": "Sürüm $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "Geliştiren: Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "Açık kaynak, Apache Lisansı 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "Kaynak kodu, sorunlar ve güncellemeler"
+    },
     "extName": {
         "message": "Valora – İş Hesaplayıcısı"
     },
