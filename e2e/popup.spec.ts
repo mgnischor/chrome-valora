@@ -118,7 +118,7 @@ test.describe("opening the popup", () => {
             await expect(page.locator("#calculator option")).toHaveCount(count);
             await page.locator("#settings-back").click();
         };
-        await language("pt_BR", 91);
+        await language("pt_BR", 106);
         await openExample(page, "netSalary");
         await page.locator("#field-salary").fill("7234,56");
         await page.locator("#details-open").click();
@@ -126,10 +126,10 @@ test.describe("opening the popup", () => {
         await page.locator("#scenario-name").fill("Salário anterior");
         await page.locator("#scenario-save").click();
         await page.locator("#details-back").click();
-        await language("es", 78);
+        await language("es", 93);
         await expect(page.locator("#calculator")).toHaveValue("roi");
         await expect(page.locator("#field-salary")).toHaveCount(0);
-        await language("pt_BR", 91);
+        await language("pt_BR", 106);
         await page.locator("#calculator").selectOption("netSalary");
         await expect(page.locator("#field-salary")).toHaveValue("7234,56");
         await page.locator("#details-open").click();
@@ -175,8 +175,8 @@ test.describe("every language", () => {
             await expect(page.locator("html")).toHaveAttribute("lang", locale.tag);
             await expect(page.locator("html")).toHaveAttribute("dir", locale.dir);
             const brazil = locale.code === "pt_BR";
-            await expect(page.locator("#calculator option")).toHaveCount(brazil ? 91 : 78);
-            await expect(page.locator("#calculator optgroup")).toHaveCount(brazil ? 8 : 6);
+            await expect(page.locator("#calculator option")).toHaveCount(brazil ? 106 : 93);
+            await expect(page.locator("#calculator optgroup")).toHaveCount(brazil ? 9 : 7);
             await expect(page.locator("#calculator option[value=selicYield]")).toHaveCount(brazil ? 1 : 0);
             await expect(page.locator("#calculator option[value=netSalary]")).toHaveCount(brazil ? 1 : 0);
             await page.locator("#about-open").click();
@@ -281,6 +281,47 @@ test.describe("calculators", () => {
         await expect(page.locator("#headline-value")).toHaveText("R$ 8.344,44");
         await openExample(page, "policyYield");
         await expect(page.locator("#headline-value")).toContainText("€");
+    });
+});
+
+test.describe("statistics", () => {
+    test("summarizes decimal commas and exports sorted frequencies", async ({ page }) => {
+        await open(page, "?lang=pt-BR");
+        await expect(page.locator('#calculator optgroup[label="Estatística"] option')).toHaveCount(15);
+        await page.locator("#calculator").selectOption("summaryStats");
+        await page.locator("#field-x").fill("3,5; 1,5; 1,5; 3,5");
+        await expect(page.locator("#headline-value")).toHaveText("2,5");
+        await page.locator("#details-open").click();
+        await expect(page.locator("#tab-sensitivity")).toBeHidden();
+        await expect(page.locator("#tab-schedule")).toHaveText("Tabela");
+        await expect(page.locator("#schedule-table tbody tr")).toHaveCount(2);
+        const [download] = await Promise.all([page.waitForEvent("download"), page.locator("#schedule-csv").click()]);
+        const csv = await readFile((await download.path())!, "utf8");
+        expect(csv).toContain("1,5;2;0,5;0,5");
+        expect(csv).toContain("3,5;2;0,5;1");
+    });
+
+    test("validates paired series and shows regression residuals", async ({ page }) => {
+        await open(page);
+        await openExample(page, "regression");
+        await expect(page.locator("#headline-value")).toHaveText("5.8");
+        await page.locator("#field-y").fill("10; 20");
+        await expect(page.locator("#field-y")).toHaveAttribute("aria-invalid", "true");
+        await expect(page.locator("#error-y")).toContainText("same length");
+        await page.locator("#field-x").fill("1; 2");
+        await expect(page.locator("#headline-value")).toHaveText("60");
+        await page.locator("#details-open").click();
+        await expect(page.locator("#schedule-table thead")).toContainText("Residual");
+        await expect(page.locator("#schedule-table tbody tr")).toHaveCount(2);
+    });
+
+    test("rejects impossible event counts and preserves small probabilities", async ({ page }) => {
+        await open(page);
+        await openExample(page, "binomial");
+        await page.locator("#field-k").fill("21");
+        await expect(page.locator("#field-k")).toHaveAttribute("aria-invalid", "true");
+        await page.locator("#field-k").fill("20");
+        await expect(page.locator("#headline-value")).toHaveText("3.486784E-11");
     });
 });
 
