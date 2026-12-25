@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "પ્રોજેક્ટ શ્રેય"
+    },
+    "aboutVersion": {
+        "message": "આવૃત્તિ $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "નિર્માતા: Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "ઓપન સોર્સ, Apache લાઇસન્સ 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "સોર્સ કોડ, સમસ્યાઓ અને અપડેટ્સ"
+    },
     "extName": {
         "message": "Valora – બિઝનેસ કેલ્ક્યુલેટર"
     },
