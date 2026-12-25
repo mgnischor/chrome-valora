@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: src/core/accounting.ts
     Description: Accounting and corporate-finance models: Fleuriet, Altman Z-score, depreciation, bonds and amortization.
@@ -22,6 +22,8 @@
  * Models used by the accounting calculators. Like the rest of the core they are pure functions that take and
  * return numbers; the names of the categories they report are in the locale files.
  */
+
+import { loanPayment } from "./finance";
 
 /** Fleuriet structure types, numbered like the Roman numerals I to VI of the model. */
 export type FleurietType = 1 | 2 | 3 | 4 | 5 | 6;
@@ -242,9 +244,8 @@ export interface LoanPlan {
  * @returns The payments and total interest, or `null` when there are no periods.
  */
 export function priceLoanPlan(principal: number, rate: number, periods: number): LoanPlan | null {
-    if (periods <= 0) return null;
-    const payment = rate === 0 ? principal / periods : (principal * rate) / (1 - (1 + rate) ** -periods);
-    if (!Number.isFinite(payment)) return null;
+    const payment = loanPayment(principal, rate, periods);
+    if (payment === null) return null;
     return { firstPayment: payment, lastPayment: payment, totalInterest: payment * periods - principal };
 }
 
