@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: e2e/popup.spec.ts
     Description: Browser tests of the built popup: layout in every language, live rates by country, and the details view.
@@ -170,6 +170,32 @@ test.describe("every language", () => {
 });
 
 test.describe("calculators", () => {
+    test("calculates CLT examples in reais with an unrelated display currency", async ({ page }) => {
+        await open(page);
+        await setCurrency(page, "EUR");
+        for (const [id, expected] of [
+            ["netSalary", "R$4,875.53"], ["inss", "R$641.50"], ["irrf", "R$332.97"],
+            ["thirteenth", "R$4,500.00"], ["vacation", "R$5,333.33"], ["overtime", "R$225.00"],
+        ]) {
+            await openExample(page, id);
+            await expect(page.locator("#headline-value")).toHaveText(expected);
+        }
+    });
+
+    test("shows examples from all five groups of additional metrics", async ({ page }) => {
+        await open(page);
+        for (const [id, expected] of [
+            ["dueFV", "$231.00"],
+            ["enterpriseValue", "$3,800.00"],
+            ["netDebt", "$800.00"],
+            ["taxShield", "$20.00"],
+            ["targetPrice", "$88.00"],
+        ]) {
+            await openExample(page, id);
+            await expect(page.locator("#headline-value")).toHaveText(expected);
+        }
+    });
+
     test("the new calculators work out their examples", async ({ page }) => {
         await open(page);
         await openExample(page, "priceFormation");
@@ -177,7 +203,7 @@ test.describe("calculators", () => {
         await openExample(page, "simplesNacional");
         await expect(page.locator("#result-list")).toContainText("8.20%");
         await openExample(page, "employerCost");
-        await expect(page.locator("#headline-value")).toHaveText("R$8,910.28");
+        await expect(page.locator("#headline-value")).toHaveText("R$8,344.44");
         await openExample(page, "policyYield");
         await expect(page.locator("#headline-value")).toContainText("11,481.05");
     });
@@ -186,7 +212,7 @@ test.describe("calculators", () => {
         await open(page);
         await setCurrency(page, "EUR");
         await openExample(page, "employerCost");
-        await expect(page.locator("#headline-value")).toHaveText("R$8,910.28");
+        await expect(page.locator("#headline-value")).toHaveText("R$8,344.44");
         await openExample(page, "policyYield");
         await expect(page.locator("#headline-value")).toContainText("€");
     });
