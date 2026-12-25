@@ -38,6 +38,8 @@ export type FieldErrorCode =
     | "NOT_ALLOWED"
     | "TOO_FEW_ENTRIES"
     | "TOO_MANY_ENTRIES"
+    | "PAIR_LENGTH"
+    | "ZERO_WEIGHTS"
     | "INVALID_ENTRY";
 
 /** A rejected field. */
@@ -149,6 +151,10 @@ export function readInputs(
         const reading = readField(field, texts[field.id] ?? "", decimal);
         if (reading.ok) values[field.id] = reading.value;
         else errors[field.id] = reading.error;
+    }
+    if (Object.keys(errors).length === 0) {
+        const violation = calculator.validate?.(values);
+        if (violation) errors[violation.field] = violation;
     }
     return Object.keys(errors).length > 0 ? { values: null, errors } : { values, errors };
 }
