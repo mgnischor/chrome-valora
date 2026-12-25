@@ -82,7 +82,9 @@ export function sensitivity(
         const scaled = Number((base * (1 + change)).toPrecision(12));
         const input = field.kind === "integer" ? Math.round(scaled) : scaled;
         if (!withinBounds(field, input)) return { change, input, result: null };
-        const result = calculator.calculate({ ...values, [fieldId]: input })[outputId];
+        const varied = { ...values, [fieldId]: input };
+        if (calculator.validate?.(varied)) return { change, input, result: null };
+        const result = calculator.calculate(varied)[outputId];
         return { change, input, result: typeof result === "number" && Number.isFinite(result) ? result : null };
     });
 }
