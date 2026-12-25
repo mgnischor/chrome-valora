@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: tests/finance.test.ts
     Description: Unit tests for the financial mathematics.
@@ -65,6 +65,13 @@ describe("presentValue and netPresentValue", () => {
 });
 
 describe("internalRateOfReturn", () => {
+    it("does not limit a conventional investment to the mixed-flow search interval", () => {
+        expect(internalRateOfReturn(0.01, [1000])).toBeCloseTo(99999, 7);
+        expect(internalRateOfReturn(10_000, [1])).toBeCloseTo(-0.9999, 12);
+    });
+    it("recognizes a double root at zero without a sign change", () => {
+        expect(internalRateOfReturn(100, [200, -100])).toBe(0);
+    });
     it("finds the rate that makes the NPV zero", () => {
         const flows = [300, 420, 680];
         const irr = internalRateOfReturn(1000, flows)!;
@@ -112,6 +119,10 @@ describe("internalRateOfReturn", () => {
 });
 
 describe("paybackPeriods", () => {
+    it("recognizes full recovery at a discount boundary", () => {
+        expect(paybackPeriods(100, [110], 0.1)).toBe(1);
+        expect(paybackPeriods(100, [109.99], 0.1)).toBeNull();
+    });
     it("interpolates inside the period that recovers the investment", () => {
         expect(paybackPeriods(1000, [400, 400, 400])).toBeCloseTo(2.5, 10);
         expect(paybackPeriods(1000, [1000])).toBe(1);
@@ -206,6 +217,10 @@ describe("loanPayment", () => {
 });
 
 describe("ceilStable", () => {
+    it("keeps meaningful fractional units even on large orders", () => {
+        expect(ceilStable(1_000_000_000_000.25)).toBe(1_000_000_000_001);
+        expect(ceilStable(0.000001)).toBe(1);
+    });
     it("rounds up", () => {
         expect(ceilStable(2.1)).toBe(3);
         expect(ceilStable(0)).toBe(0);
@@ -216,4 +231,9 @@ describe("ceilStable", () => {
         expect(ceilStable(0.1 * 3 * 10)).toBe(3);
         expect(ceilStable(2 / 3 + 1 / 3)).toBe(1);
     });
+});
+
+it("keeps contributions and installments at near-zero rates", () => {
+    expect(loanPayment(1200, 1e-17, 12)).toBeCloseTo(100, 10);
+    expect(futureValue(1000, 1e-17, 10, 50)).toBeCloseTo(1500, 10);
 });
