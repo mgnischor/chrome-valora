@@ -1,0 +1,9 @@
+# Copyright (C) 2026-2027 Miguel Nischor
+version = 1
+
+# Cover all project files, including JSON catalogs, browser manifests and icons.
+[[annotations]]
+path = ["**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026-2027 Miguel Nischor"
+SPDX-License-Identifier = "Apache-2.0"
