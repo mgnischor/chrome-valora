@@ -91,21 +91,21 @@ Open **More → Table** to inspect and export frequencies, regression residuals 
 
 | Calculator | Results | Formulas |
 | --- | --- | --- |
-| Summary and frequencies | Mean · Median · Unique mode · Observations · Sum · Minimum · Maximum · Range | `x̄ = Σx / n · Q₂ = P₅₀ · fᵢ = nᵢ / n · R = max − min` |
-| Variance and standard deviation | Standard deviation (σ) · Variance (σ²) · Sample standard deviation · Sample variance · Coefficient of variation · Median absolute deviation | `S = Σ(x − x̄)² · σ² = S/n · s² = S/(n−1) · CV = σ/x̄ · MAD = P₅₀(∣x − Q₂∣)` |
-| Percentiles, quartiles and outliers | Percentile value · First quartile · Median · Third quartile · Interquartile range · Lower bound · Upper bound · Outliers | `h = 1 + (n−1)p · IQR = Q₃ − Q₁ · [Q₁ − 1.5 IQR, Q₃ + 1.5 IQR]` |
-| Weighted mean | Weighted mean · Sum of weights · Variance (σ²) · Standard deviation (σ) | `μ = Σ(wx) / Σw · σ² = Σ[w(x − μ)²] / Σw` |
-| Geometric, harmonic and quadratic means | Geometric mean · Harmonic mean · Root mean square · Mean | `G = exp[Σ ln(x)/n] · H = n/Σ(1/x) · RMS = √(Σx²/n)` |
-| Skewness and kurtosis | Skewness · Excess kurtosis · Adjusted skewness · Adjusted excess | `z = (x−x̄)/σ · g₁ = Σz³/n · g₂ = Σz⁴/n − 3 · G₁ = g₁√[n(n−1)]/(n−2) · G₂ = (n−1)[(n+1)g₂+6]/[(n−2)(n−3)]` |
-| Correlation and covariance | Pearson correlation · Spearman correlation · Population covariance · Sample covariance · Determination (R²) | `Sxy = Σ(x−x̄)(y−ȳ) · r = Sxy/√(Sxx Syy) · ρ = r(rank X, rank Y)` |
-| Simple linear regression | Predicted Y · Slope · Intercept · Determination (R²) · Sum of squared errors · Root mean squared error | `ŷ = a + bx · b = Sxy/Sxx · a = ȳ−bx̄ · SSE = Σ(y−ŷ)² · RMSE = √(SSE/n)` |
-| Normal distribution and z-score | Z-score · P(X ≤ x) · P(X ≥ x) · Two-tailed probability · Density f(x) | `z = (x−μ)/σ · P(X ≤ x) = Φ(z) · f(x) = exp(−z²/2) / (σ√(2π))` |
-| Binomial distribution | P(X = k) · P(X ≤ k) · P(X ≥ k) · Mean · Variance (σ²) · Standard deviation (σ) | `P(X=k) = C(n,k) pᵏ (1−p)^(n−k) · μ = np · σ² = np(1−p)` |
-| Poisson distribution | P(X = k) · P(X ≤ k) · P(X ≥ k) · Mean · Variance (σ²) · Standard deviation (σ) | `P(X=k) = exp(−λ) λᵏ / k! · μ = σ² = λ` |
-| One-sample t-test and mean interval | Mean · Standard error · Lower bound · Upper bound · t statistic · Degrees of freedom · Two-sided p-value · Critical t | `SE = s/√n · t = (x̄−μ₀)/SE · CI = x̄ ± t* SE · p = 2P(T ≥ ∣t∣)` |
-| Wilson interval for a proportion | Observed proportion · Lower bound · Upper bound · Critical z | `p̂ = k/n · CI = [p̂ + z²/(2n) ± z√(p̂(1−p̂)/n + z²/(4n²))] / (1+z²/n)` |
-| Sample size for a proportion | Required sample size · Unlimited population · Critical z | `n₀ = z²p(1−p)/e² · n = ⌈Nn₀/(N+n₀−1)⌉ · N = 0 → ⌈n₀⌉` |
-| Moving average and exponential smoothing | Moving average · Exponential smoothing | `MAₜ = Σ(xₜ₋ᵢ, i=0…m−1)/m · S₁ = x₁ · Sₜ = αxₜ + (1−α)Sₜ₋₁` |
+| Summary and frequencies | Mean · Median · Unique mode · Observations · Sum · Minimum · Maximum · Range | $`\bar{x}=\frac{\sum x}{n},\quad Q_2=P_{50},\quad f_i=\frac{n_i}{n},\quad R=\max-\min`$ |
+| Variance and standard deviation | Standard deviation (σ) · Variance (σ²) · Sample standard deviation · Sample variance · Coefficient of variation · Median absolute deviation | $`S=\sum(x-\bar{x})^2,\quad \sigma^2=\frac{S}{n},\quad s^2=\frac{S}{n-1},\quad \mathrm{CV}=\frac{\sigma}{\bar{x}},\quad \mathrm{MAD}=P_{50}(\lvert x-Q_2\rvert)`$ |
+| Percentiles, quartiles and outliers | Percentile value · First quartile · Median · Third quartile · Interquartile range · Lower bound · Upper bound · Outliers | $`h=1+(n-1)p,\quad \mathrm{IQR}=Q_3-Q_1,\quad [Q_1-1.5\,\mathrm{IQR},\ Q_3+1.5\,\mathrm{IQR}]`$ |
+| Weighted mean | Weighted mean · Sum of weights · Variance (σ²) · Standard deviation (σ) | $`\mu=\frac{\sum wx}{\sum w},\quad \sigma^2=\frac{\sum w(x-\mu)^2}{\sum w}`$ |
+| Geometric, harmonic and quadratic means | Geometric mean · Harmonic mean · Root mean square · Mean | $`G=\exp\left(\frac{\sum\ln x}{n}\right),\quad H=\frac{n}{\sum(1/x)},\quad \mathrm{RMS}=\sqrt{\frac{\sum x^2}{n}}`$ |
+| Skewness and kurtosis | Skewness · Excess kurtosis · Adjusted skewness · Adjusted excess | $`z=\frac{x-\bar{x}}{\sigma},\quad g_1=\frac{\sum z^3}{n},\quad g_2=\frac{\sum z^4}{n}-3,\quad G_1=\frac{g_1\sqrt{n(n-1)}}{n-2},\quad G_2=\frac{(n-1)[(n+1)g_2+6]}{(n-2)(n-3)}`$ |
+| Correlation and covariance | Pearson correlation · Spearman correlation · Population covariance · Sample covariance · Determination (R²) | $`S_{xy}=\sum(x-\bar{x})(y-\bar{y}),\quad r=\frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}},\quad \rho=r(\operatorname{rank} X,\operatorname{rank} Y)`$ |
+| Simple linear regression | Predicted Y · Slope · Intercept · Determination (R²) · Sum of squared errors · Root mean squared error | $`\hat{y}=a+bx,\quad b=\frac{S_{xy}}{S_{xx}},\quad a=\bar{y}-b\bar{x},\quad \mathrm{SSE}=\sum(y-\hat{y})^2,\quad \mathrm{RMSE}=\sqrt{\frac{\mathrm{SSE}}{n}}`$ |
+| Normal distribution and z-score | Z-score · P(X ≤ x) · P(X ≥ x) · Two-tailed probability · Density f(x) | $`z=\frac{x-\mu}{\sigma},\quad P(X\leq x)=\Phi(z),\quad f(x)=\frac{\exp(-z^2/2)}{\sigma\sqrt{2\pi}}`$ |
+| Binomial distribution | P(X = k) · P(X ≤ k) · P(X ≥ k) · Mean · Variance (σ²) · Standard deviation (σ) | $`P(X=k)=\binom{n}{k}p^k(1-p)^{n-k},\quad \mu=np,\quad \sigma^2=np(1-p)`$ |
+| Poisson distribution | P(X = k) · P(X ≤ k) · P(X ≥ k) · Mean · Variance (σ²) · Standard deviation (σ) | $`P(X=k)=\frac{\exp(-\lambda)\lambda^k}{k!},\quad \mu=\sigma^2=\lambda`$ |
+| One-sample t-test and mean interval | Mean · Standard error · Lower bound · Upper bound · t statistic · Degrees of freedom · Two-sided p-value · Critical t | $`\mathrm{SE}=\frac{s}{\sqrt{n}},\quad t=\frac{\bar{x}-\mu_0}{\mathrm{SE}},\quad \mathrm{CI}=\bar{x}\pm t^*\mathrm{SE},\quad p=2P(T\geq\lvert t\rvert)`$ |
+| Wilson interval for a proportion | Observed proportion · Lower bound · Upper bound · Critical z | $`\hat{p}=\frac{k}{n},\quad \mathrm{CI}=\frac{\hat{p}+z^2/(2n)\pm z\sqrt{\hat{p}(1-\hat{p})/n+z^2/(4n^2)}}{1+z^2/n}`$ |
+| Sample size for a proportion | Required sample size · Unlimited population · Critical z | $`n_0=\frac{z^2p(1-p)}{e^2},\quad n=\left\lceil\frac{Nn_0}{N+n_0-1}\right\rceil,\quad N=0\Rightarrow\lceil n_0\rceil`$ |
+| Moving average and exponential smoothing | Moving average · Exponential smoothing | $`\mathrm{MA}_t=\frac{\sum_{i=0}^{m-1}x_{t-i}}{m},\quad S_1=x_1,\quad S_t=\alpha x_t+(1-\alpha)S_{t-1}`$ |
 
 Population variance divides by n and sample variance by n−1. A mode appears only for a unique repeated maximum frequency. Constant data preclude correlation and t-testing. Regression requires variation in X. Binomial trials are limited to 10,000. Poisson λ and k range from 0 to 10,000. Confidence is capped at 99.99%. Sample size uses a normal approximation with rounding up after finite population correction.
 
@@ -142,76 +142,76 @@ Definitions · [src/core/metrics.ts](src/core/metrics.ts) · [tests/metrics.test
 
 | Calculator | Inputs (A, B, …) | Formula |
 | --- | --- | --- |
-| Simple interest | Initial amount · Annual interest rate · Years | `A × B × C` |
-| Present value of a lump sum | Future value · Annual interest rate · Years | `A ÷ (1 + B)^C` |
-| Present value of end-of-year deposits | Annual payment · Annual interest rate · Years | `A × [1 − (1 + B)^(−C)] ÷ B · B = 0 → A × C` |
-| Present value of start-of-year deposits | Annual payment · Annual interest rate · Years | `A × (1 + B) × [1 − (1 + B)^(−C)] ÷ B · B = 0 → A × C` |
-| Future value of start-of-year deposits | Annual payment · Annual interest rate · Years | `A × (1 + B) × [(1 + B)^C − 1] ÷ B · B = 0 → A × C` |
-| Annual deposit for a savings goal | Future value · Annual interest rate · Years | `A × B ÷ [(1 + B)^C − 1] · B = 0 → A ÷ C` |
-| Annual capital recovery | Initial amount · Annual interest rate · Years | `A × B ÷ [1 − (1 + B)^(−C)] · B = 0 → A ÷ C` |
-| Level perpetuity | Annual payment · Annual interest rate | `A ÷ B` |
-| Growing perpetuity | Annual payment · Annual interest rate · Annual payment growth | `A ÷ (B − C), B > C` |
-| Time to double (years) | Annual interest rate | `ln(2) ÷ ln(1 + A)` |
+| Simple interest | Initial amount · Annual interest rate · Years | $`A \times B \times C`$ |
+| Present value of a lump sum | Future value · Annual interest rate · Years | $`A \div (1 + B)^C`$ |
+| Present value of end-of-year deposits | Annual payment · Annual interest rate · Years | $`A \times [1 - (1 + B)^{-C}] \div B \quad B = 0 \rightarrow A \times C`$ |
+| Present value of start-of-year deposits | Annual payment · Annual interest rate · Years | $`A \times (1 + B) \times [1 - (1 + B)^{-C}] \div B \quad B = 0 \rightarrow A \times C`$ |
+| Future value of start-of-year deposits | Annual payment · Annual interest rate · Years | $`A \times (1 + B) \times [(1 + B)^C - 1] \div B \quad B = 0 \rightarrow A \times C`$ |
+| Annual deposit for a savings goal | Future value · Annual interest rate · Years | $`A \times B \div [(1 + B)^C - 1] \quad B = 0 \rightarrow A \div C`$ |
+| Annual capital recovery | Initial amount · Annual interest rate · Years | $`A \times B \div [1 - (1 + B)^{-C}] \quad B = 0 \rightarrow A \div C`$ |
+| Level perpetuity | Annual payment · Annual interest rate | $`A \div B`$ |
+| Growing perpetuity | Annual payment · Annual interest rate · Annual payment growth | $`A \div (B - C), B > C`$ |
+| Time to double (years) | Annual interest rate | $`\ln(2) \div \ln(1 + A)`$ |
 
 ### Returns
 
 | Calculator | Inputs (A, B, …) | Formula |
 | --- | --- | --- |
-| Enterprise value (EV) | Market capitalization · Financial debt · Cash & equivalents | `A + B − C` |
-| EV / EBITDA | Market capitalization · Financial debt · Cash & equivalents · EBIT · Depreciation & amortization | `(A + B − C) ÷ (D + E)` |
-| EV / Sales | Market capitalization · Financial debt · Cash & equivalents · Net revenue | `(A + B − C) ÷ D` |
-| Price / Earnings | Market capitalization · Net income | `A ÷ B` |
-| Price / Book value | Market capitalization · Shareholders' equity | `A ÷ B` |
-| Price / Sales | Market capitalization · Net revenue | `A ÷ B` |
-| FCFE yield | Free cash flow to equity (FCFE) · Market capitalization | `A ÷ B` |
-| FCFF yield on EV | Free cash flow to the firm (FCFF) · Market capitalization · Financial debt · Cash & equivalents | `A ÷ (B + C − D)` |
-| Residual equity income | Net income · Shareholders' equity · Cost of equity (Ke) | `A − B × C` |
-| Return on capital employed | EBIT · Total assets · Current liabilities | `A ÷ (B − C)` |
+| Enterprise value (EV) | Market capitalization · Financial debt · Cash & equivalents | $`A + B - C`$ |
+| EV / EBITDA | Market capitalization · Financial debt · Cash & equivalents · EBIT · Depreciation & amortization | $`(A + B - C) \div (D + E)`$ |
+| EV / Sales | Market capitalization · Financial debt · Cash & equivalents · Net revenue | $`(A + B - C) \div D`$ |
+| Price / Earnings | Market capitalization · Net income | $`A \div B`$ |
+| Price / Book value | Market capitalization · Shareholders' equity | $`A \div B`$ |
+| Price / Sales | Market capitalization · Net revenue | $`A \div B`$ |
+| FCFE yield | Free cash flow to equity (FCFE) · Market capitalization | $`A \div B`$ |
+| FCFF yield on EV | Free cash flow to the firm (FCFF) · Market capitalization · Financial debt · Cash & equivalents | $`A \div (B + C - D)`$ |
+| Residual equity income | Net income · Shareholders' equity · Cost of equity (Ke) | $`A - B \times C`$ |
+| Return on capital employed | EBIT · Total assets · Current liabilities | $`A \div (B - C)`$ |
 
 ### Liquidity & solvency
 
 | Calculator | Inputs (A, B, …) | Formula |
 | --- | --- | --- |
-| Net debt | Financial debt · Cash & equivalents | `A − B` |
-| Net debt / EBITDA | Financial debt · Cash & equivalents · EBIT · Depreciation & amortization | `(A − B) ÷ (C + D)` |
-| Financial debt / Assets | Financial debt · Total assets | `A ÷ B` |
-| Equity ratio | Shareholders' equity · Total assets | `A ÷ B` |
-| Current share of liabilities | Current liabilities · Total liabilities | `A ÷ B` |
-| Non-current asset coverage | Permanent funds · Non-current assets | `A ÷ B` |
-| Cash / Financial debt | Cash & equivalents · Financial debt | `A ÷ B` |
-| Working capital / Sales | Working capital · Net revenue | `A ÷ B` |
-| Defensive interval (days) | Cash & equivalents · Accounts receivable · Days in the period · Cost of goods sold · Operating expenses | `(A + B) × C ÷ (D + E)` |
-| Cash runway (days) | Cash & equivalents · Days in the period · Operating expenses | `A × B ÷ C` |
+| Net debt | Financial debt · Cash & equivalents | $`A - B`$ |
+| Net debt / EBITDA | Financial debt · Cash & equivalents · EBIT · Depreciation & amortization | $`(A - B) \div (C + D)`$ |
+| Financial debt / Assets | Financial debt · Total assets | $`A \div B`$ |
+| Equity ratio | Shareholders' equity · Total assets | $`A \div B`$ |
+| Current share of liabilities | Current liabilities · Total liabilities | $`A \div B`$ |
+| Non-current asset coverage | Permanent funds · Non-current assets | $`A \div B`$ |
+| Cash / Financial debt | Cash & equivalents · Financial debt | $`A \div B`$ |
+| Working capital / Sales | Working capital · Net revenue | $`A \div B`$ |
+| Defensive interval (days) | Cash & equivalents · Accounts receivable · Days in the period · Cost of goods sold · Operating expenses | $`(A + B) \times C \div (D + E)`$ |
+| Cash runway (days) | Cash & equivalents · Days in the period · Operating expenses | $`A \times B \div C`$ |
 
 ### Accounting analysis
 
 | Calculator | Inputs (A, B, …) | Formula |
 | --- | --- | --- |
-| Receivables turnover | Net revenue · Average receivables | `A ÷ B` |
-| Payables turnover (COGS) | Cost of goods sold · Average payables | `A ÷ B` |
-| Operating cycle (days) | Average inventory · Cost of goods sold · Average receivables · Net revenue · Days in the period | `(A ÷ B + C ÷ D) × E` |
-| Gross margin return on inventory | Net revenue · Cost of goods sold · Average inventory | `(A − B) ÷ C` |
-| Invested capital turnover | Net revenue · Invested capital | `A ÷ B` |
-| Equity turnover | Net revenue · Shareholders' equity | `A ÷ B` |
-| CapEx intensity | Capital expenditure (CapEx) · Net revenue | `A ÷ B` |
-| Net reinvestment rate | Capital expenditure (CapEx) · Depreciation & amortization · Increase in working capital · NOPAT | `(A − B + C) ÷ D` |
-| Retained earnings / Assets | Retained earnings · Total assets | `A ÷ B` |
-| Interest tax shield | Interest expense · Income tax rate | `A × B` |
+| Receivables turnover | Net revenue · Average receivables | $`A \div B`$ |
+| Payables turnover (COGS) | Cost of goods sold · Average payables | $`A \div B`$ |
+| Operating cycle (days) | Average inventory · Cost of goods sold · Average receivables · Net revenue · Days in the period | $`(A \div B + C \div D) \times E`$ |
+| Gross margin return on inventory | Net revenue · Cost of goods sold · Average inventory | $`(A - B) \div C`$ |
+| Invested capital turnover | Net revenue · Invested capital | $`A \div B`$ |
+| Equity turnover | Net revenue · Shareholders' equity | $`A \div B`$ |
+| CapEx intensity | Capital expenditure (CapEx) · Net revenue | $`A \div B`$ |
+| Net reinvestment rate | Capital expenditure (CapEx) · Depreciation & amortization · Increase in working capital · NOPAT | $`(A - B + C) \div D`$ |
+| Retained earnings / Assets | Retained earnings · Total assets | $`A \div B`$ |
+| Interest tax shield | Interest expense · Income tax rate | $`A \times B`$ |
 
 ### Profitability & pricing
 
 | Calculator | Inputs (A, B, …) | Formula |
 | --- | --- | --- |
-| Total contribution margin | Units sold · Selling price · Variable cost per unit | `A × (B − C)` |
-| Operating profit at sales volume | Units sold · Selling price · Variable cost per unit · Fixed costs | `A × (B − C) − D` |
-| Margin of safety | Net revenue · Variable costs · Fixed costs | `1 − C ÷ (A − B)` |
-| Unit price for target profit | Target profit · Fixed costs · Units sold · Variable cost per unit | `(A + B) ÷ C + D` |
-| Maximum cost at target margin | Selling price · Target margin · Commission on the sale price · Taxes on the sale price | `A × (1 − B − C − D)` |
-| Fixed cost budget for target profit | Net revenue · Variable costs · Target profit | `A − B − C` |
-| Sales commission amount | Units sold · Selling price · Commission on the sale price | `A × B × C` |
-| Unit proceeds after taxes and commission | Selling price · Taxes on the sale price · Commission on the sale price | `A × (1 − B − C)` |
-| Unit cost including fixed costs | Variable cost per unit · Fixed costs · Units sold | `A + B ÷ C` |
-| FCFF margin | Free cash flow to the firm (FCFF) · Net revenue | `A ÷ B` |
+| Total contribution margin | Units sold · Selling price · Variable cost per unit | $`A \times (B - C)`$ |
+| Operating profit at sales volume | Units sold · Selling price · Variable cost per unit · Fixed costs | $`A \times (B - C) - D`$ |
+| Margin of safety | Net revenue · Variable costs · Fixed costs | $`1 - C \div (A - B)`$ |
+| Unit price for target profit | Target profit · Fixed costs · Units sold · Variable cost per unit | $`(A + B) \div C + D`$ |
+| Maximum cost at target margin | Selling price · Target margin · Commission on the sale price · Taxes on the sale price | $`A \times (1 - B - C - D)`$ |
+| Fixed cost budget for target profit | Net revenue · Variable costs · Target profit | $`A - B - C`$ |
+| Sales commission amount | Units sold · Selling price · Commission on the sale price | $`A \times B \times C`$ |
+| Unit proceeds after taxes and commission | Selling price · Taxes on the sale price · Commission on the sale price | $`A \times (1 - B - C)`$ |
+| Unit cost including fixed costs | Variable cost per unit · Fixed costs · Units sold | $`A + B \div C`$ |
+| FCFF margin | Free cash flow to the firm (FCFF) · Net revenue | $`A \div B`$ |
 
 ## Install (from source)
 
@@ -379,12 +379,12 @@ They follow Brazilian conventions, simplified for planning (`src/core/brazil.ts`
 - _Dollar vs Selic_ compares both sides before taxes, and finds the dollar quote at which holding dollars
   ties with the Selic. It assumes the dollar investment yields the rate you enter, in dollars.
 - _Buying dollars_ puts the bank's spread on the exchange rate and the IOF on top of the operation, so
-  the dollars received are `reais ÷ (rate × (1 + spread) × (1 + IOF))`.
+  the dollars received are $`\frac{\text{reais}}{\text{rate}\times(1+\text{spread})\times(1+\text{IOF})}`$.
 
 - _Real return_ takes the IPCA out of the net yield of a product that pays a share of the CDI.
-- _Employee cost (CLT)_ uses `salary × (1 + 1/12 + 1/36) × (1 + charges) + benefits`. The 12 salaries cover paid leave. The 13th salary and vacation bonus are spread over the year. Enter applicable charges, which default to zero and exclude benefits in this model.
+- _Employee cost (CLT)_ uses $`\text{salary}\times(1+\frac{1}{12}+\frac{1}{36})\times(1+\text{charges})+\text{benefits}`$. The 12 salaries cover paid leave. The 13th salary and vacation bonus are spread over the year. Enter applicable charges, which default to zero and exclude benefits in this model.
 - _Simples Nacional_ finds the band of the twelve-month revenue in the annex and applies
-  `(RBT12 × nominal rate − deduction) ÷ RBT12` to the month's revenue. The tables are those of Complementary
+  $`\frac{\mathrm{RBT12}\times\text{nominal rate}-\text{deduction}}{\mathrm{RBT12}}`$ to the month's revenue. The tables are those of Complementary
   Law 123/2006; the first five bands of every annex join up (a test checks it), and above R$ 3.6 million ICMS
   and ISS are paid outside the Simples.
 
