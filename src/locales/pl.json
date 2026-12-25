@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "Autorzy projektu"
+    },
+    "aboutVersion": {
+        "message": "Wersja $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "Autor: Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "Otwarte oprogramowanie, licencja Apache 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "Kod źródłowy, zgłoszenia i aktualizacje"
+    },
     "extName": {
         "message": "Valora – kalkulator biznesowy"
     },
