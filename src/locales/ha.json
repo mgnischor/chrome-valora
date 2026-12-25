@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "Masu aikin"
+    },
+    "aboutVersion": {
+        "message": "Sigar $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "Miguel Nischor ne ya ƙirƙira"
+    },
+    "aboutLicense": {
+        "message": "Buɗaɗɗen tushe, Lasisin Apache 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "Lambar tushe, matsaloli da sabuntawa"
+    },
     "extName": {
         "message": "Valora – Lissafin Kasuwanci"
     },
