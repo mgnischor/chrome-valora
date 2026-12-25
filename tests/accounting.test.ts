@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: tests/accounting.test.ts
     Description: Unit tests for the accounting and corporate-finance models and their calculators.
