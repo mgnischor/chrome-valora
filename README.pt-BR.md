@@ -1,3 +1,24 @@
+<!--
+    Valora Chrome Extension
+    Copyright (C) 2026-2027 Miguel Nischor
+
+    File: README.pt-BR.md
+    Description: Installation, calculator reference and development guide in Brazilian Portuguese.
+    Author: Miguel Nischor <miguel@nischor.com.br>
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+
 # Valora – Calculadora Empresarial
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es-ES.md)
@@ -7,6 +28,9 @@ sobre o investimento, margens e preços, liquidez, endividamento, análise de in
 financiamentos. Tudo é calculado no seu dispositivo.
 
 ## Recursos
+
+- **Disponibilidade das calculadoras** — As 78 calculadoras gerais estão disponíveis nos 31 idiomas. Para habilitar as 13 calculadoras brasileiras de mercado, folha e impostos, selecione **Português (Brasil)** nas configurações ou use o modo automático com o Chrome em `pt-BR`. Escolher BRL por si só não as habilita. Se a calculadora aberta ficar indisponível ao trocar de idioma, o popup volta ao ROI e preserva os rascunhos e cenários salvos.
+- **Créditos do projeto** — O botão de informações ao lado das configurações mostra a versão instalada, o autor, a licença e o link do GitHub. Use Esc ou Voltar para retornar.
 
 - **91 calculadoras em oito grupos**, cada uma com a fórmula exibida abaixo dos resultados:
   A tabela lista as 35 originais. Veja [50 calculadoras adicionais](#50-calculadoras-adicionais) · [6 — Folha CLT no Brasil](#folha-clt-no-brasil).
@@ -192,7 +216,7 @@ Depois de recompilar, clique no botão de recarregar no cartão da extensão em 
 Os testes de navegador (`e2e/`) controlam o popup compilado no Chrome instalado na máquina, então nada precisa
 ser baixado; defina `PW_CHANNEL` para usar outro canal (`chrome-beta`, `msedge`) ou um valor vazio para o Chromium do
 Playwright (`npx playwright install chromium`). Eles servem o `dist/` com um substituto das APIs `chrome.*` (`e2e/stub.js`), verificam o layout de todas as
-calculadoras nos 31 idiomas (inclusive da direita para a esquerda) e exercitam as taxas ao vivo por país com as
+calculadoras disponíveis em cada um dos 31 idiomas (inclusive da direita para a esquerda) e exercitam as taxas ao vivo por país com as
 respostas dos bancos centrais simuladas, as vistas de cronograma, "e se" e cenários e a exportação CSV.
 
 ### Estrutura do projeto
@@ -472,5 +496,3 @@ resto cai para o inglês.
 ## Licença
 
 Apache License 2.0. Veja [`LICENSE.md`](LICENSE.md).
-
-<!-- Copyright (C) 2026-2027 Miguel Nischor -->
