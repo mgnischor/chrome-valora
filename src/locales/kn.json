@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "ಯೋಜನೆಯ ಶ್ರೇಯಸ್ಸು"
+    },
+    "aboutVersion": {
+        "message": "ಆವೃತ್ತಿ $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "ರಚನೆ: Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "ಮುಕ್ತ ಮೂಲ, Apache ಪರವಾನಗಿ 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "ಮೂಲ ಕೋಡ್, ಸಮಸ್ಯೆಗಳು ಮತ್ತು ನವೀಕರಣಗಳು"
+    },
     "extName": {
         "message": "Valora – ವ್ಯವಹಾರ ಕ್ಯಾಲ್ಕುಲೇಟರ್"
     },
