@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: src/shared/sources.ts
     Description: The public data feeds of central banks that supply policy rates and US dollar quotes.
