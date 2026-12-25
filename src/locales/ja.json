@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "プロジェクトのクレジット"
+    },
+    "aboutVersion": {
+        "message": "バージョン $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "作成者: Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "オープンソース、Apache License 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "ソースコード、問題報告、更新情報"
+    },
     "extName": {
         "message": "Valora – ビジネス計算ツール"
     },
