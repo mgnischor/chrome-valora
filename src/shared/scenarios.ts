@@ -60,7 +60,7 @@ export function valuesFit(calculator: Calculator, values: Values): boolean {
         if (typeof value !== "number" || !Number.isFinite(value)) return false;
         if (field.kind === "choice") return field.choices?.includes(value) === true;
         return (field.kind !== "integer" || Number.isInteger(value)) && withinBounds(field, value);
-    });
+    }) && !calculator.validate?.(values);
 }
 
 /**
