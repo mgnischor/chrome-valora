@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: src/core/sensitivity.ts
     Description: What-if analysis: how a result changes when one input changes.
