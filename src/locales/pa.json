@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "ਪ੍ਰੋਜੈਕਟ ਦਾ ਸਿਹਰਾ"
+    },
+    "aboutVersion": {
+        "message": "ਵਰਜਨ $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "ਨਿਰਮਾਤਾ: Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "ਓਪਨ ਸੋਰਸ, Apache ਲਾਇਸੰਸ 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "ਸੋਰਸ ਕੋਡ, ਸਮੱਸਿਆਵਾਂ ਅਤੇ ਅੱਪਡੇਟ"
+    },
     "extName": {
         "message": "Valora – ਕਾਰੋਬਾਰੀ ਕੈਲਕੁਲੇਟਰ"
     },
