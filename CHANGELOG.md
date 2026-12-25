@@ -1,3 +1,24 @@
+<!--
+    Valora Chrome Extension
+    Copyright (C) 2026-2027 Miguel Nischor
+
+    File: CHANGELOG.md
+    Description: Release history and pending changes.
+    Author: Miguel Nischor <miguel@nischor.com.br>
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+
 # Changelog
 
 All notable changes to Valora are documented in this file.
@@ -9,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Localized project credits with the installed version, author, license and repository link.
 - 50 additional financial calculators and six CLT payroll calculators, bringing the catalog to 91.
 - 2026 employee INSS bands, monthly IRRF relief, take-home pay and gross estimates for the
   13th salary, paid leave and overtime.
@@ -33,6 +55,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Show the 13 Brazil-specific calculators only for Brazilian Portuguese. Keep drafts and saved
+  scenarios when switching to a different language.
 - Translations are loaded on demand as one chunk per language instead of being bundled into the main
   script; the build now emits ES modules with code splitting.
 - The packaging check accepts the SVG namespace URI, which the popup uses to draw the schedule chart.
@@ -136,5 +160,3 @@ that followed was released as 1.0.3.
 [1.0.2]: https://github.com/mgnischor/chrome-valora/compare/v1.0.1...533cc7088cb42b42ad0a8de65093dd14cea869e2
 [1.0.1]: https://github.com/mgnischor/chrome-valora/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/mgnischor/chrome-valora/releases/tag/v1.0.0
-
-<!-- Copyright (C) 2026-2027 Miguel Nischor -->
