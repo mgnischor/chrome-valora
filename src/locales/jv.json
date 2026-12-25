@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "Kredit proyek"
+    },
+    "aboutVersion": {
+        "message": "Versi $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "Digawé dening Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "Sumber terbuka, Lisensi Apache 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "Kode sumber, masalah, lan nganyari"
+    },
     "extName": {
         "message": "Valora – Kalkulator Bisnis"
     },
