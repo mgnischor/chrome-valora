@@ -93,21 +93,21 @@ Em **Mais → Tabela**, consulte e exporte as frequências, os resíduos da regr
 
 | Calculadora | Resultados | Fórmulas |
 | --- | --- | --- |
-| Resumo e frequências | Média · Mediana · Moda única · Observações · Soma · Mínimo · Máximo · Amplitude | `x̄ = Σx / n · Q₂ = P₅₀ · fᵢ = nᵢ / n · R = max − min` |
-| Variância e desvio padrão | Desvio padrão (σ) · Variância (σ²) · Desvio padrão amostral · Variância amostral · Coeficiente de variação · Desvio absoluto mediano | `S = Σ(x − x̄)² · σ² = S/n · s² = S/(n−1) · CV = σ/x̄ · MAD = P₅₀(∣x − Q₂∣)` |
-| Percentis, quartis e valores atípicos | Valor do percentil · 1º quartil · Mediana · 3º quartil · Amplitude interquartil · Limite inferior · Limite superior · Valores atípicos | `h = 1 + (n−1)p · IQR = Q₃ − Q₁ · [Q₁ − 1.5 IQR, Q₃ + 1.5 IQR]` |
-| Média ponderada | Média ponderada · Soma dos pesos · Variância (σ²) · Desvio padrão (σ) | `μ = Σ(wx) / Σw · σ² = Σ[w(x − μ)²] / Σw` |
-| Médias geométrica, harmônica e quadrática | Média geométrica · Média harmônica · Média quadrática · Média | `G = exp[Σ ln(x)/n] · H = n/Σ(1/x) · RMS = √(Σx²/n)` |
-| Assimetria e curtose | Assimetria · Excesso de curtose · Assimetria ajustada · Excesso ajustado | `z = (x−x̄)/σ · g₁ = Σz³/n · g₂ = Σz⁴/n − 3 · G₁ = g₁√[n(n−1)]/(n−2) · G₂ = (n−1)[(n+1)g₂+6]/[(n−2)(n−3)]` |
-| Correlação e covariância | Correlação de Pearson · Correlação de Spearman · Covariância populacional · Covariância amostral · Determinação (R²) | `Sxy = Σ(x−x̄)(y−ȳ) · r = Sxy/√(Sxx Syy) · ρ = r(rank X, rank Y)` |
-| Regressão linear simples | Y estimado · Inclinação · Intercepto · Determinação (R²) · Soma dos erros quadráticos · Raiz do erro quadrático médio | `ŷ = a + bx · b = Sxy/Sxx · a = ȳ−bx̄ · SSE = Σ(y−ŷ)² · RMSE = √(SSE/n)` |
-| Distribuição normal e escore Z | Escore Z · P(X ≤ x) · P(X ≥ x) · Probabilidade bilateral · Densidade f(x) | `z = (x−μ)/σ · P(X ≤ x) = Φ(z) · f(x) = exp(−z²/2) / (σ√(2π))` |
-| Distribuição binomial | P(X = k) · P(X ≤ k) · P(X ≥ k) · Média · Variância (σ²) · Desvio padrão (σ) | `P(X=k) = C(n,k) pᵏ (1−p)^(n−k) · μ = np · σ² = np(1−p)` |
-| Distribuição de Poisson | P(X = k) · P(X ≤ k) · P(X ≥ k) · Média · Variância (σ²) · Desvio padrão (σ) | `P(X=k) = exp(−λ) λᵏ / k! · μ = σ² = λ` |
-| Teste t e intervalo da média | Média · Erro padrão · Limite inferior · Limite superior · Estatística t · Graus de liberdade · Valor-p bilateral · t crítico | `SE = s/√n · t = (x̄−μ₀)/SE · IC = x̄ ± t* SE · p = 2P(T ≥ ∣t∣)` |
-| Intervalo de Wilson para proporção | Proporção observada · Limite inferior · Limite superior · Z crítico | `p̂ = k/n · IC = [p̂ + z²/(2n) ± z√(p̂(1−p̂)/n + z²/(4n²))] / (1+z²/n)` |
-| Tamanho da amostra para proporção | Amostra mínima · População ilimitada · Z crítico | `n₀ = z²p(1−p)/e² · n = ⌈Nn₀/(N+n₀−1)⌉ · N = 0 → ⌈n₀⌉` |
-| Média móvel e suavização exponencial | Média móvel · Suavização exponencial | `MAₜ = Σ(xₜ₋ᵢ, i=0…m−1)/m · S₁ = x₁ · Sₜ = αxₜ + (1−α)Sₜ₋₁` |
+| Resumo e frequências | Média · Mediana · Moda única · Observações · Soma · Mínimo · Máximo · Amplitude | $`\bar{x}=\frac{\sum x}{n},\quad Q_2=P_{50},\quad f_i=\frac{n_i}{n},\quad R=\max-\min`$ |
+| Variância e desvio padrão | Desvio padrão (σ) · Variância (σ²) · Desvio padrão amostral · Variância amostral · Coeficiente de variação · Desvio absoluto mediano | $`S=\sum(x-\bar{x})^2,\quad \sigma^2=\frac{S}{n},\quad s^2=\frac{S}{n-1},\quad \mathrm{CV}=\frac{\sigma}{\bar{x}},\quad \mathrm{MAD}=P_{50}(\lvert x-Q_2\rvert)`$ |
+| Percentis, quartis e valores atípicos | Valor do percentil · 1º quartil · Mediana · 3º quartil · Amplitude interquartil · Limite inferior · Limite superior · Valores atípicos | $`h=1+(n-1)p,\quad \mathrm{IQR}=Q_3-Q_1,\quad [Q_1-1.5\,\mathrm{IQR},\ Q_3+1.5\,\mathrm{IQR}]`$ |
+| Média ponderada | Média ponderada · Soma dos pesos · Variância (σ²) · Desvio padrão (σ) | $`\mu=\frac{\sum wx}{\sum w},\quad \sigma^2=\frac{\sum w(x-\mu)^2}{\sum w}`$ |
+| Médias geométrica, harmônica e quadrática | Média geométrica · Média harmônica · Média quadrática · Média | $`G=\exp\left(\frac{\sum\ln x}{n}\right),\quad H=\frac{n}{\sum(1/x)},\quad \mathrm{RMS}=\sqrt{\frac{\sum x^2}{n}}`$ |
+| Assimetria e curtose | Assimetria · Excesso de curtose · Assimetria ajustada · Excesso ajustado | $`z=\frac{x-\bar{x}}{\sigma},\quad g_1=\frac{\sum z^3}{n},\quad g_2=\frac{\sum z^4}{n}-3,\quad G_1=\frac{g_1\sqrt{n(n-1)}}{n-2},\quad G_2=\frac{(n-1)[(n+1)g_2+6]}{(n-2)(n-3)}`$ |
+| Correlação e covariância | Correlação de Pearson · Correlação de Spearman · Covariância populacional · Covariância amostral · Determinação (R²) | $`S_{xy}=\sum(x-\bar{x})(y-\bar{y}),\quad r=\frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}},\quad \rho=r(\operatorname{rank} X,\operatorname{rank} Y)`$ |
+| Regressão linear simples | Y estimado · Inclinação · Intercepto · Determinação (R²) · Soma dos erros quadráticos · Raiz do erro quadrático médio | $`\hat{y}=a+bx,\quad b=\frac{S_{xy}}{S_{xx}},\quad a=\bar{y}-b\bar{x},\quad \mathrm{SSE}=\sum(y-\hat{y})^2,\quad \mathrm{RMSE}=\sqrt{\frac{\mathrm{SSE}}{n}}`$ |
+| Distribuição normal e escore Z | Escore Z · P(X ≤ x) · P(X ≥ x) · Probabilidade bilateral · Densidade f(x) | $`z=\frac{x-\mu}{\sigma},\quad P(X\leq x)=\Phi(z),\quad f(x)=\frac{\exp(-z^2/2)}{\sigma\sqrt{2\pi}}`$ |
+| Distribuição binomial | P(X = k) · P(X ≤ k) · P(X ≥ k) · Média · Variância (σ²) · Desvio padrão (σ) | $`P(X=k)=\binom{n}{k}p^k(1-p)^{n-k},\quad \mu=np,\quad \sigma^2=np(1-p)`$ |
+| Distribuição de Poisson | P(X = k) · P(X ≤ k) · P(X ≥ k) · Média · Variância (σ²) · Desvio padrão (σ) | $`P(X=k)=\frac{\exp(-\lambda)\lambda^k}{k!},\quad \mu=\sigma^2=\lambda`$ |
+| Teste t e intervalo da média | Média · Erro padrão · Limite inferior · Limite superior · Estatística t · Graus de liberdade · Valor-p bilateral · t crítico | $`\mathrm{SE}=\frac{s}{\sqrt{n}},\quad t=\frac{\bar{x}-\mu_0}{\mathrm{SE}},\quad \mathrm{IC}=\bar{x}\pm t^*\mathrm{SE},\quad p=2P(T\geq\lvert t\rvert)`$ |
+| Intervalo de Wilson para proporção | Proporção observada · Limite inferior · Limite superior · Z crítico | $`\hat{p}=\frac{k}{n},\quad \mathrm{IC}=\frac{\hat{p}+z^2/(2n)\pm z\sqrt{\hat{p}(1-\hat{p})/n+z^2/(4n^2)}}{1+z^2/n}`$ |
+| Tamanho da amostra para proporção | Amostra mínima · População ilimitada · Z crítico | $`n_0=\frac{z^2p(1-p)}{e^2},\quad n=\left\lceil\frac{Nn_0}{N+n_0-1}\right\rceil,\quad N=0\Rightarrow\lceil n_0\rceil`$ |
+| Média móvel e suavização exponencial | Média móvel · Suavização exponencial | $`\mathrm{MA}_t=\frac{\sum_{i=0}^{m-1}x_{t-i}}{m},\quad S_1=x_1,\quad S_t=\alpha x_t+(1-\alpha)S_{t-1}`$ |
 
 A variância populacional divide por n e a amostral por n−1. A moda só é exibida se houver um único valor mais frequente e repetido. Dados constantes impedem a correlação e o teste t. A regressão exige variação em X. A binomial aceita até 10.000 tentativas. Em Poisson, λ e k vão de 0 a 10.000. A confiança máxima é 99,99%. A estimativa do tamanho amostral usa aproximação normal e arredonda para cima após a correção para população finita.
 
@@ -144,76 +144,76 @@ Definições · [src/core/metrics.ts](src/core/metrics.ts) · [tests/metrics.tes
 
 | Calculadora | Campos (A, B, …) | Fórmula |
 | --- | --- | --- |
-| Juros simples | Valor inicial · Taxa de juros anual · Anos | `A × B × C` |
-| Valor presente de pagamento único | Valor futuro · Taxa de juros anual · Anos | `A ÷ (1 + B)^C` |
-| VP de depósitos no fim do ano | Pagamento anual · Taxa de juros anual · Anos | `A × [1 − (1 + B)^(−C)] ÷ B · B = 0 → A × C` |
-| VP de depósitos no início do ano | Pagamento anual · Taxa de juros anual · Anos | `A × (1 + B) × [1 − (1 + B)^(−C)] ÷ B · B = 0 → A × C` |
-| VF de depósitos no início do ano | Pagamento anual · Taxa de juros anual · Anos | `A × (1 + B) × [(1 + B)^C − 1] ÷ B · B = 0 → A × C` |
-| Depósito anual para atingir uma meta | Valor futuro · Taxa de juros anual · Anos | `A × B ÷ [(1 + B)^C − 1] · B = 0 → A ÷ C` |
-| Recuperação anual de capital | Valor inicial · Taxa de juros anual · Anos | `A × B ÷ [1 − (1 + B)^(−C)] · B = 0 → A ÷ C` |
-| Perpetuidade constante | Pagamento anual · Taxa de juros anual | `A ÷ B` |
-| Perpetuidade crescente | Pagamento anual · Taxa de juros anual · Crescimento anual do pagamento | `A ÷ (B − C), B > C` |
-| Tempo para dobrar (anos) | Taxa de juros anual | `ln(2) ÷ ln(1 + A)` |
+| Juros simples | Valor inicial · Taxa de juros anual · Anos | $`A \times B \times C`$ |
+| Valor presente de pagamento único | Valor futuro · Taxa de juros anual · Anos | $`A \div (1 + B)^C`$ |
+| VP de depósitos no fim do ano | Pagamento anual · Taxa de juros anual · Anos | $`A \times [1 - (1 + B)^{-C}] \div B \quad B = 0 \rightarrow A \times C`$ |
+| VP de depósitos no início do ano | Pagamento anual · Taxa de juros anual · Anos | $`A \times (1 + B) \times [1 - (1 + B)^{-C}] \div B \quad B = 0 \rightarrow A \times C`$ |
+| VF de depósitos no início do ano | Pagamento anual · Taxa de juros anual · Anos | $`A \times (1 + B) \times [(1 + B)^C - 1] \div B \quad B = 0 \rightarrow A \times C`$ |
+| Depósito anual para atingir uma meta | Valor futuro · Taxa de juros anual · Anos | $`A \times B \div [(1 + B)^C - 1] \quad B = 0 \rightarrow A \div C`$ |
+| Recuperação anual de capital | Valor inicial · Taxa de juros anual · Anos | $`A \times B \div [1 - (1 + B)^{-C}] \quad B = 0 \rightarrow A \div C`$ |
+| Perpetuidade constante | Pagamento anual · Taxa de juros anual | $`A \div B`$ |
+| Perpetuidade crescente | Pagamento anual · Taxa de juros anual · Crescimento anual do pagamento | $`A \div (B - C), B > C`$ |
+| Tempo para dobrar (anos) | Taxa de juros anual | $`\ln(2) \div \ln(1 + A)`$ |
 
 ### Retornos
 
 | Calculadora | Campos (A, B, …) | Fórmula |
 | --- | --- | --- |
-| Valor da empresa (EV) | Valor de mercado das ações · Dívida financeira · Caixa e equivalentes | `A + B − C` |
-| EV / EBITDA | Valor de mercado das ações · Dívida financeira · Caixa e equivalentes · EBIT · Depreciação e amortização | `(A + B − C) ÷ (D + E)` |
-| EV / Receita | Valor de mercado das ações · Dívida financeira · Caixa e equivalentes · Receita líquida | `(A + B − C) ÷ D` |
-| Preço / Lucro | Valor de mercado das ações · Lucro líquido | `A ÷ B` |
-| Preço / Valor patrimonial | Valor de mercado das ações · Patrimônio líquido | `A ÷ B` |
-| Preço / Receita | Valor de mercado das ações · Receita líquida | `A ÷ B` |
-| Rendimento do FCFE | Fluxo de caixa livre do acionista (FCFE) · Valor de mercado das ações | `A ÷ B` |
-| FCFF sobre EV | Fluxo de caixa livre da empresa (FCFF) · Valor de mercado das ações · Dívida financeira · Caixa e equivalentes | `A ÷ (B + C − D)` |
-| Lucro residual do acionista | Lucro líquido · Patrimônio líquido · Custo do capital próprio (Ke) | `A − B × C` |
-| Retorno sobre capital empregado | EBIT · Ativo total · Passivo circulante | `A ÷ (B − C)` |
+| Valor da empresa (EV) | Valor de mercado das ações · Dívida financeira · Caixa e equivalentes | $`A + B - C`$ |
+| EV / EBITDA | Valor de mercado das ações · Dívida financeira · Caixa e equivalentes · EBIT · Depreciação e amortização | $`(A + B - C) \div (D + E)`$ |
+| EV / Receita | Valor de mercado das ações · Dívida financeira · Caixa e equivalentes · Receita líquida | $`(A + B - C) \div D`$ |
+| Preço / Lucro | Valor de mercado das ações · Lucro líquido | $`A \div B`$ |
+| Preço / Valor patrimonial | Valor de mercado das ações · Patrimônio líquido | $`A \div B`$ |
+| Preço / Receita | Valor de mercado das ações · Receita líquida | $`A \div B`$ |
+| Rendimento do FCFE | Fluxo de caixa livre do acionista (FCFE) · Valor de mercado das ações | $`A \div B`$ |
+| FCFF sobre EV | Fluxo de caixa livre da empresa (FCFF) · Valor de mercado das ações · Dívida financeira · Caixa e equivalentes | $`A \div (B + C - D)`$ |
+| Lucro residual do acionista | Lucro líquido · Patrimônio líquido · Custo do capital próprio (Ke) | $`A - B \times C`$ |
+| Retorno sobre capital empregado | EBIT · Ativo total · Passivo circulante | $`A \div (B - C)`$ |
 
 ### Liquidez e solvência
 
 | Calculadora | Campos (A, B, …) | Fórmula |
 | --- | --- | --- |
-| Dívida líquida | Dívida financeira · Caixa e equivalentes | `A − B` |
-| Dívida líquida / EBITDA | Dívida financeira · Caixa e equivalentes · EBIT · Depreciação e amortização | `(A − B) ÷ (C + D)` |
-| Dívida financeira / Ativos | Dívida financeira · Ativo total | `A ÷ B` |
-| Autonomia financeira | Patrimônio líquido · Ativo total | `A ÷ B` |
-| Parcela circulante do passivo | Passivo circulante · Passivo total | `A ÷ B` |
-| Cobertura do ativo não circulante | Fundos permanentes · Ativo não circulante | `A ÷ B` |
-| Caixa / Dívida financeira | Caixa e equivalentes · Dívida financeira | `A ÷ B` |
-| Capital de giro / Receita | Capital de giro · Receita líquida | `A ÷ B` |
-| Intervalo defensivo (dias) | Caixa e equivalentes · Contas a receber · Dias no período · Custo das vendas (CMV) · Despesas operacionais | `(A + B) × C ÷ (D + E)` |
-| Duração do caixa (dias) | Caixa e equivalentes · Dias no período · Despesas operacionais | `A × B ÷ C` |
+| Dívida líquida | Dívida financeira · Caixa e equivalentes | $`A - B`$ |
+| Dívida líquida / EBITDA | Dívida financeira · Caixa e equivalentes · EBIT · Depreciação e amortização | $`(A - B) \div (C + D)`$ |
+| Dívida financeira / Ativos | Dívida financeira · Ativo total | $`A \div B`$ |
+| Autonomia financeira | Patrimônio líquido · Ativo total | $`A \div B`$ |
+| Parcela circulante do passivo | Passivo circulante · Passivo total | $`A \div B`$ |
+| Cobertura do ativo não circulante | Fundos permanentes · Ativo não circulante | $`A \div B`$ |
+| Caixa / Dívida financeira | Caixa e equivalentes · Dívida financeira | $`A \div B`$ |
+| Capital de giro / Receita | Capital de giro · Receita líquida | $`A \div B`$ |
+| Intervalo defensivo (dias) | Caixa e equivalentes · Contas a receber · Dias no período · Custo das vendas (CMV) · Despesas operacionais | $`(A + B) \times C \div (D + E)`$ |
+| Duração do caixa (dias) | Caixa e equivalentes · Dias no período · Despesas operacionais | $`A \times B \div C`$ |
 
 ### Análise contábil
 
 | Calculadora | Campos (A, B, …) | Fórmula |
 | --- | --- | --- |
-| Giro de recebíveis | Receita líquida · Contas a receber médias | `A ÷ B` |
-| Giro de fornecedores (CMV) | Custo das vendas (CMV) · Contas a pagar médias | `A ÷ B` |
-| Ciclo operacional (dias) | Estoque médio · Custo das vendas (CMV) · Contas a receber médias · Receita líquida · Dias no período | `(A ÷ B + C ÷ D) × E` |
-| Retorno da margem bruta sobre estoque | Receita líquida · Custo das vendas (CMV) · Estoque médio | `(A − B) ÷ C` |
-| Giro do capital investido | Receita líquida · Capital investido | `A ÷ B` |
-| Giro do patrimônio líquido | Receita líquida · Patrimônio líquido | `A ÷ B` |
-| Intensidade de CapEx | Investimento (CapEx) · Receita líquida | `A ÷ B` |
-| Taxa de reinvestimento líquido | Investimento (CapEx) · Depreciação e amortização · Δ Capital de giro · NOPAT | `(A − B + C) ÷ D` |
-| Lucros retidos / Ativos | Lucros acumulados · Ativo total | `A ÷ B` |
-| Economia fiscal dos juros | Despesa com juros · Alíquota de IR | `A × B` |
+| Giro de recebíveis | Receita líquida · Contas a receber médias | $`A \div B`$ |
+| Giro de fornecedores (CMV) | Custo das vendas (CMV) · Contas a pagar médias | $`A \div B`$ |
+| Ciclo operacional (dias) | Estoque médio · Custo das vendas (CMV) · Contas a receber médias · Receita líquida · Dias no período | $`(A \div B + C \div D) \times E`$ |
+| Retorno da margem bruta sobre estoque | Receita líquida · Custo das vendas (CMV) · Estoque médio | $`(A - B) \div C`$ |
+| Giro do capital investido | Receita líquida · Capital investido | $`A \div B`$ |
+| Giro do patrimônio líquido | Receita líquida · Patrimônio líquido | $`A \div B`$ |
+| Intensidade de CapEx | Investimento (CapEx) · Receita líquida | $`A \div B`$ |
+| Taxa de reinvestimento líquido | Investimento (CapEx) · Depreciação e amortização · Δ Capital de giro · NOPAT | $`(A - B + C) \div D`$ |
+| Lucros retidos / Ativos | Lucros acumulados · Ativo total | $`A \div B`$ |
+| Economia fiscal dos juros | Despesa com juros · Alíquota de IR | $`A \times B`$ |
 
 ### Rentabilidade e preços
 
 | Calculadora | Campos (A, B, …) | Fórmula |
 | --- | --- | --- |
-| Margem de contribuição total | Unidades vendidas · Preço de venda · Custo variável por unidade | `A × (B − C)` |
-| Lucro operacional por volume | Unidades vendidas · Preço de venda · Custo variável por unidade · Custos fixos | `A × (B − C) − D` |
-| Margem de segurança | Receita líquida · Custos variáveis · Custos fixos | `1 − C ÷ (A − B)` |
-| Preço unitário para lucro-alvo | Lucro desejado · Custos fixos · Unidades vendidas · Custo variável por unidade | `(A + B) ÷ C + D` |
-| Custo máximo para margem-alvo | Preço de venda · Margem desejada · Comissão sobre o preço de venda · Impostos sobre o preço de venda | `A × (1 − B − C − D)` |
-| Limite de custos fixos para lucro-alvo | Receita líquida · Custos variáveis · Lucro desejado | `A − B − C` |
-| Valor da comissão de vendas | Unidades vendidas · Preço de venda · Comissão sobre o preço de venda | `A × B × C` |
-| Receita unitária após impostos e comissão | Preço de venda · Impostos sobre o preço de venda · Comissão sobre o preço de venda | `A × (1 − B − C)` |
-| Custo unitário com custos fixos | Custo variável por unidade · Custos fixos · Unidades vendidas | `A + B ÷ C` |
-| Margem de FCFF | Fluxo de caixa livre da empresa (FCFF) · Receita líquida | `A ÷ B` |
+| Margem de contribuição total | Unidades vendidas · Preço de venda · Custo variável por unidade | $`A \times (B - C)`$ |
+| Lucro operacional por volume | Unidades vendidas · Preço de venda · Custo variável por unidade · Custos fixos | $`A \times (B - C) - D`$ |
+| Margem de segurança | Receita líquida · Custos variáveis · Custos fixos | $`1 - C \div (A - B)`$ |
+| Preço unitário para lucro-alvo | Lucro desejado · Custos fixos · Unidades vendidas · Custo variável por unidade | $`(A + B) \div C + D`$ |
+| Custo máximo para margem-alvo | Preço de venda · Margem desejada · Comissão sobre o preço de venda · Impostos sobre o preço de venda | $`A \times (1 - B - C - D)`$ |
+| Limite de custos fixos para lucro-alvo | Receita líquida · Custos variáveis · Lucro desejado | $`A - B - C`$ |
+| Valor da comissão de vendas | Unidades vendidas · Preço de venda · Comissão sobre o preço de venda | $`A \times B \times C`$ |
+| Receita unitária após impostos e comissão | Preço de venda · Impostos sobre o preço de venda · Comissão sobre o preço de venda | $`A \times (1 - B - C)`$ |
+| Custo unitário com custos fixos | Custo variável por unidade · Custos fixos · Unidades vendidas | $`A + B \div C`$ |
+| Margem de FCFF | Fluxo de caixa livre da empresa (FCFF) · Receita líquida | $`A \div B`$ |
 
 ## Instalação (a partir do código-fonte)
 
@@ -361,7 +361,7 @@ Seguem convenções brasileiras, simplificadas para planejamento (`src/core/braz
 - _Dólar x Selic_ compara os dois lados antes dos impostos e encontra a cotação do dólar em que ficar em
   dólar empata com a Selic. Supõe que o investimento em dólar rende a taxa informada, em dólares.
 - _Compra de dólares_ aplica o spread do banco sobre a cotação e o IOF sobre a operação, de modo que os
-  dólares recebidos são `reais ÷ (cotação × (1 + spread) × (1 + IOF))`.
+  dólares recebidos são $`\frac{\text{reais}}{\text{cotação}\times(1+\text{spread})\times(1+\text{IOF})}`$.
 
 As taxas e as regras mudam com o tempo: a tabela de imposto, a regra da poupança e as alíquotas de IOF
 cabem ao usuário conferir. O IOF e o spread são dados de entrada, não valores padrão.
@@ -369,9 +369,8 @@ cabem ao usuário conferir. O IOF e o spread são dados de entrada, não valores
 Além disso:
 
 - _Retorno real_ tira o IPCA do rendimento líquido de um produto que paga uma parte do CDI.
-- _Custo de funcionário (CLT)_ usa `salário × (1 + 1/12 + 1/36) × (1 + encargos) + benefícios`. Os 12 salários incluem as férias. O 13º e o terço adicional são rateados no ano. Informe os encargos aplicáveis, que começam zerados e não incidem sobre os benefícios neste modelo.
-- _Simples Nacional_ acha a faixa da receita de 12 meses no anexo e aplica `(RBT12 × alíquota nominal − parcela a deduzir) ÷
-RBT12` à receita do mês. As tabelas são as da Lei Complementar 123/2006; as cinco primeiras faixas de cada anexo se
+- _Custo de funcionário (CLT)_ usa $`\text{salário}\times(1+\frac{1}{12}+\frac{1}{36})\times(1+\text{encargos})+\text{benefícios}`$. Os 12 salários incluem as férias. O 13º e o terço adicional são rateados no ano. Informe os encargos aplicáveis, que começam zerados e não incidem sobre os benefícios neste modelo.
+- _Simples Nacional_ acha a faixa da receita de 12 meses no anexo e aplica $`\frac{\mathrm{RBT12}\times\text{alíquota nominal}-\text{parcela a deduzir}}{\mathrm{RBT12}}`$ à receita do mês. As tabelas são as da Lei Complementar 123/2006; as cinco primeiras faixas de cada anexo se
   encaixam (um teste confere) e, acima de R$ 3,6 milhões, ICMS e ISS são pagos fora do Simples.
 
 As calculadoras do grupo _Taxa básica de juros e câmbio_ usam a mesma matemática, com uma alíquota fixa e a taxa básica
