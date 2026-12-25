@@ -29,7 +29,7 @@
 
     /** A storage area that keeps its data in memory, like `chrome.storage.session`. */
     const area = (name) => {
-        const data = {};
+        const data = name === "sync" && params.has("last") ? { settings: { lastCalculator: params.get("last") } } : {};
         log.stored[name] = data;
         return {
             get: async (key) => (typeof key === "string" ? { [key]: data[key] } : { ...data }),
@@ -44,6 +44,7 @@
 
     window.__chrome = log;
     window.chrome = {
+        runtime: { getManifest: () => ({ version: "1.2.3" }) },
         i18n: { getUILanguage: () => params.get("lang") || "en-US", getMessage: () => "" },
         storage: { sync: area("sync"), session: area("session"), local: area("local") },
         permissions: {
