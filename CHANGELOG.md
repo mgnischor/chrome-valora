@@ -31,7 +31,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Localized project credits with the installed version, author, license and repository link.
-- 50 additional financial calculators and six CLT payroll calculators, bringing the catalog to 91.
+- 15 statistics calculators, including descriptive statistics, probability distributions, regression,
+  confidence intervals, sample sizing and time series. The catalog now has 106 calculators.
+- Frequency, residual and smoothing tables with charts and CSV export.
+- 50 additional financial calculators and six CLT payroll calculators.
 - 2026 employee INSS bands, monthly IRRF relief, take-home pay and gross estimates for the
   13th salary, paid leave and overtime.
 - Six new calculators:
