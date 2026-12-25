@@ -280,6 +280,10 @@ function describeError(field: FieldSpec, error: FieldError): string {
             return t("errorTooManyEntries", String(bound));
         case "INVALID_ENTRY":
             return t("errorInvalidEntry", String(bound));
+        case "PAIR_LENGTH":
+            return t("statPairError");
+        case "ZERO_WEIGHTS":
+            return t("statWeightsError");
     }
 }
 
@@ -344,7 +348,8 @@ function createField(field: FieldSpec): HTMLElement {
     const longOptions =
         control instanceof HTMLSelectElement &&
         [...control.options].some((option) => (option.textContent ?? "").length > WIDE_OPTION_LENGTH);
-    wrapper.className = field.kind === "series" || longOptions ? "field wide" : "field";
+    const paired = calculator.fields.filter((item) => item.kind === "series").length === 2;
+    wrapper.className = (field.kind === "series" && !paired) || longOptions ? "field wide" : "field";
     const label = document.createElement("label");
     label.htmlFor = control.id;
     label.textContent = t(fieldKey(calculator.id, field.id));
@@ -373,7 +378,7 @@ function createField(field: FieldSpec): HTMLElement {
     if (field.kind === "series") {
         const hint = document.createElement("p");
         hint.className = "hint";
-        hint.textContent = t("seriesHint");
+        hint.textContent = t(calculator.group === "statistics" ? "statSeriesHint" : "seriesHint");
         wrapper.append(hint);
     }
     wrapper.append(error);
@@ -550,7 +555,8 @@ function refresh(): void {
     const reading = readInputs(calculator, currentTexts(), decimal);
     for (const field of calculator.fields) {
         const error = reading.errors[field.id];
-        const message = error && reported.has(field.id) ? describeError(field, error) : "";
+        const showError = reported.has(field.id) || calculator.group === "statistics";
+        const message = error && showError ? describeError(field, error) : "";
         const line = errorLines.get(field.id);
         const control = controls.get(field.id);
         if (line) line.textContent = message;
