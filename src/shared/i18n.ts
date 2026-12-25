@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: src/shared/i18n.ts
     Description: Localization helpers: the active language, message lookup and placeholder expansion for the extension pages.
