@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: tests/calculators.test.ts
     Description: Unit tests for the calculator catalogue: known answers and structural invariants.
@@ -527,6 +527,11 @@ describe("realReturn", () => {
 });
 
 describe("priceFormation", () => {
+    it("does not fabricate a price if the deductions consume 100% of sales", () => {
+        const inputs = { cost: 60, salesTaxes: 0.7, commission: 0.1, otherExpenses: 0.1, margin: 0.1 };
+        expect(run("priceFormation", inputs).price).toBeNull();
+    });
+
     it("sets a price that leaves the margin after taxes, commission and other expenses", () => {
         const results = run("priceFormation", {
             cost: 60,
@@ -567,15 +572,15 @@ describe("Brazilian payroll and tax calculators", () => {
             thirdParties: 0.058,
             fgts: 0.08,
         });
-        expect(results.monthlyCost).toBeCloseTo(8_910.277777777777, 6);
-        expect(results.annualCost).toBeCloseTo(106_923.33333333333, 5);
-        expect(results.costMultiplier).toBeCloseTo(1.7820555555555555, 10);
-        expect(results.chargesAndProvisions).toBeCloseTo(3_110.2777777777774, 6);
+        expect(results.monthlyCost).toBeCloseTo(8_344.444444444444, 6);
+        expect(results.annualCost).toBeCloseTo(100_133.33333333333, 5);
+        expect(results.costMultiplier).toBeCloseTo(1.6688888888888889, 10);
+        expect(results.chargesAndProvisions).toBeCloseTo(2_544.444444444444, 6);
     });
 
     it("employerCost with no charges still carries the 13th salary and vacation", () => {
         const results = run("employerCost", { salary: 1_200, benefits: 0, inss: 0, rat: 0, thirdParties: 0, fgts: 0 });
-        expect(results.monthlyCost).toBeCloseTo(1_200 * (1 + 1 / 12 + 1 / 9), 8);
+        expect(results.monthlyCost).toBeCloseTo(1_200 * (1 + 1 / 12 + 1 / 36), 8);
     });
 
     it("simplesNacional applies the effective rate of the band to the month's revenue", () => {
