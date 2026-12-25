@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "项目致谢"
+    },
+    "aboutVersion": {
+        "message": "版本 $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "作者：Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "开源，Apache 许可证 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "源代码、问题反馈与更新"
+    },
     "extName": {
         "message": "Valora – 商业计算器"
     },
