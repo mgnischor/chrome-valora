@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: tests/parse.test.ts
     Description: Unit tests for the locale-aware number parser.
@@ -81,6 +81,10 @@ describe("parseNumber", () => {
 
     it("treats parentheses as a negative number", () => {
         expect(parseNumber("(300)", ".")).toBe(-300);
+        expect(parseNumber("(R$ 1.234,56)", ",")).toBe(-1234.56);
+        expect(parseNumber("R$ (1.234,56)", ",")).toBe(-1234.56);
+        expect(parseNumber("-R$ 10,50", ",")).toBe(-10.5);
+        expect(parseNumber("(-300)", ".")).toBeNull();
         expect(parseNumber("($1,250.50)", ".")).toBe(-1250.5);
     });
 
