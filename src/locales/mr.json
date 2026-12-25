@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "प्रकल्पाचे श्रेय"
+    },
+    "aboutVersion": {
+        "message": "आवृत्ती $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "निर्माता: Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "ओपन सोर्स, Apache परवाना 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "सोर्स कोड, समस्या आणि अद्यतने"
+    },
     "extName": {
         "message": "Valora – व्यवसाय कॅल्क्युलेटर"
     },
