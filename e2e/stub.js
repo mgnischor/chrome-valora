@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: e2e/stub.js
     Description: A stand-in for the parts of `chrome.*` that the popup uses, for the browser tests.
