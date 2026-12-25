@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: src/core/schedules.ts
     Description: Period-by-period tables behind the results of the loan, depreciation, investment and savings calculators.
@@ -24,6 +24,14 @@ import type { Schedule } from "./types";
 
 /** The longest table that is produced. Longer loans and lives are still calculated, just not spelled out. */
 export const MAX_SCHEDULE_ROWS = 720;
+
+// Work backwards from the remaining payments. Forward subtraction can leave
+// the principal unchanged for hundreds of months at high rates.
+function remainingBalance(payment: number, rate: number, remaining: number): number {
+    if (remaining === 0) return 0;
+    if (rate === 0) return payment * remaining;
+    return payment * (-Math.expm1(-remaining * Math.log1p(rate)) / rate);
+}
 
 /**
  * Wraps rows into a table after checking that they are all finite.
@@ -55,7 +63,7 @@ export function loanSchedule(principal: number, rate: number, months: number): S
     for (let period = 1; period <= months; period += 1) {
         const interest = balance * rate;
         const repaid = payment - interest;
-        balance = period === months ? 0 : balance - repaid;
+        balance = remainingBalance(payment, rate, months - period);
         rows.push([period, payment, interest, repaid, balance]);
     }
     return table(
@@ -83,12 +91,11 @@ export function amortizationSchedule(principal: number, rate: number, months: nu
     const payment = loanPayment(principal, rate, months);
     if (payment === null || months > MAX_SCHEDULE_ROWS) return null;
     const rows: number[][] = [];
-    let priceBalance = principal;
     let sacBalance = principal;
     const repaid = principal / months;
     for (let period = 1; period <= months; period += 1) {
         const sacPayment = repaid + sacBalance * rate;
-        priceBalance = period === months ? 0 : priceBalance - (payment - priceBalance * rate);
+        const priceBalance = remainingBalance(payment, rate, months - period);
         sacBalance = period === months ? 0 : sacBalance - repaid;
         rows.push([period, payment, priceBalance, sacPayment, sacBalance]);
     }
