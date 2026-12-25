@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "ప్రాజెక్ట్ రూపకర్తలు"
+    },
+    "aboutVersion": {
+        "message": "వెర్షన్ $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "రూపకర్త: Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "ఓపెన్ సోర్స్, Apache లైసెన్స్ 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "సోర్స్ కోడ్, సమస్యలు మరియు అప్‌డేట్‌లు"
+    },
     "extName": {
         "message": "Valora – వ్యాపార కాలిక్యులేటర్"
     },
