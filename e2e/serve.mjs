@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: e2e/serve.mjs
     Description: Serves the built extension (`dist/`) to the browser tests, with a stand-in for the `chrome.*` APIs.
