@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "منصوبے کے معاونین"
+    },
+    "aboutVersion": {
+        "message": "ورژن $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "تخلیق کار: Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "اوپن سورس، Apache لائسنس 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "سورس کوڈ، مسائل اور اپ ڈیٹس"
+    },
     "extName": {
         "message": "Valora – کاروباری کیلکولیٹر"
     },
