@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "പദ്ധതിയുടെ അണിയറപ്രവർത്തകർ"
+    },
+    "aboutVersion": {
+        "message": "പതിപ്പ് $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "നിർമ്മാതാവ്: Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "ഓപ്പൺ സോഴ്സ്, Apache ലൈസൻസ് 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "സോഴ്സ് കോഡ്, പ്രശ്നങ്ങൾ, അപ്‌ഡേറ്റുകൾ"
+    },
     "extName": {
         "message": "Valora – ബിസിനസ് കാൽക്കുലേറ്റർ"
     },
