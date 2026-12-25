@@ -150,6 +150,12 @@ export function formatValue(value: number, kind: ValueKind, options: FormatOptio
                 minimumFractionDigits: decimals,
                 maximumFractionDigits: decimals,
             })}×`;
+        case "statistic":
+            if (Number.isSafeInteger(value)) return formatNumber(value === 0 ? 0 : value, locale, {});
+            return formatNumber(value, locale, {
+                maximumSignificantDigits: 7,
+                notation: value !== 0 && (Math.abs(value) < 0.0001 || Math.abs(value) >= 1e10) ? "scientific" : "standard",
+            });
         case "number":
             return formatNumber(withoutNegativeZero(value, decimals), locale, { maximumFractionDigits: decimals });
         case "days":
