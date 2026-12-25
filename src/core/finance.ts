@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: src/core/finance.ts
     Description: Financial mathematics shared by the calculators: time value of money, NPV, IRR and payback.
@@ -24,7 +24,7 @@
  * return `null` instead of `NaN` or `Infinity` when a result is undefined.
  */
 
-/** Bounds of the IRR search, as the natural logarithm of the growth factor `1 + r`: rates from about -99.9 % to +109 500 %. */
+/** Scan bounds for non-conventional flows only, in log(1 + rate). */
 const IRR_LOG_RANGE = 7;
 
 /** Spacing of the IRR scan, in the same logarithmic units. */
@@ -87,6 +87,27 @@ export function netPresentValue(rate: number, initialInvestment: number, cashFlo
 export function internalRateOfReturn(initialInvestment: number, cashFlows: readonly number[]): number | null {
     const all = [-initialInvestment, ...cashFlows];
     if (!all.some((flow) => flow > 0) || !all.some((flow) => flow < 0)) return null;
+    if (all.reduce((sum, flow) => sum + flow, 0) === 0) return 0;
+
+    // With only inflows after the initial investment, NPV decreases strictly.
+    // Bisect over the representable range without imposing the mixed-flow scan limits.
+    if (initialInvestment > 0 && cashFlows.every((flow) => flow >= 0)) {
+        let low = Math.log(Number.EPSILON / 2);
+        let high = Math.log(Number.MAX_VALUE);
+        const aboveCost = (u: number): boolean => {
+            const discount = Math.exp(-u);
+            let present = 0;
+            for (let i = cashFlows.length - 1; i >= 0; i--) present = (present + cashFlows[i]!) * discount;
+            return present > initialInvestment;
+        };
+        if (!aboveCost(low) || aboveCost(high)) return null;
+        for (let step = 0; step < IRR_BISECTION_STEPS; step++) {
+            const mid = (low + high) / 2;
+            if (aboveCost(mid)) low = mid;
+            else high = mid;
+        }
+        return Math.expm1((low + high) / 2);
+    }
 
     // Work with the growth factor x = 1 + r = e^u so that the scan covers very
     // negative and very large rates evenly.
@@ -145,7 +166,10 @@ export function paybackPeriods(initialInvestment: number, cashFlows: readonly nu
     for (const [index, flow] of cashFlows.entries()) {
         const period = index + 1;
         const discounted = flow / (1 + rate) ** period;
-        if (balance + discounted >= 0) return index + -balance / discounted;
+        // A final discounted payment can miss exact repayment by a few ulps.
+        if (discounted > 0 && balance + discounted >= -4 * Number.EPSILON * discounted) {
+            return index + Math.min(1, -balance / discounted);
+        }
         balance += discounted;
     }
     return null;
@@ -175,10 +199,11 @@ export function compoundGrowthRate(start: number, end: number, years: number): n
  * @returns The accumulated amount, or `null` when it is not a finite number.
  */
 export function futureValue(presentAmount: number, rate: number, periods: number, payment: number): number | null {
+    const exponent = periods * Math.log1p(rate);
     const total =
         rate === 0
             ? presentAmount + payment * periods
-            : presentAmount * (1 + rate) ** periods + (payment * ((1 + rate) ** periods - 1)) / rate;
+            : presentAmount * Math.exp(exponent) + payment * (Math.expm1(exponent) / rate);
     return Number.isFinite(total) ? total : null;
 }
 
@@ -193,7 +218,7 @@ export function futureValue(presentAmount: number, rate: number, periods: number
 export function loanPayment(principal: number, rate: number, periods: number): number | null {
     if (periods <= 0) return null;
     if (rate === 0) return principal / periods;
-    const payment = (principal * rate) / (1 - (1 + rate) ** -periods);
+    const payment = (principal * rate) / -Math.expm1(-periods * Math.log1p(rate));
     return Number.isFinite(payment) ? payment : null;
 }
 
@@ -202,8 +227,9 @@ export function loanPayment(principal: number, rate: number, periods: number): n
  * exact `100` computed as `100.00000000000001` still gives 100 and not 101.
  *
  * @param value - A non-negative quotient.
- * @returns The smallest integer that is not below `value`, ignoring noise beyond 12 significant digits.
+ * @returns The ceiling, allowing only machine-scale noise near an integer.
  */
 export function ceilStable(value: number): number {
-    return Math.ceil(Number(value.toPrecision(12)));
+    const floor = Math.floor(value);
+    return value - floor <= Number.EPSILON * value ? floor : Math.ceil(value);
 }
