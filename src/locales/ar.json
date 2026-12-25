@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "فريق المشروع"
+    },
+    "aboutVersion": {
+        "message": "الإصدار $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "من إنشاء Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "مفتوح المصدر، رخصة Apache 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "الشيفرة المصدرية والمشكلات والتحديثات"
+    },
     "extName": {
         "message": "Valora – حاسبات الأعمال"
     },
