@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "Project credits"
+    },
+    "aboutVersion": {
+        "message": "Version $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "Created by Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "Open source, Apache License 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "Source code, issues and updates"
+    },
     "extName": {
         "message": "Valora – Business Calculator",
         "description": "Extension name shown in the browser and the Web Store."
