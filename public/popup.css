@@ -320,9 +320,55 @@ button:disabled {
 .icon-button {
     display: grid;
     place-items: center;
+    flex: none;
     width: 28px;
     height: 28px;
     padding: 0;
+}
+
+/* The credits dialog keeps the current calculator and keyboard focus intact. */
+#about-view {
+    width: 410px;
+    max-height: calc(100% - 32px);
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--text);
+    box-shadow: 0 12px 40px #0003;
+    overflow-wrap: anywhere;
+}
+
+#about-view::backdrop {
+    background: rgb(8 24 20 / 45%);
+}
+
+.about-head,
+.about-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.about-head h2 {
+    font-size: 17px;
+    margin-bottom: 2px;
+}
+
+.about-attribution {
+    display: grid;
+    gap: 3px;
+}
+
+.about-actions {
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.about-actions a {
+    color: var(--accent);
+    text-underline-offset: 3px;
 }
 
 /* Results. */
