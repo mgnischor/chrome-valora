@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: tests/sources.test.ts
     Description: Unit tests for the central bank feeds: request URLs and the reading of real answers.
