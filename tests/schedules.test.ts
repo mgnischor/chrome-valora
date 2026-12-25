@@ -192,13 +192,16 @@ describe("futureValueSchedule", () => {
 describe("calculators with a schedule", () => {
     const withSchedule = CALCULATORS.map((item) => getCalculator(item.id)).filter((c) => c.schedule !== undefined);
 
-    it("are the loan, amortization, depreciation, investment and future value calculators", () => {
+    it("includes financial schedules and statistical tables", () => {
         expect(withSchedule.map((calculator) => calculator.id).sort()).toEqual([
             "amortization",
             "depreciation",
             "futureValue",
             "investment",
             "loan",
+            "regression",
+            "smoothing",
+            "summaryStats",
         ]);
     });
 
