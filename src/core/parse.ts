@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: src/core/parse.ts
     Description: Locale-aware parsing of the numbers and number lists typed into the calculators.
@@ -176,22 +176,21 @@ function isThousandsSeparator(integerPart: string, fractionPart: string): boolea
  */
 export function parseNumber(text: string, decimal: DecimalSeparator): number | null {
     if (text.length > MAX_TEXT_LENGTH) return null;
-    let body = normalizeScript(text, decimal)
-        .trim()
-        .replace(CURRENCY_PREFIX, "")
-        .replace(CURRENCY_SUFFIX, "")
-        .replace(IGNORED, "");
+    let body = normalizeScript(text, decimal).trim().replace(CURRENCY_PREFIX, "").replace(CURRENCY_SUFFIX, "").trim();
+    body = body.replace(/^\p{Sc}\s*(?=\()/u, "").replace(/(?<=\))\s*\p{Sc}$/u, "");
     let negative = false;
 
     const parenthesized = /^\((.*)\)$/.exec(body);
     if (parenthesized) {
         negative = true;
-        body = parenthesized[1]!;
+        body = parenthesized[1]!.trim().replace(CURRENCY_PREFIX, "").replace(CURRENCY_SUFFIX, "");
     }
+    body = body.replace(IGNORED, "");
     const sign = /^[-+−]/.exec(body);
     if (sign) {
-        negative = negative !== (sign[0] !== "+");
-        body = body.slice(1);
+        if (parenthesized) return null;
+        negative = sign[0] !== "+";
+        body = body.slice(1).replace(CURRENCY_PREFIX, "");
     }
     if (!/^[\d.,]+$/.test(body) || !/\d/.test(body)) return null;
 
