@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "프로젝트 크레딧"
+    },
+    "aboutVersion": {
+        "message": "버전 $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "제작: Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "오픈 소스, Apache 라이선스 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "소스 코드, 이슈 및 업데이트"
+    },
     "extName": {
         "message": "Valora – 비즈니스 계산기"
     },
