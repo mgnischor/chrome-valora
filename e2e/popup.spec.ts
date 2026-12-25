@@ -79,6 +79,64 @@ function answer(seen: string[], body: string | ((url: string) => string)) {
 }
 
 test.describe("opening the popup", () => {
+    test("shows localized credits and returns focus without losing inputs", async ({ page }) => {
+        await open(page, "?lang=pt-BR");
+        await openExample(page, "netSalary");
+        const button = page.getByRole("button", { name: "Créditos do projeto" });
+        await button.click();
+        const dialog = page.getByRole("dialog");
+        await expect(dialog).toContainText("Miguel Nischor");
+        await expect(dialog).toContainText("Versão 1.2.3");
+        await expect(dialog).toContainText("Apache");
+        await expect(dialog.getByRole("link")).toHaveAttribute("href", "https://github.com/mgnischor/chrome-valora");
+        await page.keyboard.press("Escape");
+        await expect(button).toBeFocused();
+        await button.click();
+        await page.locator("#about-back").click();
+        await expect(dialog).toBeHidden();
+        await expect(page.locator("#field-salary")).toHaveValue("6000");
+    });
+
+    test("rejects a saved Brazilian selection outside Brazil even with BRL or Portuguese translations", async ({ page }) => {
+        await open(page, "?lang=pt-PT&last=selicYield");
+        await expect(page.locator("#calculator")).toHaveValue("roi");
+        await expect(page.locator("#market")).toBeHidden();
+        await setCurrency(page, "BRL");
+        await expect(page.locator("#calculator option[value=selicYield]")).toHaveCount(0);
+        await open(page, "?lang=en-US&last=netSalary");
+        await expect(page.locator("#calculator")).toHaveValue("roi");
+        await expect(page.locator("#field-salary")).toHaveCount(0);
+        await open(page, "?lang=pt-BR&last=netSalary");
+        await expect(page.locator("#calculator")).toHaveValue("netSalary");
+    });
+
+    test("preserves drafts and scenarios while Brazilian calculators are unavailable", async ({ page }) => {
+        await open(page);
+        const language = async (code: string, count: number) => {
+            await page.locator("#settings-open").click();
+            await page.locator("#language").selectOption(code);
+            await expect(page.locator("#calculator option")).toHaveCount(count);
+            await page.locator("#settings-back").click();
+        };
+        await language("pt_BR", 91);
+        await openExample(page, "netSalary");
+        await page.locator("#field-salary").fill("7234,56");
+        await page.locator("#details-open").click();
+        await page.locator("#tab-scenarios").click();
+        await page.locator("#scenario-name").fill("Salário anterior");
+        await page.locator("#scenario-save").click();
+        await page.locator("#details-back").click();
+        await language("es", 78);
+        await expect(page.locator("#calculator")).toHaveValue("roi");
+        await expect(page.locator("#field-salary")).toHaveCount(0);
+        await language("pt_BR", 91);
+        await page.locator("#calculator").selectOption("netSalary");
+        await expect(page.locator("#field-salary")).toHaveValue("7234,56");
+        await page.locator("#details-open").click();
+        await page.locator("#tab-scenarios").click();
+        await expect(page.locator("#scenario-table thead")).toContainText("Salário anterior");
+    });
+
     test("shows the first calculator and calculates its example without console errors", async ({ page }) => {
         const problems: string[] = [];
         page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
@@ -116,6 +174,14 @@ test.describe("every language", () => {
             await page.locator("#settings-back").click();
             await expect(page.locator("html")).toHaveAttribute("lang", locale.tag);
             await expect(page.locator("html")).toHaveAttribute("dir", locale.dir);
+            const brazil = locale.code === "pt_BR";
+            await expect(page.locator("#calculator option")).toHaveCount(brazil ? 91 : 78);
+            await expect(page.locator("#calculator optgroup")).toHaveCount(brazil ? 8 : 6);
+            await expect(page.locator("#calculator option[value=selicYield]")).toHaveCount(brazil ? 1 : 0);
+            await expect(page.locator("#calculator option[value=netSalary]")).toHaveCount(brazil ? 1 : 0);
+            await page.locator("#about-open").click();
+            await expect(page.locator("#about-version")).toContainText("1.2.3");
+            await page.locator("#about-back").click();
 
             const problems = await page.evaluate(async () => {
                 const calculator = document.getElementById("calculator") as HTMLSelectElement;
@@ -171,11 +237,11 @@ test.describe("every language", () => {
 
 test.describe("calculators", () => {
     test("calculates CLT examples in reais with an unrelated display currency", async ({ page }) => {
-        await open(page);
+        await open(page, "?lang=pt-BR");
         await setCurrency(page, "EUR");
         for (const [id, expected] of [
-            ["netSalary", "R$4,875.53"], ["inss", "R$641.50"], ["irrf", "R$332.97"],
-            ["thirteenth", "R$4,500.00"], ["vacation", "R$5,333.33"], ["overtime", "R$225.00"],
+            ["netSalary", "R$ 4.875,53"], ["inss", "R$ 641,50"], ["irrf", "R$ 332,97"],
+            ["thirteenth", "R$ 4.500,00"], ["vacation", "R$ 5.333,33"], ["overtime", "R$ 225,00"],
         ]) {
             await openExample(page, id);
             await expect(page.locator("#headline-value")).toHaveText(expected);
@@ -197,22 +263,22 @@ test.describe("calculators", () => {
     });
 
     test("the new calculators work out their examples", async ({ page }) => {
-        await open(page);
+        await open(page, "?lang=pt-BR");
         await openExample(page, "priceFormation");
-        await expect(page.locator("#headline-value")).toHaveText("$120.00");
+        await expect(page.locator("#headline-value")).toHaveText("R$ 120,00");
         await openExample(page, "simplesNacional");
-        await expect(page.locator("#result-list")).toContainText("8.20%");
+        await expect(page.locator("#result-list")).toContainText("8,20%");
         await openExample(page, "employerCost");
-        await expect(page.locator("#headline-value")).toHaveText("R$8,344.44");
+        await expect(page.locator("#headline-value")).toHaveText("R$ 8.344,44");
         await openExample(page, "policyYield");
-        await expect(page.locator("#headline-value")).toContainText("11,481.05");
+        await expect(page.locator("#headline-value")).toContainText("11.481,05");
     });
 
     test("the Brazilian calculators stay in reais whatever currency is chosen", async ({ page }) => {
-        await open(page);
+        await open(page, "?lang=pt-BR");
         await setCurrency(page, "EUR");
         await openExample(page, "employerCost");
-        await expect(page.locator("#headline-value")).toHaveText("R$8,344.44");
+        await expect(page.locator("#headline-value")).toHaveText("R$ 8.344,44");
         await openExample(page, "policyYield");
         await expect(page.locator("#headline-value")).toContainText("€");
     });
@@ -271,16 +337,16 @@ test.describe("live rates by country", () => {
                     : '[{"data":"01/10/2026","valor":"4.63"}]';
             await answer(seen, body)(route);
         });
-        await open(page);
+        await open(page, "?lang=pt-BR");
         await setCurrency(page, "EUR");
         await openExample(page, "realReturn");
         await page.locator("#reset").click();
         await expect(page.locator("#market-text")).toContainText("BCB");
         await page.locator("#market-action").click();
-        await expect(page.locator("#market-text")).toContainText("CDI 13.65%");
-        await expect(page.locator("#market-text")).toContainText("IPCA 4.63%");
-        await expect(page.locator("#field-cdi")).toHaveValue("13.65");
-        await expect(page.locator("#field-ipca")).toHaveValue("4.63");
+        await expect(page.locator("#market-text")).toContainText("CDI 13,65%");
+        await expect(page.locator("#market-text")).toContainText("IPCA 4,63%");
+        await expect(page.locator("#field-cdi")).toHaveValue("13,65");
+        await expect(page.locator("#field-ipca")).toHaveValue("4,63");
         expect(new Set(seen.map((url) => new URL(url).hostname))).toEqual(new Set(["api.bcb.gov.br"]));
     });
 
@@ -386,7 +452,7 @@ test.describe("live rates by country", () => {
             ecb.push(route.request().url());
             await route.abort();
         });
-        await open(page);
+        await open(page, "?lang=pt-BR");
         await setCurrency(page, "EUR");
         await openExample(page, "selicYield");
         await page.locator("#settings-open").click();
@@ -458,7 +524,7 @@ test.describe("live rates by country", () => {
             await answer([], body)(route).catch(() => undefined);
             served += 1;
         });
-        await open(page);
+        await open(page, "?lang=pt-BR");
         await openExample(page, "selicYield");
         await page.locator("#reset").click();
         await page.locator("#settings-open").click();
