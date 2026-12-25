@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: src/core/calculators.ts
     Description: The catalogue of business calculators: inputs, outputs and formulas.
@@ -71,6 +71,8 @@ import {
     investmentSchedule,
     loanSchedule,
 } from "./schedules";
+import { METRICS } from "./metrics";
+import { employeeInss, monthlyIrrf, overtimePay, takeHomePay, thirteenthPay, vacationPay } from "./payroll";
 import type { Calculator, CategoryRatings, FieldSpec, GroupId, RatingBands, Values } from "./types";
 
 /** Calculators are listed under these headings, in this order. */
@@ -773,13 +775,83 @@ const priceFormation = define({
             num(values, "commission") +
             num(values, "otherExpenses") +
             num(values, "margin");
-        const price = deductions < 1 ? cost / (1 - deductions) : null;
+        const price = 1 - deductions > Number.EPSILON ? cost / (1 - deductions) : null;
         return {
             price,
             profit: price === null ? null : price * num(values, "margin"),
             markupMultiplier: price === null ? null : divide(price, cost),
             deductions,
         };
+    },
+});
+
+// Keep intermediate payroll calculations exact in integer cents.
+const salaryField = positiveAmount("salary", 6_000, { currency: "BRL", max: 1_000_000_000 });
+const dependentsField: FieldSpec = { id: "dependents", kind: "integer", min: 0, default: 0, example: 1 };
+const payrollOutputs = (...ids: string[]) => ids.map((id) => ({ id, kind: "currency" as const, currency: "BRL" }));
+
+const netSalary = define({
+    id: "netSalary",
+    group: "brazil",
+    fields: [salaryField, dependentsField, amount("other", 150, { currency: "BRL", default: 0, max: 1_000_000_000 })],
+    outputs: payrollOutputs("net", "inss", "irrf", "fgts"),
+    calculate(values) {
+        return takeHomePay(num(values, "salary"), num(values, "dependents"), num(values, "other"));
+    },
+});
+
+const inss = define({
+    id: "inss",
+    group: "brazil",
+    fields: [salaryField],
+    outputs: payrollOutputs("inss", "band1", "band2", "band3", "band4"),
+    calculate(values) {
+        return employeeInss(num(values, "salary"));
+    },
+});
+
+const irrf = define({
+    id: "irrf",
+    group: "brazil",
+    fields: [salaryField, dependentsField],
+    outputs: payrollOutputs("irrf", "deduction", "base", "tax", "reduction"),
+    calculate(values) {
+        return monthlyIrrf(num(values, "salary"), num(values, "dependents"));
+    },
+});
+
+const thirteenth = define({
+    id: "thirteenth",
+    group: "brazil",
+    fields: [salaryField, { id: "months", kind: "integer", min: 0, max: 12, example: 9 }],
+    outputs: payrollOutputs("gross"),
+    calculate(values) {
+        return thirteenthPay(num(values, "salary"), num(values, "months"));
+    },
+});
+
+const vacation = define({
+    id: "vacation",
+    group: "brazil",
+    fields: [salaryField, { id: "days", kind: "integer", min: 1, max: 30, example: 20 }],
+    outputs: payrollOutputs("gross", "pay", "bonus"),
+    calculate(values) {
+        return vacationPay(num(values, "salary"), num(values, "days"));
+    },
+});
+
+const overtime = define({
+    id: "overtime",
+    group: "brazil",
+    fields: [
+        salaryField,
+        { id: "divisor", kind: "number", min: 1, default: 220, example: 220 },
+        { id: "hours", kind: "number", min: 0, example: 5.5 },
+        percent("premium", 0.5, { min: 0.5, default: 0.5 }),
+    ],
+    outputs: payrollOutputs("gross", "hourly", "extra"),
+    calculate(values) {
+        return overtimePay(num(values, "salary"), num(values, "divisor"), num(values, "hours"), num(values, "premium"));
     },
 });
 
@@ -1240,12 +1312,13 @@ const rates = define({
     ],
     calculate(values) {
         const compounding = num(values, "compounding");
-        const effectiveAnnual = (1 + num(values, "nominalRate") / compounding) ** compounding - 1;
+        const logGrowth = compounding * Math.log1p(num(values, "nominalRate") / compounding);
+        const effectiveAnnual = Math.expm1(logGrowth);
         return {
             effectiveAnnual,
-            monthlyEquivalent: (1 + effectiveAnnual) ** (1 / 12) - 1,
-            dailyEquivalent: (1 + effectiveAnnual) ** (1 / BUSINESS_DAYS_PER_YEAR) - 1,
-            realRate: (1 + effectiveAnnual) / (1 + num(values, "inflation")) - 1,
+            monthlyEquivalent: Math.expm1(logGrowth / 12),
+            dailyEquivalent: Math.expm1(logGrowth / BUSINESS_DAYS_PER_YEAR),
+            realRate: Math.expm1(logGrowth - Math.log1p(num(values, "inflation"))),
         };
     },
 });
@@ -1324,7 +1397,14 @@ export const CALCULATORS = [
     currencyVsPolicy,
     priceFormation,
     employerCost,
+    netSalary,
+    inss,
+    irrf,
+    thirteenth,
+    vacation,
+    overtime,
     simplesNacional,
+    ...METRICS,
 ] as const;
 
 /** The id of a calculator. */
