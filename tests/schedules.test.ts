@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: tests/schedules.test.ts
     Description: Unit tests for the period-by-period tables and the what-if analysis.
@@ -42,6 +42,13 @@ const sum = (numbers: readonly number[]) => numbers.reduce((total, value) => tot
 const column = (rows: readonly (readonly number[])[], index: number) => rows.map((row) => row[index]!);
 
 describe("loanSchedule", () => {
+    it("retires the remaining principal even on long, high-rate loans", () => {
+        const rows = loanSchedule(1000, 0.1, 600)!.rows;
+        const last = rows[599]!;
+        expect(rows[598]![4]).toBeCloseTo(100 / 1.1, 8);
+        expect(last[3]).toBeCloseTo(rows[598]![4]!, 8);
+        expect(amortizationSchedule(1000, 0.1, 600)!.rows[598]![2]).toBeCloseTo(last[3]!, 8);
+    });
     const monthlyRate = 0.065 / 12;
     const table = loanSchedule(200_000, monthlyRate, 360)!;
 
