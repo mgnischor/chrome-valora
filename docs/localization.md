@@ -1,8 +1,37 @@
+<!--
+    Valora Chrome Extension
+    Copyright (C) 2026-2027 Miguel Nischor
+
+    File: docs/localization.md
+    Description: Translation catalog, locale conventions and review status.
+    Author: Miguel Nischor <miguel@nischor.com.br>
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+
 # Localization
 
 Valora is translated into the same 31 languages as Padlock. This page records the decisions behind the
 translations, so that later edits stay consistent. How the translations are stored and loaded is described in
 the README ([Localization](../README.md#localization)).
+
+## Calculator availability
+
+The 78 general calculators are available in every language. The `markets` and `brazil` groups
+require an explicit `pt_BR` selection or automatic mode with a `pt-BR` browser. Other Portuguese
+regions can share the translation without enabling Brazilian rules. The display currency remains
+independent. All catalogs retain their full set of messages so switching languages preserves
+field identifiers, drafts and scenarios.
 
 ## Principles
 
@@ -105,5 +134,3 @@ The per-language Chrome Web Store listing (long description, screenshots) is not
 yet. The extension name and description of the 26 languages that Chrome supports are generated from the
 catalogs into `_locales` at build time; Punjabi, Urdu, Javanese, Bhojpuri and Hausa show English in Chrome's own
 screens because Chrome has no UI language for them. The extension itself is fully translated.
-
-<!-- Copyright (C) 2026-2027 Miguel Nischor -->
