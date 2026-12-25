@@ -1,3 +1,24 @@
+<!--
+    Valora Chrome Extension
+    Copyright (C) 2026-2027 Miguel Nischor
+
+    File: README.md
+    Description: Installation, calculator reference and development guide in English.
+    Author: Miguel Nischor <miguel@nischor.com.br>
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+
 # Valora – Business Calculator
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es-ES.md)
@@ -7,6 +28,9 @@ investment, margins and pricing, liquidity, leverage, investment appraisal, fina
 and taxes. Everything is computed on your device.
 
 ## Features
+
+- **Calculator availability** — All 31 languages offer 78 general calculators. To enable the 13 Brazilian market, payroll and tax calculators, select **Português (Brasil)** in Settings or use Automatic with Chrome set to `pt-BR`. Choosing BRL alone does not enable them. Switching away from a Brazilian calculator returns you to ROI and keeps your drafts and saved scenarios.
+- **Project credits** — Use the information button beside Settings to see the installed version, author, license and GitHub link. Press Escape or Back to return.
 
 - **91 calculators in eight groups**, each with its formula shown under the results:
   The table lists the original 35. See [50 additional calculators](#50-additional-calculators) · [6 — Brazilian CLT payroll](#brazilian-clt-payroll).
@@ -190,7 +214,7 @@ After a rebuild, press the reload button on the extension's card in `chrome://ex
 The browser tests (`e2e/`) drive the built popup in the Chrome that is installed on the machine, so nothing
 has to be downloaded; set `PW_CHANNEL` to use another channel (`chrome-beta`, `msedge`) or an empty value
 for Playwright's own Chromium (`npx playwright install chromium`). They serve `dist/` with a small stand-in for the `chrome.*` APIs
-(`e2e/stub.js`), check the layout of every calculator in all 31 languages (including right-to-left), and
+(`e2e/stub.js`), check the layout of the calculators available in each of the 31 languages (including right-to-left), and
 exercise live rates by country with the central banks' answers mocked, the schedule, what-if and scenarios
 views and the CSV export.
 
@@ -487,5 +511,3 @@ uses Simplified, and everything else falls back to English.
 ## License
 
 Apache License 2.0. See [`LICENSE.md`](LICENSE.md).
-
-<!-- Copyright (C) 2026-2027 Miguel Nischor -->
