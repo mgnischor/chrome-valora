@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "Projektmitwirkende"
+    },
+    "aboutVersion": {
+        "message": "Version $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "Erstellt von Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "Open Source, Apache-Lizenz 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "Quellcode, Probleme und Updates"
+    },
     "extName": {
         "message": "Valora – Geschäftsrechner"
     },
