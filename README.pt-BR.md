@@ -29,11 +29,11 @@ financiamentos. Tudo é calculado no seu dispositivo.
 
 ## Recursos
 
-- **Disponibilidade das calculadoras** — As 78 calculadoras gerais estão disponíveis nos 31 idiomas. Para habilitar as 13 calculadoras brasileiras de mercado, folha e impostos, selecione **Português (Brasil)** nas configurações ou use o modo automático com o Chrome em `pt-BR`. Escolher BRL por si só não as habilita. Se a calculadora aberta ficar indisponível ao trocar de idioma, o popup volta ao ROI e preserva os rascunhos e cenários salvos.
+- **Disponibilidade das calculadoras** — As 93 calculadoras gerais estão disponíveis nos 31 idiomas. Para habilitar as 13 calculadoras brasileiras de mercado, folha e impostos, selecione **Português (Brasil)** nas configurações ou use o modo automático com o Chrome em `pt-BR`. Escolher BRL por si só não as habilita. Se a calculadora aberta ficar indisponível ao trocar de idioma, o popup volta ao ROI e preserva os rascunhos e cenários salvos.
 - **Créditos do projeto** — O botão de informações ao lado das configurações mostra a versão instalada, o autor, a licença e o link do GitHub. Use Esc ou Voltar para retornar.
 
-- **91 calculadoras em oito grupos**, cada uma com a fórmula exibida abaixo dos resultados:
-  A tabela lista as 35 originais. Veja [50 calculadoras adicionais](#50-calculadoras-adicionais) · [6 — Folha CLT no Brasil](#folha-clt-no-brasil).
+- **106 calculadoras em nove grupos**, cada uma com a fórmula exibida abaixo dos resultados:
+  A tabela lista as 35 originais. Veja [50 calculadoras adicionais](#50-calculadoras-adicionais) · [6 — Folha CLT no Brasil](#folha-clt-no-brasil) · [15 — Estatística](#estatística).
 
     | Grupo                                 | Calculadoras                                                                                                                                                                                                                                     |
     | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -84,6 +84,36 @@ financiamentos. Tudo é calculado no seu dispositivo.
   você ative as taxas ao vivo.
 - Abra o popup com `Ctrl+Shift+K` (`Command+Shift+K` no macOS); altere o atalho em
   `chrome://extensions/shortcuts`.
+
+## Estatística
+
+Selecione uma das 15 calculadoras de **Estatística** e clique em **Exemplo**. Cole até 120 observações por lista, uma por linha ou separadas por ponto e vírgula. Por exemplo, `2,5; 4; 4; 5,5` tem média, mediana e moda iguais a 4. Em análises pareadas, a posição de cada elemento liga as duas listas.
+
+Em **Mais → Tabela**, consulte e exporte as frequências, os resíduos da regressão ou a série suavizada, conforme a calculadora. Os campos com % usam percentuais (95 para 95%). As probabilidades, as proporções e o coeficiente de variação são frações (0,25 equivale a 25%).
+
+| Calculadora | Resultados | Fórmulas |
+| --- | --- | --- |
+| Resumo e frequências | Média · Mediana · Moda única · Observações · Soma · Mínimo · Máximo · Amplitude | `x̄ = Σx / n · Q₂ = P₅₀ · fᵢ = nᵢ / n · R = max − min` |
+| Variância e desvio padrão | Desvio padrão (σ) · Variância (σ²) · Desvio padrão amostral · Variância amostral · Coeficiente de variação · Desvio absoluto mediano | `S = Σ(x − x̄)² · σ² = S/n · s² = S/(n−1) · CV = σ/x̄ · MAD = P₅₀(∣x − Q₂∣)` |
+| Percentis, quartis e valores atípicos | Valor do percentil · 1º quartil · Mediana · 3º quartil · Amplitude interquartil · Limite inferior · Limite superior · Valores atípicos | `h = 1 + (n−1)p · IQR = Q₃ − Q₁ · [Q₁ − 1.5 IQR, Q₃ + 1.5 IQR]` |
+| Média ponderada | Média ponderada · Soma dos pesos · Variância (σ²) · Desvio padrão (σ) | `μ = Σ(wx) / Σw · σ² = Σ[w(x − μ)²] / Σw` |
+| Médias geométrica, harmônica e quadrática | Média geométrica · Média harmônica · Média quadrática · Média | `G = exp[Σ ln(x)/n] · H = n/Σ(1/x) · RMS = √(Σx²/n)` |
+| Assimetria e curtose | Assimetria · Excesso de curtose · Assimetria ajustada · Excesso ajustado | `z = (x−x̄)/σ · g₁ = Σz³/n · g₂ = Σz⁴/n − 3 · G₁ = g₁√[n(n−1)]/(n−2) · G₂ = (n−1)[(n+1)g₂+6]/[(n−2)(n−3)]` |
+| Correlação e covariância | Correlação de Pearson · Correlação de Spearman · Covariância populacional · Covariância amostral · Determinação (R²) | `Sxy = Σ(x−x̄)(y−ȳ) · r = Sxy/√(Sxx Syy) · ρ = r(rank X, rank Y)` |
+| Regressão linear simples | Y estimado · Inclinação · Intercepto · Determinação (R²) · Soma dos erros quadráticos · Raiz do erro quadrático médio | `ŷ = a + bx · b = Sxy/Sxx · a = ȳ−bx̄ · SSE = Σ(y−ŷ)² · RMSE = √(SSE/n)` |
+| Distribuição normal e escore Z | Escore Z · P(X ≤ x) · P(X ≥ x) · Probabilidade bilateral · Densidade f(x) | `z = (x−μ)/σ · P(X ≤ x) = Φ(z) · f(x) = exp(−z²/2) / (σ√(2π))` |
+| Distribuição binomial | P(X = k) · P(X ≤ k) · P(X ≥ k) · Média · Variância (σ²) · Desvio padrão (σ) | `P(X=k) = C(n,k) pᵏ (1−p)^(n−k) · μ = np · σ² = np(1−p)` |
+| Distribuição de Poisson | P(X = k) · P(X ≤ k) · P(X ≥ k) · Média · Variância (σ²) · Desvio padrão (σ) | `P(X=k) = exp(−λ) λᵏ / k! · μ = σ² = λ` |
+| Teste t e intervalo da média | Média · Erro padrão · Limite inferior · Limite superior · Estatística t · Graus de liberdade · Valor-p bilateral · t crítico | `SE = s/√n · t = (x̄−μ₀)/SE · IC = x̄ ± t* SE · p = 2P(T ≥ ∣t∣)` |
+| Intervalo de Wilson para proporção | Proporção observada · Limite inferior · Limite superior · Z crítico | `p̂ = k/n · IC = [p̂ + z²/(2n) ± z√(p̂(1−p̂)/n + z²/(4n²))] / (1+z²/n)` |
+| Tamanho da amostra para proporção | Amostra mínima · População ilimitada · Z crítico | `n₀ = z²p(1−p)/e² · n = ⌈Nn₀/(N+n₀−1)⌉ · N = 0 → ⌈n₀⌉` |
+| Média móvel e suavização exponencial | Média móvel · Suavização exponencial | `MAₜ = Σ(xₜ₋ᵢ, i=0…m−1)/m · S₁ = x₁ · Sₜ = αxₜ + (1−α)Sₜ₋₁` |
+
+A variância populacional divide por n e a amostral por n−1. A moda só é exibida se houver um único valor mais frequente e repetido. Dados constantes impedem a correlação e o teste t. A regressão exige variação em X. A binomial aceita até 10.000 tentativas. Em Poisson, λ e k vão de 0 a 10.000. A confiança máxima é 99,99%. A estimativa do tamanho amostral usa aproximação normal e arredonda para cima após a correção para população finita.
+
+Referências · [R — quantis](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html) · [NIST — Student t](https://itl.nist.gov/div898/handbook/eda/section3/eda352.htm) · [NIST — Wilson](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+
+[statistics.ts](src/core/statistics.ts) · [distributions.ts](src/core/distributions.ts) · [statistics.test.ts](tests/statistics.test.ts)
 
 ## Folha CLT no Brasil
 
