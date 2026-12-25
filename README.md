@@ -8,7 +8,8 @@ and taxes. Everything is computed on your device.
 
 ## Features
 
-- **35 calculators in eight groups**, each with its formula shown under the results:
+- **91 calculators in eight groups**, each with its formula shown under the results:
+  The table lists the original 35. See [50 additional calculators](#50-additional-calculators) · [6 — Brazilian CLT payroll](#brazilian-clt-payroll).
 
     | Group                         | Calculators                                                                                                                                                                                                 |
     | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -22,8 +23,7 @@ and taxes. Everything is computed on your device.
     | Brazil: payroll & taxes       | Employee cost (CLT) · Simples Nacional tax                                                                                                                                                                  |
 
 - **Numbers the way you type them** – `1,234.56`, `1.234,56`, `1 234,56`, `R$ 1.500`, `12,5%` and
-  `(300)` for −300 are all understood, and ambiguous cases such as `1.234` are resolved by your browser's
-  language (`src/core/parse.ts`).
+  `(300)` for −300 are all understood, and ambiguous cases such as `1.234` are resolved by the active language (`src/core/parse.ts`).
 - **Policy rates and dollar quotes from the central bank of your currency** (optional, off by default) – turn on
   _live rates_ and the rate fields of the market calculators fill themselves in, from the Central Bank of
   Brazil, the ECB, the Fed, the Bank of England, the Bank of Canada, the National Bank of Poland and others,
@@ -59,12 +59,113 @@ and taxes. Everything is computed on your device.
 - Open the popup with `Ctrl+Shift+K` (`Command+Shift+K` on macOS); rebind it at
   `chrome://extensions/shortcuts`.
 
+## Brazilian CLT payroll
+
+All six calculators use Brazilian reais (BRL). Monthly 2026 estimates assume one ordinary CLT job, fully taxable fixed pay and one payment per month. They exclude alimony, concurrent jobs, variable pay averages and special collective bargaining terms.
+
+- **Take-home pay · CLT 2026** — The employer deposits 8% FGTS. Other deductions reduce take-home pay without changing tax bases.
+- **Employee INSS · 2026** — Applies 7.5%, 9%, 12% and 14% progressively up to R$8,475.55, truncating each band to two decimals. Maximum contribution of R$988.07.
+- **Monthly IRRF · 2026** — Uses the larger of R$607.20 and INSS plus R$189.59 per dependent, capped at gross pay. Gross income determines relief, which eliminates tax up to R$5,000 and tapers off by R$7,350. Withholdings up to R$10 are waived.
+- **Proportional 13th salary · CLT** — Gross salary × eligible months ÷ 12. Count months with at least 15 days of service.
+- **Vacation pay · CLT** — Salary ÷ 30 × days of leave, plus the statutory third. Gross, excluding conversion of leave to cash.
+- **Overtime · CLT** — Salary ÷ monthly divisor × (1 + premium) × decimal hours. Adjust the divisor to the work schedule. Minimum premium of 50%. Gross amount before indirect effects.
+
+With R$6,000 gross, one dependent and R$150 in other deductions, the example gives R$641.50 INSS, R$332.97 IRRF and **R$4,875.53 take-home pay**.
+
+Official sources · [INSS](https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal/tabela-de-contribuicao-mensal) · [eSocial](https://www.gov.br/esocial/pt-br/empresas/perguntas-frequentes/historico-de-perguntas-frequentes) · [Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026) · [Lei 9.430, art. 67](https://planalto.gov.br/ccivil_03/leis/l9430compilada.htm) · [FGTS](https://www.fgts.gov.br/Paginas/subpaginas/recolhimento-empregado.aspx) · [Ministério do Trabalho](https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/perguntas-frequentes) · [13º](https://www.gov.br/esocial/pt-br/centrais-de-conteudo/legislacao/empresas/sei_me-11826535-nota-tecnica.pdf) · [Férias](https://portalfat.trabalho.gov.br/programas-e-acoes-2/programa-de-protecao-do-emprego-ppe/perguntas-frequentes/ferias-anuais-e-coletivas/)
+
+[src/core/payroll.ts](src/core/payroll.ts) · [tests/payroll.test.ts](tests/payroll.test.ts)
+
+## 50 additional calculators
+
+Choose a calculator and click **Example** to try it. The letters in the formulas follow the input order. Enter 10 for 10%. Use the same currency and reporting period throughout.
+
+Annual payments occur at year-end unless specified. Perpetuities start in one year. EV uses market capitalization plus financial debt less cash. EBITDA equals EBIT plus depreciation and amortization. Turnover of payables uses cost of sales as a proxy for purchases.
+
+Definitions · [src/core/metrics.ts](src/core/metrics.ts) · [tests/metrics.test.ts](tests/metrics.test.ts)
+
+### Investment & financing
+
+| Calculator | Inputs (A, B, …) | Formula |
+| --- | --- | --- |
+| Simple interest | Initial amount · Annual interest rate · Years | `A × B × C` |
+| Present value of a lump sum | Future value · Annual interest rate · Years | `A ÷ (1 + B)^C` |
+| Present value of end-of-year deposits | Annual payment · Annual interest rate · Years | `A × [1 − (1 + B)^(−C)] ÷ B · B = 0 → A × C` |
+| Present value of start-of-year deposits | Annual payment · Annual interest rate · Years | `A × (1 + B) × [1 − (1 + B)^(−C)] ÷ B · B = 0 → A × C` |
+| Future value of start-of-year deposits | Annual payment · Annual interest rate · Years | `A × (1 + B) × [(1 + B)^C − 1] ÷ B · B = 0 → A × C` |
+| Annual deposit for a savings goal | Future value · Annual interest rate · Years | `A × B ÷ [(1 + B)^C − 1] · B = 0 → A ÷ C` |
+| Annual capital recovery | Initial amount · Annual interest rate · Years | `A × B ÷ [1 − (1 + B)^(−C)] · B = 0 → A ÷ C` |
+| Level perpetuity | Annual payment · Annual interest rate | `A ÷ B` |
+| Growing perpetuity | Annual payment · Annual interest rate · Annual payment growth | `A ÷ (B − C), B > C` |
+| Time to double (years) | Annual interest rate | `ln(2) ÷ ln(1 + A)` |
+
+### Returns
+
+| Calculator | Inputs (A, B, …) | Formula |
+| --- | --- | --- |
+| Enterprise value (EV) | Market capitalization · Financial debt · Cash & equivalents | `A + B − C` |
+| EV / EBITDA | Market capitalization · Financial debt · Cash & equivalents · EBIT · Depreciation & amortization | `(A + B − C) ÷ (D + E)` |
+| EV / Sales | Market capitalization · Financial debt · Cash & equivalents · Net revenue | `(A + B − C) ÷ D` |
+| Price / Earnings | Market capitalization · Net income | `A ÷ B` |
+| Price / Book value | Market capitalization · Shareholders' equity | `A ÷ B` |
+| Price / Sales | Market capitalization · Net revenue | `A ÷ B` |
+| FCFE yield | Free cash flow to equity (FCFE) · Market capitalization | `A ÷ B` |
+| FCFF yield on EV | Free cash flow to the firm (FCFF) · Market capitalization · Financial debt · Cash & equivalents | `A ÷ (B + C − D)` |
+| Residual equity income | Net income · Shareholders' equity · Cost of equity (Ke) | `A − B × C` |
+| Return on capital employed | EBIT · Total assets · Current liabilities | `A ÷ (B − C)` |
+
+### Liquidity & solvency
+
+| Calculator | Inputs (A, B, …) | Formula |
+| --- | --- | --- |
+| Net debt | Financial debt · Cash & equivalents | `A − B` |
+| Net debt / EBITDA | Financial debt · Cash & equivalents · EBIT · Depreciation & amortization | `(A − B) ÷ (C + D)` |
+| Financial debt / Assets | Financial debt · Total assets | `A ÷ B` |
+| Equity ratio | Shareholders' equity · Total assets | `A ÷ B` |
+| Current share of liabilities | Current liabilities · Total liabilities | `A ÷ B` |
+| Non-current asset coverage | Permanent funds · Non-current assets | `A ÷ B` |
+| Cash / Financial debt | Cash & equivalents · Financial debt | `A ÷ B` |
+| Working capital / Sales | Working capital · Net revenue | `A ÷ B` |
+| Defensive interval (days) | Cash & equivalents · Accounts receivable · Days in the period · Cost of goods sold · Operating expenses | `(A + B) × C ÷ (D + E)` |
+| Cash runway (days) | Cash & equivalents · Days in the period · Operating expenses | `A × B ÷ C` |
+
+### Accounting analysis
+
+| Calculator | Inputs (A, B, …) | Formula |
+| --- | --- | --- |
+| Receivables turnover | Net revenue · Average receivables | `A ÷ B` |
+| Payables turnover (COGS) | Cost of goods sold · Average payables | `A ÷ B` |
+| Operating cycle (days) | Average inventory · Cost of goods sold · Average receivables · Net revenue · Days in the period | `(A ÷ B + C ÷ D) × E` |
+| Gross margin return on inventory | Net revenue · Cost of goods sold · Average inventory | `(A − B) ÷ C` |
+| Invested capital turnover | Net revenue · Invested capital | `A ÷ B` |
+| Equity turnover | Net revenue · Shareholders' equity | `A ÷ B` |
+| CapEx intensity | Capital expenditure (CapEx) · Net revenue | `A ÷ B` |
+| Net reinvestment rate | Capital expenditure (CapEx) · Depreciation & amortization · Increase in working capital · NOPAT | `(A − B + C) ÷ D` |
+| Retained earnings / Assets | Retained earnings · Total assets | `A ÷ B` |
+| Interest tax shield | Interest expense · Income tax rate | `A × B` |
+
+### Profitability & pricing
+
+| Calculator | Inputs (A, B, …) | Formula |
+| --- | --- | --- |
+| Total contribution margin | Units sold · Selling price · Variable cost per unit | `A × (B − C)` |
+| Operating profit at sales volume | Units sold · Selling price · Variable cost per unit · Fixed costs | `A × (B − C) − D` |
+| Margin of safety | Net revenue · Variable costs · Fixed costs | `1 − C ÷ (A − B)` |
+| Unit price for target profit | Target profit · Fixed costs · Units sold · Variable cost per unit | `(A + B) ÷ C + D` |
+| Maximum cost at target margin | Selling price · Target margin · Commission on the sale price · Taxes on the sale price | `A × (1 − B − C − D)` |
+| Fixed cost budget for target profit | Net revenue · Variable costs · Target profit | `A − B − C` |
+| Sales commission amount | Units sold · Selling price · Commission on the sale price | `A × B × C` |
+| Unit proceeds after taxes and commission | Selling price · Taxes on the sale price · Commission on the sale price | `A × (1 − B − C)` |
+| Unit cost including fixed costs | Variable cost per unit · Fixed costs · Units sold | `A + B ÷ C` |
+| FCFF margin | Free cash flow to the firm (FCFF) · Net revenue | `A ÷ B` |
+
 ## Install (from source)
 
-Requires Node.js 20.12 or newer.
+The extension requires Chrome 116 or later. For development, use Node.js 24 and npm.
+Vitest 5 (package-lock.json) — Node.js `^22.12.0 || ^24.0.0 || >=26.0.0`.
 
 ```bash
-npm install
+npm ci
 npm run build
 ```
 
@@ -88,7 +189,7 @@ After a rebuild, press the reload button on the extension's card in `chrome://ex
 
 The browser tests (`e2e/`) drive the built popup in the Chrome that is installed on the machine, so nothing
 has to be downloaded; set `PW_CHANNEL` to use another channel (`chrome-beta`, `msedge`) or an empty value
-for Playwright's own Chromium. They serve `dist/` with a small stand-in for the `chrome.*` APIs
+for Playwright's own Chromium (`npx playwright install chromium`). They serve `dist/` with a small stand-in for the `chrome.*` APIs
 (`e2e/stub.js`), check the layout of every calculator in all 31 languages (including right-to-left), and
 exercise live rates by country with the central banks' answers mocked, the schedule, what-if and scenarios
 views and the CSV export.
@@ -130,11 +231,7 @@ fractions per period, so the same functions serve a yearly CAGR and a monthly lo
 
 ### IRR
 
-The IRR is the rate where the NPV is zero. It has no closed form, and cash flows that change sign more
-than once can have several answers. `internalRateOfReturn` scans the growth factor `1 + r` on a
-logarithmic grid (from about −99.9 % to +109 500 %), refines every sign change by bisection, and returns
-the root closest to zero. It returns `null` when the cash flows never change sign, instead of
-diverging like a plain Newton iteration would.
+IRR is the rate at which NPV is zero. For an initial outlay followed by nonnegative flows, Valora uses bisection across the representable range of growth factors. Mixed-sign flows can have several roots. A logarithmic scan from roughly −99.9% to +109,500% refines sign changes by bisection and selects the detected root closest to zero. Closely spaced or repeated roots may go undetected.
 
 ### Payback
 
@@ -211,7 +308,7 @@ grants the optional host permissions of the market in use.
   `chrome.storage.local`, as numbers so they do not depend on the language), compared side by side with the
   current inputs, loaded back or deleted.
 - **CSV.** Schedules and scenario comparisons export as CSV with a byte order mark, semicolons and decimal
-  commas where the language writes them, full-precision numbers, and a leading apostrophe on text that a
+  commas where the language writes them, integers without rounding and fractions with up to 15 significant digits, and a leading apostrophe on text that a
   spreadsheet would run as a formula.
 
 ### The Brazilian calculators
@@ -231,9 +328,7 @@ They follow Brazilian conventions, simplified for planning (`src/core/brazil.ts`
   the dollars received are `reais ÷ (rate × (1 + spread) × (1 + IOF))`.
 
 - _Real return_ takes the IPCA out of the net yield of a product that pays a share of the CDI.
-- _Employee cost (CLT)_ is `salary × (1 + 13th + vacation) × (1 + charges) + benefits`, with the 13th salary
-  and vacation (plus the constitutional third) spread over the year; the charges (INSS, RAT, third parties,
-  FGTS) are inputs with the usual values as defaults, and benefits carry no charges.
+- _Employee cost (CLT)_ uses `salary × (1 + 1/12 + 1/36) × (1 + charges) + benefits`. The 12 salaries cover paid leave. The 13th salary and vacation bonus are spread over the year. Enter applicable charges, which default to zero and exclude benefits in this model.
 - _Simples Nacional_ finds the band of the twelve-month revenue in the annex and applies
   `(RBT12 × nominal rate − deduction) ÷ RBT12` to the month's revenue. The tables are those of Complementary
   Law 123/2006; the first five bands of every annex join up (a test checks it), and above R$ 3.6 million ICMS
@@ -392,3 +487,5 @@ uses Simplified, and everything else falls back to English.
 ## License
 
 Apache License 2.0. See [`LICENSE.md`](LICENSE.md).
+
+<!-- Copyright (C) 2026-2027 Miguel Nischor -->
