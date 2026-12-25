@@ -33,6 +33,23 @@
                 <h1>Valora</h1>
                 <span class="tagline" data-i18n="tagline">Business calculators</span>
                 <button
+                    id="about-open"
+                    type="button"
+                    class="icon-button"
+                    aria-haspopup="dialog"
+                    aria-controls="about-view"
+                    title="Project credits"
+                    aria-label="Project credits"
+                    data-i18n-title="aboutButtonTitle"
+                    data-i18n-aria-label="aboutButtonTitle"
+                >
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+                        <circle cx="12" cy="8" r="1.25" fill="currentColor" />
+                        <path d="M11 12h1v4h1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" />
+                    </svg>
+                </button>
+                <button
                     id="settings-open"
                     type="button"
                     class="icon-button"
@@ -276,6 +293,27 @@
                 <p id="settings-status" class="status" role="status" aria-live="polite"></p>
             </section>
         </main>
+        <dialog id="about-view" aria-labelledby="about-heading">
+            <div class="about-head">
+                <img src="icons/icon-128.png" alt="" width="48" height="48" />
+                <div>
+                    <h2 id="about-heading" data-i18n="aboutButtonTitle">Project credits</h2>
+                    <span class="muted">Valora · <span id="about-version" data-i18n="aboutVersion"></span></span>
+                </div>
+            </div>
+            <p data-i18n="extDescription"></p>
+            <p class="about-attribution">
+                <strong data-i18n="aboutAuthor">Created by Miguel Nischor</strong>
+                <span class="muted">© 2026-2027 · <span data-i18n="aboutLicense">Apache License 2.0</span></span>
+            </p>
+            <form method="dialog" class="about-actions">
+                <a id="about-link" href="https://github.com/mgnischor/chrome-valora" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="aboutRepositoryLabel">Source code, issues and updates</span>
+                    <span aria-hidden="true"> ↗</span>
+                </a>
+                <button class="primary" id="about-back" autofocus data-i18n="settingsBack">Back</button>
+            </form>
+        </dialog>
         <script type="module" src="popup.js"></script>
     </body>
 </html>
