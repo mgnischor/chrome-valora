@@ -149,3 +149,5 @@ will change.
 ## Contact
 
 Questions about this policy: Miguel Nischor, [miguel@nischor.com.br](mailto:miguel@nischor.com.br).
+
+<!-- Copyright (C) 2026-2027 Miguel Nischor -->
