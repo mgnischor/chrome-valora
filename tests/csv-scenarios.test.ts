@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: tests/csv-scenarios.test.ts
     Description: Unit tests for CSV export and for saved scenarios.
@@ -40,7 +40,12 @@ describe("csvDelimiter", () => {
 });
 
 describe("csvCellText", () => {
-    it("writes numbers in full precision with the decimal mark of the language", () => {
+    it("preserves large integers without rounding or overflowing", () => {
+        expect(csvCellText(Number.MAX_SAFE_INTEGER, ",", ".")).toBe("9007199254740991");
+        expect(csvCellText(Number.MAX_VALUE, ";", ",")).toBe("1,7976931348623157e+308");
+    });
+
+    it("writes fractions with the decimal mark of the language and suppresses rounding noise", () => {
         expect(csvCellText(1234.5, ",", ".")).toBe("1234.5");
         expect(csvCellText(1234.5, ";", ",")).toBe("1234,5");
         expect(csvCellText(0.1 + 0.2, ",", ".")).toBe("0.3");
@@ -63,7 +68,7 @@ describe("csvCellText", () => {
         expect(csvCellText("two\nlines", ",", ".")).toBe('"two\nlines"');
     });
 
-    it.each(["=1+1", "+1", "-1", "@SUM(A1)", "\tcmd", "\rcmd"])(
+    it.each(["=1+1", "+1", "-1", "@SUM(A1)", "\tcmd", "\rcmd", "\ncmd", "  =1+1", "  @SUM(A1)"])(
         "stops a spreadsheet from running %j as a formula",
         (text) => {
             expect(csvCellText(text, ",", ".").replace(/^"/, "")).toMatch(/^'/);
