@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: src/popup/popup.ts
     Description: Popup user interface for the Valora Chrome extension.
