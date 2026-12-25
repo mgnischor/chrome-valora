@@ -18,7 +18,7 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 */
-import { CALCULATORS, GROUPS, getCalculator, isCalculatorId } from "../core/calculators";
+import { CALCULATORS, DEFAULT_CALCULATOR, GROUPS, getCalculator, isCalculatorId } from "../core/calculators";
 import { evaluate, readField, readInputs, type FieldError } from "../core/inputs";
 import type { DecimalSeparator } from "../core/parse";
 import type { Calculator, FieldSpec, Rating, Result, Values } from "../core/types";
@@ -110,6 +110,8 @@ const ui = {
     detailsOpen: el<HTMLButtonElement>("details-open"),
     detailsStatus: el<HTMLElement>("details-status"),
     settingsOpen: el<HTMLButtonElement>("settings-open"),
+    aboutOpen: el<HTMLButtonElement>("about-open"),
+    aboutView: el<HTMLDialogElement>("about-view"),
     settingsBack: el<HTMLButtonElement>("settings-back"),
     calculator: el<HTMLSelectElement>("calculator"),
     example: el<HTMLButtonElement>("example"),
@@ -142,6 +144,8 @@ let decimal: DecimalSeparator = ".";
 
 let settings: Settings;
 let calculator: Calculator;
+/** Groups enabled by the active interface language, independently of display currency. */
+let activeGroups = GROUPS;
 /** What is typed in every calculator. It is the source of truth; the controls only display it. */
 let draft: Draft = {};
 /** The controls of the calculator on screen, by field id. */
@@ -403,7 +407,7 @@ function buildForm(): void {
 /** Fills the calculator selector, grouped by topic. */
 function buildCalculatorSelect(): void {
     ui.calculator.replaceChildren(
-        ...GROUPS.map((group) => {
+        ...activeGroups.map((group) => {
             const optgroup = document.createElement("optgroup");
             optgroup.label = t(groupKey(group));
             for (const item of CALCULATORS.filter((candidate) => candidate.group === group)) {
@@ -604,7 +608,10 @@ function fillForm(pick: (field: FieldSpec) => string): void {
  * @param id - Calculator id.
  */
 function selectCalculator(id: string): void {
-    if (!isCalculatorId(id)) return;
+    if (!isCalculatorId(id) || !activeGroups.includes(getCalculator(id).group)) {
+        ui.calculator.value = calculator.id;
+        return;
+    }
     calculator = getCalculator(id);
     settings = { ...settings, lastCalculator: id };
     buildForm();
@@ -992,13 +999,24 @@ async function refreshLanguage(): Promise<void> {
     if (!firstTime) draft[calculator.id] = currentTexts();
     const previousDecimal = decimal;
 
-    await setLanguage(settings.language, browserLanguage());
+    const browser = browserLanguage();
+    const locale = await setLanguage(settings.language, browser);
     language = languageTag();
     decimal = decimalSeparator(language);
     document.documentElement.lang = language;
     document.documentElement.dir = textDirection();
-    applyTranslations(document);
+    applyTranslations(document, { aboutVersion: chrome.runtime.getManifest().version });
     if (!firstTime && previousDecimal !== decimal) reformatDraft(previousDecimal);
+
+    // Other Portuguese regions share the translation, but not Brazilian rules.
+    const brazil = locale === "pt_BR" && (settings.language === "pt_BR" || /^pt[-_]BR(?:[-_]|$)/i.test(browser));
+    activeGroups = brazil ? GROUPS : GROUPS.filter((group) => group !== "markets" && group !== "brazil");
+    if (!activeGroups.includes(calculator.group)) {
+        cancelRateRequests();
+        calculator = getCalculator(DEFAULT_CALCULATOR);
+        settings = { ...settings, lastCalculator: DEFAULT_CALCULATOR };
+        scheduleSave();
+    }
 
     renderSettings();
     buildCalculatorSelect();
@@ -1055,6 +1073,7 @@ function bindEvents(): void {
     ui.reset.addEventListener("click", () => fillForm(defaultText));
     ui.copy.addEventListener("click", () => void copyResults());
     ui.settingsOpen.addEventListener("click", () => showSettings(true));
+    ui.aboutOpen.addEventListener("click", () => ui.aboutView.showModal());
     ui.settingsBack.addEventListener("click", () => showSettings(false));
     for (const control of [ui.currency, ui.decimals, ui.rememberInputs]) {
         control.addEventListener("change", () => void onSettingsChanged());
