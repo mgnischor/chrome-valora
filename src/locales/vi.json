@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "Tác giả dự án"
+    },
+    "aboutVersion": {
+        "message": "Phiên bản $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "Tác giả: Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "Mã nguồn mở, Giấy phép Apache 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "Mã nguồn, sự cố và bản cập nhật"
+    },
     "extName": {
         "message": "Valora – Máy tính kinh doanh"
     },
