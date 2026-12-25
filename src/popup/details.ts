@@ -233,9 +233,13 @@ export function createDetails(host: DetailsHost): Details {
 
     /** Shows the tabs that apply, selects one, and shows its panel. */
     function showTab(): void {
-        const hasSchedule = host.calculator().schedule !== undefined;
+        const calculator = host.calculator();
+        const hasSchedule = calculator.schedule !== undefined;
+        ui.tabs.schedule.textContent = t(calculator.group === "statistics" ? "statTable" : "tabSchedule");
         ui.tabs.schedule.hidden = !hasSchedule;
+        ui.tabs.sensitivity.hidden = variableFields(calculator).length === 0;
         if (tab === "schedule" && !hasSchedule) tab = "sensitivity";
+        if (tab === "sensitivity" && ui.tabs.sensitivity.hidden) tab = "scenarios";
         for (const name of order) {
             const selected = name === tab;
             ui.tabs[name].setAttribute("aria-selected", String(selected));
@@ -252,7 +256,12 @@ export function createDetails(host: DetailsHost): Details {
         ui.scheduleTable.replaceChildren();
         ui.scheduleChart.replaceChildren();
         ui.scheduleCsv.disabled = schedule === null;
-        if (schedule === null) return;
+        if (schedule === null) {
+            const body = document.createElement("tbody");
+            body.append(row(cell("td", t("resultUndefined"))));
+            ui.scheduleTable.append(body);
+            return;
+        }
         const head = document.createElement("thead");
         head.append(row(...schedule.columns.map((column) => cell("th", t(scheduleColumnKey(column.id)), "col"))));
         const body = document.createElement("tbody");
@@ -302,6 +311,9 @@ export function createDetails(host: DetailsHost): Details {
      */
     function inputText(field: FieldSpec, value: number): string {
         const options = host.options();
+        if (host.calculator().group === "statistics" && field.kind !== "percent") {
+            return formatValue(value, "statistic", options);
+        }
         if (field.kind === "currency") return formatValue(value, "currency", options, field.currency);
         if (field.kind === "percent") return formatValue(value, "percent", options);
         return formatValue(value, "number", options);
