@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "Créditos do projeto"
+    },
+    "aboutVersion": {
+        "message": "Versão $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "Criado por Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "Código aberto, Licença Apache 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "Código-fonte, problemas e atualizações"
+    },
     "extName": {
         "message": "Valora – Calculadora Empresarial"
     },
