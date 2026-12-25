@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 50 additional financial calculators and six CLT payroll calculators, bringing the catalog to 91.
+- 2026 employee INSS bands, monthly IRRF relief, take-home pay and gross estimates for the
+  13th salary, paid leave and overtime.
 - Six new calculators:
     - Selling price with taxes and commission.
     - Employee cost (CLT) and Simples Nacional tax, in a new **Brazil: payroll & taxes** group.
@@ -39,6 +42,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The annual cost of a CLT employee counts paid leave once and adds the constitutional third.
+- Small interest rates, long loan schedules, IRR search bounds, payback at exact maturity and rounding
+  of large break-even quantities now have regression tests.
+- Brazilian currency amounts with an accounting sign or parentheses parse correctly.
 - Turning live rates on from Settings now downloads the market of the calculator on screen (Brazil for
   the Selic, CDI and IPCA fields, even when the display currency is the euro).
 - Turning live rates off while a download is in flight now abandons the request, so a late answer cannot
@@ -129,3 +136,5 @@ that followed was released as 1.0.3.
 [1.0.2]: https://github.com/mgnischor/chrome-valora/compare/v1.0.1...533cc7088cb42b42ad0a8de65093dd14cea869e2
 [1.0.1]: https://github.com/mgnischor/chrome-valora/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/mgnischor/chrome-valora/releases/tag/v1.0.0
+
+<!-- Copyright (C) 2026-2027 Miguel Nischor -->
