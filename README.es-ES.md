@@ -8,7 +8,8 @@ financiación. Todo se calcula en tu dispositivo.
 
 ## Características
 
-- **35 calculadoras en ocho grupos**, cada una con su fórmula visible debajo de los resultados:
+- **91 calculadoras en ocho grupos**, cada una con su fórmula visible debajo de los resultados:
+  La tabla recoge las 35 originales. Consulta [50 calculadoras adicionales](#50-calculadoras-adicionales) · [6 — Nómina CLT en Brasil](#nómina-clt-en-brasil).
 
     | Grupo                             | Calculadoras                                                                                                                                                                                                                                   |
     | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -22,8 +23,7 @@ financiación. Todo se calcula en tu dispositivo.
     | Brasil: nóminas e impuestos       | Coste de un empleado (CLT) · Impuesto del Simples Nacional                                                                                                                                                                                     |
 
 - **Números como los escribes** – `1,234.56`, `1.234,56`, `1 234,56`, `R$ 1.500`, `12,5%` y `(300)`
-  para −300 se entienden todos, y los casos ambiguos como `1.234` se resuelven según el idioma de tu
-  navegador (`src/core/parse.ts`).
+  para −300 se entienden todos, y los casos ambiguos como `1.234` se resuelven según el idioma activo (`src/core/parse.ts`).
 - **Tasas de política monetaria y cotizaciones del dólar del banco central de tu moneda** (opcional, desactivado por
   defecto) – activa las _tasas en vivo_ y los campos de tasa de las calculadoras de mercado se rellenan solos, con datos
   del Banco Central de Brasil, el BCE, la Fed, el Banco de Inglaterra, el Banco de Canadá, el Banco Nacional de Polonia y
@@ -60,12 +60,113 @@ financiación. Todo se calcula en tu dispositivo.
 - Abre el popup con `Ctrl+Shift+K` (`Command+Shift+K` en macOS); cámbialo en
   `chrome://extensions/shortcuts`.
 
+## Nómina CLT en Brasil
+
+Las seis calculadoras usan reales brasileños (BRL). Las estimaciones mensuales de 2026 suponen un empleo CLT ordinario, salario fijo íntegramente sujeto a impuestos y un pago al mes. No incluyen pensiones alimenticias, empleos simultáneos, medias de remuneración variable ni reglas especiales de convenios colectivos.
+
+- **Salario neto · CLT 2026** — El empleador deposita el 8% de FGTS. Otros descuentos reducen el neto sin modificar las bases fiscales.
+- **INSS del empleado · 2026** — Aplica el 7,5%, 9%, 12% y 14% por tramo hasta R$ 8.475,55 y trunca cada cuota a dos decimales. Cotización máxima de R$ 988,07.
+- **IRRF mensual · 2026** — Aplica la mayor deducción entre R$ 607,20 e INSS más R$ 189,59 por dependiente, limitada al salario. La reducción depende del bruto y elimina el impuesto hasta R$ 5.000. Disminuye hasta R$ 7.350. Las retenciones de hasta R$ 10 se dispensan.
+- **13.º salario proporcional · CLT** — Salario bruto × meses computables ÷ 12. Cuenta los meses con al menos 15 días de servicio.
+- **Vacaciones · CLT** — Salario ÷ 30 × días de vacaciones, más el tercio constitucional. Importe bruto sin venta de días.
+- **Horas extra · CLT** — Salario ÷ divisor mensual × (1 + recargo) × horas decimales. Ajusta el divisor a la jornada. Recargo mínimo del 50%. Total bruto sin repercusiones.
+
+Con R$ 6.000 brutos, un dependiente y R$ 150 de otros descuentos, el ejemplo da R$ 641,50 de INSS, R$ 332,97 de IRRF y **R$ 4.875,53 netos**.
+
+Fuentes oficiales · [INSS](https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal/tabela-de-contribuicao-mensal) · [eSocial](https://www.gov.br/esocial/pt-br/empresas/perguntas-frequentes/historico-de-perguntas-frequentes) · [Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026) · [Lei 9.430, art. 67](https://planalto.gov.br/ccivil_03/leis/l9430compilada.htm) · [FGTS](https://www.fgts.gov.br/Paginas/subpaginas/recolhimento-empregado.aspx) · [Ministério do Trabalho](https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/perguntas-frequentes) · [13º](https://www.gov.br/esocial/pt-br/centrais-de-conteudo/legislacao/empresas/sei_me-11826535-nota-tecnica.pdf) · [Férias](https://portalfat.trabalho.gov.br/programas-e-acoes-2/programa-de-protecao-do-emprego-ppe/perguntas-frequentes/ferias-anuais-e-coletivas/)
+
+[src/core/payroll.ts](src/core/payroll.ts) · [tests/payroll.test.ts](tests/payroll.test.ts)
+
+## 50 calculadoras adicionales
+
+Elige una calculadora y pulsa **Ejemplo** para probarla. Las letras de las fórmulas siguen el orden de los campos. Introduce 10 para indicar un 10%. Usa la misma moneda y el mismo periodo en todos los valores.
+
+Los pagos anuales se realizan al final del año salvo indicación contraria. Las perpetuidades empiezan dentro de un año. El EV suma la capitalización bursátil y la deuda financiera y resta el efectivo. El EBITDA suma EBIT, depreciación y amortización. La rotación de proveedores usa el coste de ventas como aproximación de las compras.
+
+Definiciones · [src/core/metrics.ts](src/core/metrics.ts) · [tests/metrics.test.ts](tests/metrics.test.ts)
+
+### Inversión y financiación
+
+| Calculadora | Campos (A, B, …) | Fórmula |
+| --- | --- | --- |
+| Interés simple | Monto inicial · Tasa de interés anual · Años | `A × B × C` |
+| Valor actual de un pago único | Valor futuro · Tasa de interés anual · Años | `A ÷ (1 + B)^C` |
+| VA de depósitos a fin de año | Pago anual · Tasa de interés anual · Años | `A × [1 − (1 + B)^(−C)] ÷ B · B = 0 → A × C` |
+| VA de depósitos a principio de año | Pago anual · Tasa de interés anual · Años | `A × (1 + B) × [1 − (1 + B)^(−C)] ÷ B · B = 0 → A × C` |
+| VF de depósitos a principio de año | Pago anual · Tasa de interés anual · Años | `A × (1 + B) × [(1 + B)^C − 1] ÷ B · B = 0 → A × C` |
+| Depósito anual para alcanzar una meta | Valor futuro · Tasa de interés anual · Años | `A × B ÷ [(1 + B)^C − 1] · B = 0 → A ÷ C` |
+| Recuperación anual de capital | Monto inicial · Tasa de interés anual · Años | `A × B ÷ [1 − (1 + B)^(−C)] · B = 0 → A ÷ C` |
+| Perpetuidad constante | Pago anual · Tasa de interés anual | `A ÷ B` |
+| Perpetuidad creciente | Pago anual · Tasa de interés anual · Crecimiento anual del pago | `A ÷ (B − C), B > C` |
+| Tiempo para duplicar (años) | Tasa de interés anual | `ln(2) ÷ ln(1 + A)` |
+
+### Rendimientos
+
+| Calculadora | Campos (A, B, …) | Fórmula |
+| --- | --- | --- |
+| Valor de empresa (EV) | Capitalización bursátil · Deuda financiera · Efectivo y equivalentes | `A + B − C` |
+| EV / EBITDA | Capitalización bursátil · Deuda financiera · Efectivo y equivalentes · EBIT · Depreciación y amortización | `(A + B − C) ÷ (D + E)` |
+| EV / Ventas | Capitalización bursátil · Deuda financiera · Efectivo y equivalentes · Ingresos netos | `(A + B − C) ÷ D` |
+| Precio / Beneficio | Capitalización bursátil · Beneficio neto | `A ÷ B` |
+| Precio / Valor contable | Capitalización bursátil · Patrimonio neto | `A ÷ B` |
+| Precio / Ventas | Capitalización bursátil · Ingresos netos | `A ÷ B` |
+| Rentabilidad del FCFE | Flujo de caja libre del accionista (FCFE) · Capitalización bursátil | `A ÷ B` |
+| FCFF sobre EV | Flujo de caja libre de la empresa (FCFF) · Capitalización bursátil · Deuda financiera · Efectivo y equivalentes | `A ÷ (B + C − D)` |
+| Beneficio residual del accionista | Beneficio neto · Patrimonio neto · Coste del capital propio (Ke) | `A − B × C` |
+| Rentabilidad del capital empleado | EBIT · Activos totales · Pasivo corriente | `A ÷ (B − C)` |
+
+### Liquidez y solvencia
+
+| Calculadora | Campos (A, B, …) | Fórmula |
+| --- | --- | --- |
+| Deuda neta | Deuda financiera · Efectivo y equivalentes | `A − B` |
+| Deuda neta / EBITDA | Deuda financiera · Efectivo y equivalentes · EBIT · Depreciación y amortización | `(A − B) ÷ (C + D)` |
+| Deuda financiera / Activos | Deuda financiera · Activos totales | `A ÷ B` |
+| Autonomía financiera | Patrimonio neto · Activos totales | `A ÷ B` |
+| Peso del pasivo corriente | Pasivo corriente · Pasivo total | `A ÷ B` |
+| Cobertura del activo no corriente | Fondos permanentes · Activo no corriente | `A ÷ B` |
+| Efectivo / Deuda financiera | Efectivo y equivalentes · Deuda financiera | `A ÷ B` |
+| Capital circulante / Ventas | Capital de trabajo · Ingresos netos | `A ÷ B` |
+| Intervalo defensivo (días) | Efectivo y equivalentes · Cuentas por cobrar · Días del período · Coste de ventas · Gastos operativos | `(A + B) × C ÷ (D + E)` |
+| Duración del efectivo (días) | Efectivo y equivalentes · Días del período · Gastos operativos | `A × B ÷ C` |
+
+### Análisis contable
+
+| Calculadora | Campos (A, B, …) | Fórmula |
+| --- | --- | --- |
+| Rotación de cuentas por cobrar | Ingresos netos · Cuentas por cobrar medias | `A ÷ B` |
+| Rotación de proveedores (coste de ventas) | Coste de ventas · Cuentas por pagar medias | `A ÷ B` |
+| Ciclo operativo (días) | Inventario medio · Coste de ventas · Cuentas por cobrar medias · Ingresos netos · Días del período | `(A ÷ B + C ÷ D) × E` |
+| Retorno del margen bruto sobre inventario | Ingresos netos · Coste de ventas · Inventario medio | `(A − B) ÷ C` |
+| Rotación del capital invertido | Ingresos netos · Capital invertido | `A ÷ B` |
+| Rotación del patrimonio neto | Ingresos netos · Patrimonio neto | `A ÷ B` |
+| Intensidad de CapEx | Inversión (CapEx) · Ingresos netos | `A ÷ B` |
+| Tasa de reinversión neta | Inversión (CapEx) · Depreciación y amortización · Δ Capital de trabajo · NOPAT | `(A − B + C) ÷ D` |
+| Beneficios retenidos / Activos | Beneficios retenidos · Activos totales | `A ÷ B` |
+| Ahorro fiscal por intereses | Gasto por intereses · Tasa de impuesto | `A × B` |
+
+### Rentabilidad y precios
+
+| Calculadora | Campos (A, B, …) | Fórmula |
+| --- | --- | --- |
+| Margen de contribución total | Unidades vendidas · Precio de venta · Coste variable por unidad | `A × (B − C)` |
+| Beneficio operativo por volumen | Unidades vendidas · Precio de venta · Coste variable por unidad · Costes fijos | `A × (B − C) − D` |
+| Margen de seguridad | Ingresos netos · Costes variables · Costes fijos | `1 − C ÷ (A − B)` |
+| Precio unitario para beneficio objetivo | Beneficio objetivo · Costes fijos · Unidades vendidas · Coste variable por unidad | `(A + B) ÷ C + D` |
+| Coste máximo para margen objetivo | Precio de venta · Margen objetivo · Comisión sobre el precio de venta · Impuestos sobre el precio de venta | `A × (1 − B − C − D)` |
+| Límite de costes fijos para beneficio objetivo | Ingresos netos · Costes variables · Beneficio objetivo | `A − B − C` |
+| Importe de comisión de ventas | Unidades vendidas · Precio de venta · Comisión sobre el precio de venta | `A × B × C` |
+| Ingreso unitario tras impuestos y comisión | Precio de venta · Impuestos sobre el precio de venta · Comisión sobre el precio de venta | `A × (1 − B − C)` |
+| Coste unitario con costes fijos | Coste variable por unidad · Costes fijos · Unidades vendidas | `A + B ÷ C` |
+| Margen de FCFF | Flujo de caja libre de la empresa (FCFF) · Ingresos netos | `A ÷ B` |
+
 ## Instalación (desde el código fuente)
 
-Requiere Node.js 20.12 o posterior.
+La extensión requiere Chrome 116 o posterior. Para desarrollar, usa Node.js 24 y npm.
+Vitest 5 (package-lock.json) — Node.js `^22.12.0 || ^24.0.0 || >=26.0.0`.
 
 ```bash
-npm install
+npm ci
 npm run build
 ```
 
@@ -89,7 +190,7 @@ Tras recompilar, pulsa el botón de recarga en la tarjeta de la extensión en `c
 
 Las pruebas de navegador (`e2e/`) manejan el popup compilado en el Chrome instalado en la máquina, así que no hay que
 descargar nada; define `PW_CHANNEL` para usar otro canal (`chrome-beta`, `msedge`) o un valor vacío para el Chromium de
-Playwright. Sirven `dist/` con un sustituto de las API `chrome.*` (`e2e/stub.js`), comprueban el diseño de todas las
+Playwright (`npx playwright install chromium`). Sirven `dist/` con un sustituto de las API `chrome.*` (`e2e/stub.js`), comprueban el diseño de todas las
 calculadoras en los 31 idiomas (también de derecha a izquierda) y ejercitan las tasas en vivo por país con las respuestas
 de los bancos centrales simuladas, las vistas de calendario, «y si…» y escenarios, y la exportación CSV.
 
@@ -132,11 +233,7 @@ mensual.
 
 ### TIR
 
-La TIR es la tasa en la que el VAN es cero. No tiene forma cerrada, y los flujos de caja que cambian de
-signo más de una vez pueden tener varias respuestas. `internalRateOfReturn` recorre el factor de
-crecimiento `1 + r` en una malla logarítmica (de aproximadamente −99,9 % a +109.500 %), refina cada
-cambio de signo por bisección y devuelve la raíz más cercana a cero. Devuelve `null` cuando los flujos
-nunca cambian de signo, en lugar de divergir como lo haría una iteración de Newton simple.
+La TIR es la tasa que anula el VAN. Para un desembolso inicial seguido de flujos no negativos, la bisección cubre el intervalo representable de factores de crecimiento. Los flujos con varios cambios de signo pueden tener varias raíces. Una búsqueda logarítmica de aproximadamente −99,9% a +109.500% refina los cambios de signo por bisección y elige la raíz detectada más cercana a cero. Las raíces muy próximas o repetidas pueden pasar inadvertidas.
 
 ### Recuperación de la inversión (payback)
 
@@ -194,7 +291,7 @@ host opcionales del mercado en uso.
 - **Escenarios.** Los datos de una calculadora se pueden guardar con un nombre (hasta seis por calculadora, en
   `chrome.storage.local`, como números, sin depender del idioma), compararse con los actuales, recargarse o eliminarse.
 - **CSV.** Los calendarios y las comparaciones se exportan a CSV con marca de orden de bytes, punto y coma y coma decimal donde
-  el idioma las usa, números a precisión completa y un apóstrofo delante del texto que una hoja de cálculo ejecutaría como fórmula.
+  el idioma las usa, enteros sin redondear y fracciones con hasta 15 cifras significativas y un apóstrofo delante del texto que una hoja de cálculo ejecutaría como fórmula.
 
 ### Las calculadoras brasileñas
 
@@ -220,9 +317,7 @@ defecto.
 Además:
 
 - _Rentabilidad real_ quita el IPCA del rendimiento neto de un producto que paga una parte del CDI.
-- _Coste de un empleado (CLT)_ es `salario × (1 + paga 13 + vacaciones) × (1 + cargas) + beneficios`, con la paga 13 y las
-  vacaciones (más el tercio constitucional) repartidas en el año; las cargas (INSS, RAT, terceros, FGTS) son datos con los
-  valores habituales por defecto, y los beneficios no llevan cargas.
+- _Coste de un empleado (CLT)_ usa `salario × (1 + 1/12 + 1/36) × (1 + cargas) + beneficios`. Los 12 salarios cubren las vacaciones. La paga extra y el tercio adicional se reparten en el año. Introduce las cargas aplicables, inicialmente en cero y sin gravar los beneficios en este modelo.
 - _Simples Nacional_ busca el tramo de los ingresos de 12 meses en el anexo y aplica `(RBT12 × tasa nominal − deducción) ÷
 RBT12` a los ingresos del mes. Las tablas son las de la Ley Complementaria 123/2006; los cinco primeros tramos de cada anexo
   encajan (una prueba lo comprueba) y, por encima de 3,6 millones de R$, el ICMS y el ISS se pagan fuera del Simples.
@@ -381,3 +476,5 @@ simplificado y todo lo demás recurre al inglés.
 ## Licencia
 
 Apache License 2.0. Consulta [`LICENSE.md`](LICENSE.md).
+
+<!-- Copyright (C) 2026-2027 Miguel Nischor -->
