@@ -1,4 +1,25 @@
 {
+    "aboutButtonTitle": {
+        "message": "Автори проєкту"
+    },
+    "aboutVersion": {
+        "message": "Версія $VERSION$",
+        "placeholders": {
+            "version": {
+                "content": "$1",
+                "example": "1.0.0"
+            }
+        }
+    },
+    "aboutAuthor": {
+        "message": "Автор: Miguel Nischor"
+    },
+    "aboutLicense": {
+        "message": "Відкритий код, ліцензія Apache 2.0"
+    },
+    "aboutRepositoryLabel": {
+        "message": "Вихідний код, проблеми й оновлення"
+    },
     "extName": {
         "message": "Valora – бізнес-калькулятор"
     },
