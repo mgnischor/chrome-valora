@@ -29,11 +29,11 @@ and taxes. Everything is computed on your device.
 
 ## Features
 
-- **Calculator availability** — All 31 languages offer 78 general calculators. To enable the 13 Brazilian market, payroll and tax calculators, select **Português (Brasil)** in Settings or use Automatic with Chrome set to `pt-BR`. Choosing BRL alone does not enable them. Switching away from a Brazilian calculator returns you to ROI and keeps your drafts and saved scenarios.
+- **Calculator availability** — All 31 languages offer 93 general calculators. To enable the 13 Brazilian market, payroll and tax calculators, select **Português (Brasil)** in Settings or use Automatic with Chrome set to `pt-BR`. Choosing BRL alone does not enable them. Switching away from a Brazilian calculator returns you to ROI and keeps your drafts and saved scenarios.
 - **Project credits** — Use the information button beside Settings to see the installed version, author, license and GitHub link. Press Escape or Back to return.
 
-- **91 calculators in eight groups**, each with its formula shown under the results:
-  The table lists the original 35. See [50 additional calculators](#50-additional-calculators) · [6 — Brazilian CLT payroll](#brazilian-clt-payroll).
+- **106 calculators in nine groups**, each with its formula shown under the results:
+  The table lists the original 35. See [50 additional calculators](#50-additional-calculators) · [6 — Brazilian CLT payroll](#brazilian-clt-payroll) · [15 — Statistics](#statistics).
 
     | Group                         | Calculators                                                                                                                                                                                                 |
     | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -82,6 +82,36 @@ and taxes. Everything is computed on your device.
   live rates.
 - Open the popup with `Ctrl+Shift+K` (`Command+Shift+K` on macOS); rebind it at
   `chrome://extensions/shortcuts`.
+
+## Statistics
+
+Choose one of the 15 **Statistics** calculators and click **Example**. Paste up to 120 observations per list, one per line or separated by semicolons. For example, `2.5; 4; 4; 5.5` has mean, median and mode equal to 4. Paired observations match by position.
+
+Open **More → Table** to inspect and export frequencies, regression residuals or the smoothed series where available. Enter percentages in % fields (95 for 95%). Probabilities, proportions and the coefficient of variation are fractions (0.25 means 25%).
+
+| Calculator | Results | Formulas |
+| --- | --- | --- |
+| Summary and frequencies | Mean · Median · Unique mode · Observations · Sum · Minimum · Maximum · Range | `x̄ = Σx / n · Q₂ = P₅₀ · fᵢ = nᵢ / n · R = max − min` |
+| Variance and standard deviation | Standard deviation (σ) · Variance (σ²) · Sample standard deviation · Sample variance · Coefficient of variation · Median absolute deviation | `S = Σ(x − x̄)² · σ² = S/n · s² = S/(n−1) · CV = σ/x̄ · MAD = P₅₀(∣x − Q₂∣)` |
+| Percentiles, quartiles and outliers | Percentile value · First quartile · Median · Third quartile · Interquartile range · Lower bound · Upper bound · Outliers | `h = 1 + (n−1)p · IQR = Q₃ − Q₁ · [Q₁ − 1.5 IQR, Q₃ + 1.5 IQR]` |
+| Weighted mean | Weighted mean · Sum of weights · Variance (σ²) · Standard deviation (σ) | `μ = Σ(wx) / Σw · σ² = Σ[w(x − μ)²] / Σw` |
+| Geometric, harmonic and quadratic means | Geometric mean · Harmonic mean · Root mean square · Mean | `G = exp[Σ ln(x)/n] · H = n/Σ(1/x) · RMS = √(Σx²/n)` |
+| Skewness and kurtosis | Skewness · Excess kurtosis · Adjusted skewness · Adjusted excess | `z = (x−x̄)/σ · g₁ = Σz³/n · g₂ = Σz⁴/n − 3 · G₁ = g₁√[n(n−1)]/(n−2) · G₂ = (n−1)[(n+1)g₂+6]/[(n−2)(n−3)]` |
+| Correlation and covariance | Pearson correlation · Spearman correlation · Population covariance · Sample covariance · Determination (R²) | `Sxy = Σ(x−x̄)(y−ȳ) · r = Sxy/√(Sxx Syy) · ρ = r(rank X, rank Y)` |
+| Simple linear regression | Predicted Y · Slope · Intercept · Determination (R²) · Sum of squared errors · Root mean squared error | `ŷ = a + bx · b = Sxy/Sxx · a = ȳ−bx̄ · SSE = Σ(y−ŷ)² · RMSE = √(SSE/n)` |
+| Normal distribution and z-score | Z-score · P(X ≤ x) · P(X ≥ x) · Two-tailed probability · Density f(x) | `z = (x−μ)/σ · P(X ≤ x) = Φ(z) · f(x) = exp(−z²/2) / (σ√(2π))` |
+| Binomial distribution | P(X = k) · P(X ≤ k) · P(X ≥ k) · Mean · Variance (σ²) · Standard deviation (σ) | `P(X=k) = C(n,k) pᵏ (1−p)^(n−k) · μ = np · σ² = np(1−p)` |
+| Poisson distribution | P(X = k) · P(X ≤ k) · P(X ≥ k) · Mean · Variance (σ²) · Standard deviation (σ) | `P(X=k) = exp(−λ) λᵏ / k! · μ = σ² = λ` |
+| One-sample t-test and mean interval | Mean · Standard error · Lower bound · Upper bound · t statistic · Degrees of freedom · Two-sided p-value · Critical t | `SE = s/√n · t = (x̄−μ₀)/SE · CI = x̄ ± t* SE · p = 2P(T ≥ ∣t∣)` |
+| Wilson interval for a proportion | Observed proportion · Lower bound · Upper bound · Critical z | `p̂ = k/n · CI = [p̂ + z²/(2n) ± z√(p̂(1−p̂)/n + z²/(4n²))] / (1+z²/n)` |
+| Sample size for a proportion | Required sample size · Unlimited population · Critical z | `n₀ = z²p(1−p)/e² · n = ⌈Nn₀/(N+n₀−1)⌉ · N = 0 → ⌈n₀⌉` |
+| Moving average and exponential smoothing | Moving average · Exponential smoothing | `MAₜ = Σ(xₜ₋ᵢ, i=0…m−1)/m · S₁ = x₁ · Sₜ = αxₜ + (1−α)Sₜ₋₁` |
+
+Population variance divides by n and sample variance by n−1. A mode appears only for a unique repeated maximum frequency. Constant data preclude correlation and t-testing. Regression requires variation in X. Binomial trials are limited to 10,000. Poisson λ and k range from 0 to 10,000. Confidence is capped at 99.99%. Sample size uses a normal approximation with rounding up after finite population correction.
+
+References · [R — quantiles](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html) · [NIST — Student t](https://itl.nist.gov/div898/handbook/eda/section3/eda352.htm) · [NIST — Wilson](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+
+[statistics.ts](src/core/statistics.ts) · [distributions.ts](src/core/distributions.ts) · [statistics.test.ts](tests/statistics.test.ts)
 
 ## Brazilian CLT payroll
 
