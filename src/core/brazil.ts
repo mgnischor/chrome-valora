@@ -1,6 +1,6 @@
 /*
     Valora Chrome Extension
-    Copyright (C) 2026 Miguel Nischor
+    Copyright (C) 2026-2027 Miguel Nischor
 
     File: src/core/brazil.ts
     Description: Rules of Brazilian fixed income: CDI-style accrual, regressive income tax and the savings account.
@@ -193,8 +193,8 @@ export function simplesRate(annex: number, revenue12Months: number): SimplesRate
 /** Share of a month's salary set aside for the 13th salary: one twelfth. */
 export const THIRTEENTH_SALARY_SHARE = 1 / 12;
 
-/** Share of a month's salary set aside for vacation pay: one twelfth, plus the constitutional third. */
-export const VACATION_SHARE = (1 / 12) * (4 / 3);
+/** The 12 monthly salaries already cover paid leave. Only the extra third is incremental. */
+export const VACATION_SHARE = 1 / 36;
 
 /**
  * Monthly cost of an employee under the CLT, with the 13th salary and vacation spread over the year.
