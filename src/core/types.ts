@@ -21,7 +21,7 @@
 
 /** Calculators are listed under these headings. */
 export type GroupId =
-    "returns" | "profitability" | "liquidity" | "accounting" | "investment" | "rates" | "markets" | "brazil";
+    "returns" | "profitability" | "liquidity" | "accounting" | "investment" | "statistics" | "rates" | "markets" | "brazil";
 
 /**
  * How an input field is read and displayed.
@@ -43,12 +43,13 @@ export type FieldKind = "currency" | "percent" | "number" | "integer" | "choice"
  * - `ratio`: a plain ratio such as a current ratio of 1.52.
  * - `multiple`: a ratio shown with a multiplication sign, such as 1.35×.
  * - `number`: a count or a number of periods.
+ * - `statistic`: a numeric estimate or probability with significant-digit formatting.
  * - `days`: a duration in days.
  * - `exchangeRate`: an exchange rate such as R$ 5.0377, shown with four decimals.
  * - `category`: one of a few named outcomes, such as a Fleuriet structure type. The value is the number of the
  *   category and the popup shows its localized name (`OutputSpec.categories` lists the numbers).
  */
-export type ValueKind = "currency" | "percent" | "ratio" | "multiple" | "number" | "days" | "exchangeRate" | "category";
+export type ValueKind = "currency" | "percent" | "ratio" | "multiple" | "number" | "days" | "exchangeRate" | "category" | "statistic";
 
 /**
  * Market figures that a field can be filled in with when live rates are enabled.
@@ -135,7 +136,7 @@ export interface OutputSpec {
 export type Outputs = Readonly<Record<string, number | null>>;
 
 /** How a column of a {@link Schedule} is displayed. */
-export type ScheduleKind = "currency" | "number" | "percent" | "ratio";
+export type ScheduleKind = "currency" | "number" | "percent" | "ratio" | "statistic";
 
 /** One column of a {@link Schedule}. Its heading is the message `col_<id>`, shared by every calculator. */
 export interface ScheduleColumn {
@@ -157,6 +158,8 @@ export interface Calculator {
     group: GroupId;
     fields: readonly FieldSpec[];
     outputs: readonly OutputSpec[];
+    /** Cross-field constraints evaluated after individual fields have passed validation. */
+    validate?(values: Values): { field: string; code: "ABOVE_MAX" | "PAIR_LENGTH" | "ZERO_WEIGHTS"; bound?: number } | null;
     /**
      * Computes every output from validated inputs.
      *
